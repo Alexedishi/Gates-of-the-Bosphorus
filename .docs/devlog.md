@@ -121,59 +121,6 @@ bulfm_: Once contained content for Bulgaria; expanded into balkfm_
 
 *Deviation from these systems is encouraged if it makes the object more readable or intuitive*
 
-
-####---------- Planned Content/Reworks ----------####
-----GREFM: Greek Content Module (GRE, ION, GRE_SAM, BYZ)
-- Increase number of factors that contribute to the Hellenism vs Romanism journal
-- Expansion to Theodoro Content
-
-----BALKFM: Balkans Content Module (YUG, MON, SER, BUL, ROM, BOS, ALB, CRO. SLO)
-- MON: Content for the 1905 Constitution
-- MON: New journal "The Spirit of the Black Mountain": Lead Montenegro towards an independent identity; uses Morgenröte's writer mechanics
-- SER: Content for the Serb People's Movement
-- SER: Content for the Serbian Radical Constitution, Timok Rebellion, and May Coup
-- SER: Event chain representing the Krivošije uprising
-- BUL: New Naturalism journal for players using Morgenröte if Ferdinand is chosen as prince.
-- ROM: Rescript journal variables
-- BOS:Content for the Austrian Administration (modernization of Bosnia)
-- ALB: First Chapter of Albania content from the GEC into the early 1900s
-- CRO: Initial round of content
-- SLO: Initial round of content
-
-----TURKFM: Ottoman Content Module (TUR, TURAN)
-- TUR:  Second Chapter of Ottoman Content extending from Abdulmecid to Abdulaziz
-
-----MGRBFM: Maghrebi Content Module (EGY, TRI, TUN, FZN)
-- EGY:
-  -- New journal "Egyptian Nationalism" representing the three-way struggle between the Arab, Misri, and Pharonic identities in Egypt
-- TRI:
-- TUN:
-- FZN:
-
-----HAYKFM: Highlands Content Module (KUR, ARM, ASS)
-- KUR:
-- ARM:
-- ASS:
-
-----LEVAFM: Levantine Content Module (SYR, LEB, PAL)
-- SYR:
-- LEB:
-- PAL:
-
-----EQFM: Eastern Question & Expeditions Content Module
-- Balkans: Culture-specific movement radicalism effects in Balkan Separatism events
-- Balkans:Expand the Balkan Wars to cover the Macedonian Question
-- Pirates: Add more random events/interactions
-- Karadag: Consider more province-level mechanics
-- Desert: Add more random events
-- Highlands: New global journal entry "The Eastern Highlands" to represent the struggle between Russia and the Ottomans over their border
-
-----Compatibility:
--- The "A National Language" journal now supports Morgenröte's writer mechanics (Greek tags)
--- New journal "A National Epic" journal; uses Morgenröte's writer mechanics (Montenegro)
--- New journal "The Naturalist King" - Partake in Ferdinand I's naturalist tendencies; uses Morgenröte's naturalist mechanics (Bulgaria)
-
-
 ####---------- Works Cited ----------####:
 Last Updated: 05.01.2024
 
