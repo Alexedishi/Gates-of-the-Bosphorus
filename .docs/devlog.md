@@ -218,7 +218,6 @@ Balance:
 
 Fixes:
 - Fixed localization with Armansperg referring to himself during regency events
-- ##Reviewed Serbian Dynastic Rivalry math
 
 
 --Update 4.2.7--
