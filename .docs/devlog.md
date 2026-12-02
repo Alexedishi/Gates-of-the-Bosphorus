@@ -193,7 +193,6 @@ Last Words by Koert Davidse: vimeo . com / 88034680
 
 
 ####---------- Planned Updates ----------####
-
 --Major Content--
 New Additions:
 - ##Fully implemented the Young Turks content with varying outcomes for the Republican movements in the Ottoman Empire
@@ -206,20 +205,19 @@ New Additions:
 - ##Implemented outcomes for the "The Ethiopian Frontier" journal
 - ##Fixed several issues that could derail Greece's "Military League" journal
 
----Bug Check---
-- 
-- 
-
 
 ####---------- Published Updates ----------####
-
 --Update 4.2.8--
 New Additions:
 - Two new Secret Police law variants "Palace Service" and "Teşkilat" to represent Ottoman internal security
-- ##Added option to grefm_greece.021 to appoint Elimar of Oldenburg as heir of Greece
+- Added option to grefm_greece.021 to appoint Elimar of Oldenburg as heir of Greece
+- New event "A Fragile Dynasty" for continuing the Bavarocracy without the Wittelsbach dynasty
+
+Balance:
+- Both grefm_greece.021 and grefm_greece.024 will spawn liberal movements if they don't exist yet
 
 Fixes:
-- ##Fixed localization with Armansperg referring to himself during regency events
+- Fixed localization with Armansperg referring to himself during regency events
 - ##Reviewed Serbian Dynastic Rivalry math
 
 
