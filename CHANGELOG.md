@@ -1,25 +1,33 @@
-﻿####################################
-# GATES OF THE BOSPHORUS CHANGELOG #
-####################################
+﻿# GATES OF THE BOSPHORUS CHANGELOG
 
-# Mod Version: 4.2.6
-# Game Version: 1.15.2
-# Author: Alexedishi
+### Mod Version: 4.2.7
+### Game Version: 1.15.2
+### Author: Alexedishi
 
-####################################
+## Version Compatibility
 
-####---------- Version Compatibility ----------####
-#		4.2.6		....	1.15.2
-#		4.1.1		....	1.13.11 / 1.14.0
-#		3.3.7		.... 	1.10.6 / 1.11.1
-#		3.2.8		.... 	1.9.8
-#		3.0.8		.... 	1.8.7
-#		2.2.11		.... 	1.7.7
-#		2.1.3		....	1.6.2
-#		2.0.3		....	1.5.13
-#		1.0.0		....	1.5.6
+| GotB Release | Victoria 3 Version |
+|--------------|--------------------|
+| 4.2.7 | 1.15.3|
+| 4.1.1 | 1.13.11/1.14.2|
+| 3.3.7  | 1.10.6/1.11.1|
+| 3.2.8  | 1.9.8|
+| 2.2.11  | 1.7.7|
+| 2.1.3 | 1.6.2|
+| 2.0.3  | 1.5.13|
+| 1.0.0  | 1.5.6|
 
-####################################
+## Patch Notes
+--Update 4.2.7--
+Fixes:
+- Fixed Rumelian loyalist/radical fraction math clamping to 1 instead of using the actual pop fraction value
+- Fixed script math for subjects with high/low liberty desire operating on the running total instead of in sequence
+- On_action grefm_byz_culture_validation will no longer assume any primary cultures are present
+- On_action grefm_byz_culture_validation is now fired as part of grefm_form_byz_button's effect
+- Fixed bad effect sequencing in eqfm_karadag.112 breaking the scopes for eqfm_karadag.118
+- Reworked triggers for MON declare Kingdom/Principality buttons
+- Updated some outdated journal name references to use the journal's localization key
+
 
 --Update 4.2.6--
 Fixes:
