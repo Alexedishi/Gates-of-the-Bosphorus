@@ -198,24 +198,30 @@ Last Words by Koert Davidse: vimeo . com / 88034680
 New Additions:
 - ##Fully implemented the Young Turks content with varying outcomes for the Republican movements in the Ottoman Empire
 - ##New journal "The Foundation of the State" representing the multiple outcomes of Turkish identity after the failure of the Tanzimat
-- Two new Secret Police law variants "Palace Service" and "Teşkilat" to represent Ottoman internal security
 - ##New journal "The Lands of Kurdistan" for Kurdish revanchism
 - ##Rebuilt "The Teachings of al-Sanusi" into a struggle-style journal with new mechanics, events, and modifiers
-
 
 ---Minor Content--
 New Additions:
 - ##Implemented outcomes for the "The Ethiopian Frontier" journal
-- ##Added option to grefm_greece.021 to appoint Elimar of Oldenburg as heir of Greece
 - ##Fixed several issues that could derail Greece's "Military League" journal
 
-
 ---Bug Check---
-- Busted localization with Armansperg referring to himself during regency events
-- Reviewed Serbian Dynastic Rivalry math
+- 
+- 
 
 
 ####---------- Published Updates ----------####
+
+--Update 4.2.8--
+New Additions:
+- Two new Secret Police law variants "Palace Service" and "Teşkilat" to represent Ottoman internal security
+- ##Added option to grefm_greece.021 to appoint Elimar of Oldenburg as heir of Greece
+
+Fixes:
+- ##Fixed localization with Armansperg referring to himself during regency events
+- ##Reviewed Serbian Dynastic Rivalry math
+
 
 --Update 4.2.7--
 Fixes:
