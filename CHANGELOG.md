@@ -1,14 +1,14 @@
 ﻿## GATES OF THE BOSPHORUS CHANGELOG
 
-#### Mod Version: 4.2.7
-#### Game Version: 1.15.2
+#### Mod Version: 4.2.8
+#### Game Version: 1.15.3
 #### Author: Alexedishi
 
 ## Version Compatibility
 
 | GotB Release | Victoria 3 Version |
 |--------------|--------------------|
-| 4.2.7 | 1.15.3|
+| 4.2.8| 1.15.3|
 | 4.1.1 | 1.13.11/1.14.2|
 | 3.3.7  | 1.10.6/1.11.1|
 | 3.2.8  | 1.9.8|
@@ -26,6 +26,10 @@ New Additions:
 
 Balance:
 - Both grefm_greece.021 and grefm_greece.024 will spawn liberal movements if they don't exist yet
+- balkfm_mon_principality_button no longer requires owning all of STATE_MONTENEGRO
+- balkfm_mon_principality_button has an alternate trigger should MON be a subject
+- On_action gbbf_on_yug_formed will remove modifier_balkfm_declared_principality and modifier_balkfm_declared_principality if YUG was formed from MON
+- Added a fallback decision to Declare the Principality should MON lack its journal
 
 Fixes:
 - Fixed localization with Armansperg referring to himself during regency events
@@ -226,13 +230,13 @@ New Additions (turkfm):
 - New journal "Restoring Anadolu" in the event post-Ottoman TUR does not control all of Anatolia
 - New journal chain "The Rampaging Wolf" for post-Ottoman Turkish expansion
 - New journal "The Armenian Expulsions"
-- New building "Avret Pazarları" (Slave Market of Constantinople) with scripting for the Carcassian slave trade
+- New building "Avret Pazarları" (Slave Market of Constantinople) with scripting for the Circassian slave trade
 - New amendments "Çiftlik" for Land Reform and "Esir Pazari" for Slavery
 - New "Young Turks" political movement with "İttihadism" and "Kemalism" ideologies
 - Added a new formable tag "Turan"
 
 New Additions (mgrbfm):
-- New journal "The Ambitions of Muhammad 'Ali" representing the expansionist goals of Muhammad Ali
+- New journal "The Ambitions of Muhammad Ali" representing the expansionist goals of Muhammad Ali
 - New journal "The Dawn of the New Egypt" representing the modernization goals of Muhammad Ali
 - New journal "Taming the Nile" representing the long-winded struggle to control the waters of the Nile
 - New journal chain "The Egyptian Caliphate" representing the idea of an Egyptian Empire
@@ -268,7 +272,7 @@ Mod Integrations:
 V3 Patch 1.13 Related Changes:
 - Replaced most scopes to sr: with geographic region triggers
 - Updated journals to comply with new pinning params and widget injection
-- History-generated haracters now have defined home states
+- History-generated characters now have defined home states
 - Updated DLC icon
 - Removed usage of Memento Mori variable
 
@@ -289,7 +293,7 @@ Balancing/Adjustments:
 - je_balkfm_mon_military_reform now requires 10 military units and an Arms Industries building
 - Refactored multiple Romanian characters to use templates
 - Both TRI's and FZN's starting journals will activate after their war is resolved
-- Reworked wargoal enforcement detection for Balkan Situation escalation/deescalation
+- Reworked war goal enforcement detection for Balkan Situation escalation/deescalation
 - Merged je_eqfm_senusiyya_main and je_eqfm_senusiyya_sub into je_eqfm_senusiyya
 - Added 6 Sulfur resources to Kosovo
 - Added Silk Plantation resource to Bosnia
@@ -306,7 +310,7 @@ Balancing/Adjustments:
 - "Westernized Thought" modifier changed to be a decaying modifier
 
 Fixes:
-- Large localization pass to fix typos, formatting, puncutation, etc.
+- Large localization pass to fix typos, formatting, punctuation, etc.
 - Reworked script handling the creation and tracking of Serbian dynastic heads
 - Updated Balkan situation localization to better indicate sources of escalation/descalation
 - Fixed a case where subjects could get stuck as Eyalets
@@ -352,9 +356,9 @@ Fixes:
 - Fixed broken scopes in eqfm_balkans.103 and .124
 
 Notes:
-- [!!] The "Young Turks," "Amrenian Expulsions, and "Metaxism" journals are in a beta state, please report issues to the Steam page/Discord
+- [!!] The "Young Turks," "Armenian Expulsions, and "Metaxism" journals are in a beta state, please report issues to the Steam page/Discord
 - The journal entry "The Teachings of al-Sanusi" has been temporarily disabled; this needs a few more weeks of work to be ready
-- Egypt and Fezzan are now in scope- Arabian Peninsular, Pan-Arab, and Muslim content remain *out of scope*
+- Egypt and Fezzan are now in scope: Arabian Peninsular, Pan-Arab, and Muslim content remain *out of scope*
 - Libyan and Tunisian content split from "turkfm" into "mgrbfm"
 
 
@@ -395,7 +399,7 @@ New Additions:
 
 Balancing/Adjustments:
 - Serbian Empire tag now uses Serbia's flags
-- Removed Greek Formables game rule
+- Removed Greek formable tags game rule
 
 Fixes:
 - Removed broken tooltip from Greek Empire tag name
@@ -628,7 +632,7 @@ Balancing/Adjustments:
 
 Fixes:
 - Several localization fixes
-- Removed the Accelerate/Mitigate Tensions diplo actions and replaced them with scripted buttons for performance reasons
+- Removed the Accelerate/Mitigate Tensions diplomatic actions and replaced them with scripted buttons for performance reasons
 - Bulgarian National Awakening events will now only fire for Bulgaria
 - The Senussi journal now removes its modifier on completion
 - "Embrace Senussi" button is now possible for non-TRI tags
@@ -683,7 +687,7 @@ Fixes:
 
 ### Update 3.2.4
 New Additions:
-- Added a game rule to remove culture limitations on Greek formables (are you happy now, you filthy casuals?)
+- Added a game rule to remove culture limitations on Greek formable tags (are you happy now, you filthy casuals?)
 - Added a game rule to spawn Yanya and Silistra at game start if playing as the Ottomans
 
 Balancing/Adjustments:
@@ -738,7 +742,7 @@ Balancing/Adjustments:
 - Removed bespoke country secession scripting and reworked the Race Riot scripting
 - Reduced needed number of pirate expeditions to 4 from 5
 - Reduced maximum peril limit for Pirate Expeditions down to 5 from 8
-- Split The Rise of Nationalism progressbar into two progressbars with script value breakdowns
+- Split The Rise of Nationalism progressbar into two progress bars with script value breakdowns
 - Added several details to Ottoman journals to expose underlying values/variables
 - Rebalanced Tanzimat progress factors
 - Removed landowners from the starting Ottoman government
@@ -830,7 +834,7 @@ Balancing/Adjustments:
 - The "National Awakening" journal will now boost progress in the "Earning Recognition" journal
 - Added Liberty Desire reduction to Rumelia if they are a subject of Bulgaria
 - Added progress bars to Battenburg Monarchy journal
-- Updated ai_change blocks to use script math
+- Updated `ai_change` blocks to use script math
 - Replaced has_diplomatic_pact with any_scope_treaty where appropriate
 - Removed Turkish building rework
 - Moved large amounts of history effects from GLOBAL into the appropriate history files
@@ -868,7 +872,7 @@ New Additions:
 
 Fixes:
 - Moved "Epitaph of Seikilos" sfx to grefm.275
-- Fixed "Support Hellene Gunnrunners" button never becoming visible
+- Fixed "Support Hellene Gun-runners" button never becoming visible
 - Removed redundant modifier loc in grefm
 - Lots of script cleanup thanks to moving to IntelliJ
 - Removed /dlc directory; this is unneeded
@@ -882,7 +886,7 @@ Technical:
 
 ### Update 3.0.4
 New Additions:
-- Added tablemap coin graphic courtesy of LordR
+- Added table map coin graphic courtesy of LordR
 - Added a new Empire-tier country tag "Graia" to represent the Hydrid Greek identity Empire
 
 Balancing/Adjustments:
@@ -915,11 +919,11 @@ New Additions:
 - Added a new custom loc for controlling Constantinople with Autocephaly
 
 Balancing/Adjustments:
-- je_grefm_greater_greece now requires completing the Greek Nationalism journal with a hydrid identity choice
+- je_grefm_greater_greece now requires completing the Greek Nationalism journal with a hybrid identity choice
 - je_grefm_greater_greece will now appear for Theodoro
 
 Fixes:
-- Fixed CTD in grefm.300 and added superevent window to grefm.800
+- Fixed CTD in grefm.300 and added super event window to grefm.800
 - Adjusted Seat Controller custom loc and associated scripted effect
 
 
@@ -934,7 +938,7 @@ New Additions:
 - Reworked "Sick Man" journal to represent the fight to hold onto and reclaim Ottoman territories and subjects
 - New "Reordering the Empire" journal representing the attempts to modernize the Imperial administrative apparatus
 - New "Rise of Nationalism" struggle-like journal integrating and expanding the "Eastern Question" content
-- New Social Heirarchy and Institution representing the Millet System
+- New Social Hierarchy and Institution representing the Millet System
 - New Ideologies to better reflect Ottomanism vs Islamism
 - New Journal "The Pirates of the Adriatic" for Albanian Piracy
  -New Journals "Entrenching the State" & "Securing the Desert" for Libya
@@ -967,7 +971,7 @@ Balancing/Adjustments:
 #### grefm
 - Greek Revolt mechanics integrated into the Rise of Nationalism and Eastern Question journals
 - Removed the Greek Separatism journal & events
-- Changed the "hellene" culture key back to "greek" for compatibility and instead replaced the localization
+- Changed the `hellene` culture key back to `greek` for compatibility and instead replaced the localization
 - Cappadocia, Theodoro, and Trebizond are no longer visible on the map in sandbox mode
 - Added Government Administration PMs to the Mega Palation
 - Moved Chariot Racing content into a series of PMs for the Hippodrome
@@ -976,7 +980,7 @@ Balancing/Adjustments:
 - Added tooltips to the Embrace Identity buttons to warn players about primary culture shifts
 - Megali Idea variants will fail if a country is missing the appropriate culture
 - Megali Idea variants will not activate if a country already has an active variant
-- Set up BYZ and GRE_HEL formables to exclude the primary culture of the opposite tag
+- Set up BYZ and GRE_HEL formable tags to exclude the primary culture of the opposite tag
 - Removed greek culture from BYZ
 - Hydrid Identity button now requires pan-nationalism
 #### turkfm
@@ -1040,13 +1044,13 @@ Balancing/Adjustments:
 -Changed the "Foment Unrest in Austria" button to only target Transylvania
 -Expanded & improved tooltips in the Romanian journals
 -Added radicalism and modifiers to grefm.142 to make the "Consider Alternate Sites" button more impactful
--Changed the Megali Idea invalid conditions into proper tooltipped fail conditions
+-Changed the Megali Idea invalid conditions into proper tooltips
 
 
 ### Update 2.3.2
 Fixes:
 -Changed Urum culture faith to Orthodox (Theodoro now correctly starts as Orthodox)
--Replaced a subtract with an add in the Khoine progress math
+-Replaced a "subtract" with an "add" in the Khoine progress math
 
 
 ### Update 2.3.1
@@ -1059,8 +1063,8 @@ Balancing/Adjustments:
 New Additions:
 -New journal "A Greek King" representing an alt-history search for a native-Greek king with options to exit the Bavarocracy early
 -New journal "Scions of Rhōmanía" as a Rhomaios variant of the Megali Idea
--New journals "The Greek Plan" & "The Last of the Romans" as an Urum variant of the Megali Idea event chain
--Expanded "Greek Nationalism" journal, reflecting the struggle between Ancient Greek & Byzantine identities
+-New journals "The Greek Plan" & "The Last of the Romans" as Urum variants of the Megali Idea event chain
+-Expanded "Greek Nationalism" journal, reflecting the struggle between Hellenic & Byzantine identities
 -Formation of Byzantium (BYZ) and the Hellenic Empire (HEMP) are now enabled by Greek Nationalism outcomes
 -Expanded Archaeology journal, allowing players to focus on Byzantine sites over Greek sites
 -New dynamic names for BYZ & HEMP
@@ -1072,8 +1076,8 @@ Balancing/Adjustments:
 -Merged all Bavarocracy narrative journals into the main journal
 -Removed Compulsory Primary School requirement from "The Language Question"
 -Removed the "Grecoturkism" journal and events; if it ever returns it will *not* be in that form
--Byzantium (BYZ) & Yugoslavia (YUG) tags restored as formables
--Hellenic Empire (HEMP), Serbian Empire (SRPS) & Bulgarian Empire (TSAR) tags added as formables
+-Byzantium (BYZ) & Yugoslavia (YUG) tags restored as formable tags
+-Hellenic Empire (HEMP), Serbian Empire (SRPS) & Bulgarian Empire (TSAR) tags added as formable tags
 -Removed Eastern Roman Empire (ERE) tag and its associated decision
 -Removed Roman Empire (SPQR) tag, it is now a dynamic name for BYZ
 -Removed the Orthodox Realms (ODXY) event chain
@@ -1085,7 +1089,7 @@ Balancing/Adjustments:
 -Changed the University of Athens event to add university throughput
 -Reduced Agitator slots and IG buff from Westernized Thought modifier
 -Adjusted the ratio of Hellene:Rhomaios pops
--Added South German pops to Greece; these will be removed if the Bavarian Auxilliaries are dismissed
+-Added South German pops to Greece; these will be removed if the Bavarian Auxiliaries are dismissed
 -Greek Homeland events will now occur for both Hellene and Rhomaios countries (you still need Civilizing Mission)
 -Added tooltip to Foment Unrest buttons indicating that they will cause a diplomatic incident
 -Reduced Bureaucracy cost of Draining Lake Kopais to -100 down from -200
@@ -1233,7 +1237,7 @@ Notes:
 
 ### Update 2.2.2
 Fixes:
--Samos history and diplomatic history moved to GLOBAL to fix CTD with ANZFP mod
+-Samos history and diplomatic history moved to `GLOBAL` to fix CTD with ANZFP mod
 
 
 ### Update 2.2.1
@@ -1266,7 +1270,7 @@ New Additions:
 Balancing/Adjustments:
 -Greece, Montenegro, Serbia, and Romania now start with their initial journals assigned (Ionian Islands, Samos, and Silistra have this by design as well)
 -Bavarocracy journal now uses script values instead of variables and custom loc
--Added scripted progressbars to the Greek Language Journal for each dialect
+-Added scripted progress bars to the Greek Language Journal for each dialect
 -Adjusted Byzantium path variables for increased flexibility to give more tags access to forming Byzantium in the future
 -Added several new toast messages for eocfm events/actions
 -Adjusted triggers for the Rumelian union/annexation buttons
@@ -1284,17 +1288,17 @@ Fixes:
 ### Update 2.1.6
 Fixes/Adjustments:
 -Building the Peles Castle will now correctly remove the construction penalties
--Added a fallback decision to remove the modifiers incase they get stuck
+-Added a fallback decision to remove the modifiers in case they get stuck
 -Peles Castle decision now correctly checks to make sure the castle exists
 
 
 ### Update 2.1.5
 Fixes/Adjustments:
 -Fixed Scripting for Revolt Buttons
--Added ai_chance to the Greek Separatism buttons to avoid going bankrupt from supporting separatism
+-Added `ai_chance` to the Greek Separatism buttons to avoid going bankrupt from supporting separatism
 -Fixed an incorrect variable trigger preventing the Turkish homelands event
 -14 Regions journal will be available immediately after forming BYZ/ERE
--Option to Elect a member of House Ypsilantis to the greek throne has been switched to always appear
+-Option to Elect a member of House Ypsilantis to the Greek throne has been switched to always appear
 -Option to abolish the monarchy in "An Elected Monarch" will enact Parliamentary Republic instead of Presidential. It still requires Egalitarianism to appear.
 
 
@@ -1313,10 +1317,10 @@ Balancing/Adjustments:
 	-Old Royal Palace is now available during the Bavarocracy journal chain instead of after abandoning the Byzantine Restoration
 	-Added new scripted button to get foreign loans
 	-New event "The Philorthodox Conspiracy" behaves like a grefm-specific version of eocfm.006
-	-Constitution modifiers also impact political strength on top of opinion.
+	-Constitution modifiers also impact political strength on top of opinion
 -Reworked the "Tyranny of House Wittelsbach" journal; The timeout is now a progress bar that depends on IG clout, enacted laws, and ruler popularity.
 -Reworked the completion requirements of "A Bavarian Greece"; it now behaves as an inverse Stamp Out Monarchy journal
--The Megali Idea opening event now adds all claims at once; grefm.200/201 have been merged and the Treaty of Laussane option has been removed
+-The Megali Idea opening event now adds all claims at once; grefm.200/201 have been merged and the Treaty of Lausanne option has been removed
 -Reworked events for Archaeology, some have been demoted to notifications and others have new options
 -Integrated the Mega Palation survey button into "The 14 Regions"
 -Removed Hippodrome survey
@@ -1332,7 +1336,7 @@ Balancing/Adjustments:
 -eqfm rebellion effect now creates a dominion with an option to grant autonomy to bring it in line with how grefm rebellions behave
 
 Fixes:
--"Comission Icon" button will now be disabled if the event is active
+-"Commission Icon" button will now be disabled if the event is active
 -Stop Church Subsidies button is now visible regardless of your current amount of PA
 -Epirote Revolt event now snatches all Greek pops in Ottoman Albania and moves them to Epirote Albania
 -Fixed a trigger issue preventing the stop subsides button from appearing if you have don't have enough PA.
@@ -1352,7 +1356,7 @@ New Additions:
 Balancing/Adjustments:
 -Natural secessions in the Balkans will place the struggle into Deconfliction
 -All tension events for the Ottomans now send feed notifications
- -Requirement to abolish State Religon replaced with Peasant Levies in "Regulamentul: Legal Standards"
+ -Requirement to abolish State Religion replaced with Peasant Levies in "Regulamentul: Legal Standards"
 -Exposed values for Serbian Dynastic Rivalry and reworked the underlying scripting to support this
 Fixes:
 -Eastern Question rioting event will now correctly trigger at high tension
@@ -1393,11 +1397,11 @@ Fixes:
 • First Chapter of Yugoslavian Content:
 	-Načertanije: Reworked to provide a path to Yugoslavian formation. Take charge of the Yugoslavian cause and diplomatically annex other Yugoslav nations to form Yugoslavia.
 • Second Chapter of Serbian Content:
-	-Cementing the Monarchy: Balance the reactions of Serbian and Turkish politicians to the Declaraton of a Hereditary Monarchy.
-	-Constitutionalism: Guide Serbia through poltical reform under the influence of Ristic.
+	-Cementing the Monarchy: Balance the reactions of Serbian and Turkish politicians to the Declaration of a Hereditary Monarchy.
+	-Constitutionalism: Guide Serbia through political reform under the influence of Ristic.
 	-Greater Serbia: Reject Yugoslavism and restore the Serbian Empire.
 • Expansion of Content for the Balkans Struggle:
-	-The Eastern Question: Defend or Oppose Ottoman interests in Rumelia or take the reigns as the Sultan as the peoples of the Balkans struggle to break free.
+	-The Eastern Question: Defend or Oppose Ottoman interests in Rumelia or take the reins as the Sultan as the peoples of the Balkans struggle to break free.
 	-20 new events and two journals representing the simmering separatism in the Balkans.
 • First Chapter of Romanian Flavor:
 	-The Regulamentul Organic: Guide the Romanian Principalities through their transition from post-Ottoman state & elect a new Hospodar every 7 years.
@@ -1436,7 +1440,7 @@ Fixes:
 -Updated to Vic3 1.6
 -Fixed an issue where the crisis variables were not properly removed following a Turkish victory
 -Changed Ferdinand I's last name to Sakskoburggotski (this is anachronistic, but it fits better in the GUI)
--Removed some Bulgarian names from the localization that are now covered by the vanilla localization
+-Removed Bulgarian names covered by base game
 
 
 ### Update 2.0.2
@@ -1447,7 +1451,7 @@ Fixes:
 ### Update 2.0.1
 -Fixed Obrenović and Karađorđević script values and tooltips incorrectly aligning them to Russia and Austria respectively.
 -Added new checks to the GEC Warmup event. Now checks for TUR to not be a subject or junior in a CU. Crisis will not fire at all once TUR has researched pan-nationalism.
--Added a tooltippable to the Patriarch Authority JE explaining all possible sources of PA.
+-Added a tooltip to the Patriarch Authority JE explaining all possible sources of PA.
 -Added status_desc to the Cretan Revolts JE so Muslim nations can see the current revolt momentum
 -Added event recruiting countries with alliances/defensive pacts to defend TUR
 
@@ -1455,7 +1459,7 @@ Fixes:
 ## Update 2.0 (*Major Update*)
 *Mod Rename to "Greece, Byzantium, and the Balkans Flavor" (GBBF)*
 
-• Third Chapter of Content for Greece representing the role of Venizelos in poltitics.
+• Third Chapter of Content for Greece representing the role of Venizelos in politics.
 	• Venizelism: Take Greece along either a republican or monarchist path by either embracing or opposing the reforms of Venizelos.
 	• Greater Greece: Guide Greece through the build-up to the Balkan Wars and the greater question of its role in the Balkans.
 	
@@ -1492,9 +1496,9 @@ NOTE FOR TRANSLATION MODS: *Every event* in byzfm has been reordered or modified
 	• Added alternate pathways to trigger "A Cretan Champion" assuming you don't meet the conditions for "The Military League"
 	• Added event reminding the player that they have a claim on Thessaly (this is a vanilla feature) and don't have to wait for the Megali Idea
 	• Ionian Islands receives claims on Attica, Peloponnese, and Thessaly if they go independent (they can already receive the Megali Idea)
-	• Epirus revolt will take chunks of Thessaly if its still owned by the Ottomans
+	• Epirus revolt will take chunks of Thessaly if it's still owned by the Ottomans
 	• Event will trigger allowing Epirus to join the Greek market if they manage to become independent
-	• Reworked how the cretan revolts journal is handed off between countries that conquer Crete
+	• Reworked how the Cretan revolts journal is handed off between countries that conquer Crete
 	• Fixed localization problem with the Turkish Homeland events
 	• Women's journal will only fire for Greece
 
@@ -1519,7 +1523,7 @@ NOTE FOR TRANSLATION MODS: *Every event* in byzfm has been reordered or modified
 1.1.1 **Minor Update**
 • Minor Adjustments/Fixes on the Greece Side:
 	• Added discrete journal groups for a total of 10 groups
-	• Added Trikoupis as a character (along with Andreas Metaxas, Alexandros Kontostavlos, Nikitas Stamatelopoulos, and 	Kanellos Deligiannis)
+	• Added Trikoupis as a character (along with Andreas Metaxas, Alexandros Kontostavlos, Nikitas Stamatelopoulos, and Kanellos Deligiannis)
 	• Added a new event/modifier for Greece's long history of maritime shipping
 	• Removed the progress bar from the Lake Kopais journal; it was misleading
 	• Minor adjustment to the Cretan Revolts
@@ -1531,7 +1535,7 @@ NOTE FOR TRANSLATION MODS: *Every event* in byzfm has been reordered or modified
 
 1.1 **Major Update "Trikoupis"
 • New Content for Greece:
-	• The Dedilomeni Principle: Establish legitimacy in the democractic process under George I.
+	• The Dedilomeni Principle: Establish legitimacy in the democratic process under George I.
 	• The Military League: Experience a new series of events and journals through the Military League and the Rise of Venizelos.
 	• Greek Nationalism: Follow a series of journal entries and events to establish a discrete Greek identity separate from Slavic or Turkish influence.
 	• Greek Cultural Roots: Conduct a series of excavations for the Greek Archeological Service
@@ -1548,7 +1552,7 @@ NOTE FOR TRANSLATION MODS: *Every event* in byzfm has been reordered or modified
 	• Decision to change tag to the Eastern Roman Empire (c:ERE)
 	• A silly event involving the Hippodrome
 	• Small tweaks to the event chains for rebuilding the Imperial Palace and Hippodrome
-	• Fixed the Crusade DP (now uses the "Make Protectorate" wargoal)
+	• Fixed the Crusade DP (now uses the "Make Protectorate" war goal)
 
 
 1.0.1 **Minor Update**
@@ -1570,7 +1574,7 @@ NOTE FOR TRANSLATION MODS: *Every event* in byzfm has been reordered or modified
 • Content for Byzantium:
 	• The Byzantine Restoration: Events and journal entries to reclaim the former Eastern Roman Empire.
 	• Alt-history for Byzantium: Branching event chain to reform the Roman Empire, reclaim the lands conquered by the Muslims, or establish control over the Orthodox peoples each having a new country tag and flag.
-	• Ability to rebuild the Imperial Palace and the Hippodrome, along with a decision to revive chariot racing (replaces the Olypmics).
+	• Ability to rebuild the Imperial Palace and the Hippodrome, along with a decision to revive chariot racing (replaces the Olympics).
 	• Theodoro and Trebizond as releasable tags.
 	• Homeland events regarding Turkish homelands in Anatolia.
 	• Dynamic names for Byzantium
