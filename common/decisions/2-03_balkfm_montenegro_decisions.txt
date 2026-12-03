@@ -1,10 +1,46 @@
-﻿balkfm_mon_declare_kingdom_decision = {
+﻿balkfm_mon_declare_principality_decision = {
+	is_shown = {
+		c:MON ?= this
+		NOR = {
+			has_journal_entry = je_balkfm_mon_prince_bishopric
+			has_modifier = modifier_balkfm_declared_principality
+			has_modifier = modifier_balkfm_declared_kingdom
+		}
+	}
+	
+	possible = {
+		NOT = {
+			has_law_or_variant = law_type:law_theocracy
+		}
+		OR = {
+			gbbf_positive_relations_with_all_christian_great_powers_in_region_trigger = yes
+			country_rank >= rank_value:minor_power
+			trigger_if = {
+				limit = {
+					is_subject = yes
+				}
+				gbbf_has_support_independence_from_great_power_trigger = yes
+			}
+		}
+		is_diplomatic_play_committed_participant = no
+		is_at_war = no
+	}
+	
+	when_taken = {
+		add_modifier = modifier_balkfm_declared_principality
+	}
+	
+	ai_chance = {
+		value = 100
+	}
+}
+
+balkfm_mon_declare_kingdom_decision = {
 	is_shown = {
 		c:MON ?= this
 		has_modifier = modifier_balkfm_declared_principality
-		NOR = {
+		NOT = {
 			has_modifier = modifier_balkfm_declared_kingdom
-			has_journal_entry = je_balkfm_mon_nationalism
 		}
 	}
 	
