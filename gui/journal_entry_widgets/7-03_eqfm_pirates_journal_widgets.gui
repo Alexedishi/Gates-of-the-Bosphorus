@@ -59,7 +59,7 @@ types gbbf_journal_entry_widget_types {
 				onclick = "[GetVariableSystem.Set('eqfm_pirates_tab', 'overview')]"
 			}
 			
-			# STATE REGIONS TAB
+			# EXPEDITIONS TAB
 			blockoverride "second_button" {
 				text = "eqfm_gui_pirates_expeditions_header"
 			}
@@ -67,10 +67,16 @@ types gbbf_journal_entry_widget_types {
 				text = "eqfm_gui_pirates_expeditions_header"
 			}
 			blockoverride "second_button_visibility_checked" {
-				visible = "[Not(GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions'))]"
+				visible = "[And(
+					GetScriptedGui('eqfm_pirates_journal_involvement_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope ).End),
+					Not(GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions'))
+				)]"
 			}
 			blockoverride "second_button_visibility" {
-				visible = "[GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions')]"
+				visible = "[And(
+					GetScriptedGui('eqfm_pirates_journal_involvement_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope ).End),
+					GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions')
+				)]"
 			}
 			blockoverride "second_button_click" {
 				onclick = "[GetVariableSystem.Set('eqfm_pirates_tab', 'expeditions')]"
@@ -156,7 +162,10 @@ types gbbf_journal_entry_widget_types {
 		spacing = 5
 		margin = { 10 10 }
 		
-		visible = "[GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions')]"
+		visible = "[And(
+			GetScriptedGui('eqfm_pirates_journal_involvement_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope ).End),
+			GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions')
+		)]"
 		
 		using = entry_bg_fancy
 		
