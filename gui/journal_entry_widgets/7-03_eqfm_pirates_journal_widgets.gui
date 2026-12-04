@@ -21,14 +21,8 @@ flowcontainer = {
 		spacing = 5
 		
 		eqfm_pirates_tab_buttons = {}
-		com_journal_reason_text = {
-			visible = "[Or(
-				GetVariableSystem.HasValue('eqfm_pirates_tab', 'overview'),
-				Not(GetVariableSystem.Exists('eqfm_pirates_tab'))
-			)]"
-			maximumsize = { 520 -1 }
-		}
-		eqfm_priates_georegion_tab = {}
+		eqfm_pirates_overview_tab = {}
+		eqfm_priates_expeditions_tab = {}
 		eqfm_priates_involvement_tab = {}
 	}
 }
@@ -101,21 +95,226 @@ types gbbf_journal_entry_widget_types {
 		}
 	}
 	
+	type eqfm_pirates_overview_tab = flowcontainer {
+		parentanchor = top|hcenter
+		direction = vertical
+		minimumsize = { 540 -1 }
+		spacing = 5
+		margin = { 0 10 }
+		margin_bottom = 5
+		
+		visible = "[Or(
+			GetVariableSystem.HasValue('eqfm_pirates_tab', 'overview'),
+			Not(GetVariableSystem.Exists('eqfm_pirates_tab'))
+		)]"
+		
+		default_header_clean_faded = {
+			parentanchor = top|hcenter
+			size = { 520 40 }
+			blockoverride "text" {
+				text = "eqfm_gui_adriatic_situation_header"
+			}
+		}
+		
+		com_journal_reason_text = {
+			maximumsize = { 520 -1 }
+		}
+		
+		default_header_clean_faded = {
+			parentanchor = top|hcenter
+			size = { 520 40 }
+			blockoverride "text" {
+				text = "eqfm_gui_adriatic_main_actions_header"
+			}
+		}
+		
+		flowcontainer = {
+			parentanchor = top|hcenter
+			direction = vertical
+			minimumsize = { 520 -1 }
+			spacing = 5
+			margin = { 0 5 }
+			
+			background = {
+				using = entry_bg
+			}
+			
+			datamodel = "[JournalEntry.GetScriptedButtons]"
+			
+			item = {
+				eqfm_pirates_scripted_button = {
+					visible = "[ScriptedButton.HasTag('decision')]"
+				}
+			}
+		}
+	}
+	
 	type eqfm_priates_expeditions_tab = flowcontainer {
 		parentanchor = top|hcenter
-		minimumsize = { 540 100 }
+		direction = vertical
+		minimumsize = { 540 -1 }
+		spacing = 5
+		margin = { 10 10 }
 		
-		background = {
-			using = entry_bg
+		visible = "[GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions')]"
+		
+		using = entry_bg_fancy
+		
+		default_header_clean_faded = {
+			parentanchor = top|hcenter
+			size = { 520 40 }
+			blockoverride "text" {
+				text = "eqfm_gui_adriatic_presence_header"
+			}
+		}
+		
+		flowcontainer = {
+			parentanchor = top|left
+			direction = vertical
+			minimumsize = { 250 -1 }
+			spacing = 5
+			margin_top = 5
+			margin_left = 10
+			margin_bottom = 5
+			
+			textbox = {
+				parentanchor = top|left
+				align = nobaseline
+				autoresize = yes
+				max_width = 480
+				elide = right
+				fontsize_min = 16
+				text = "eqfm_gui_adriatic_presence_states"
+			}
+			
+			textbox = {
+				parentanchor = top|left
+				align = left|nobaseline
+				autoresize = yes
+				max_width = 480
+				elide = right
+				fontsize_min = 16
+				text = "eqfm_gui_adriatic_presence_projection"
+			}
+			
+			textbox = {
+				parentanchor = top|left
+				align = nobaseline
+				autoresize = yes
+				max_width = 480
+				elide = right
+				fontsize_min = 16
+				text = "eqfm_gui_adriatic_presence_impact"
+			}
+		}
+		
+		default_header_clean_faded = {
+			parentanchor = top|hcenter
+			size = { 520 40 }
+			blockoverride "text" {
+				text = "eqfm_gui_adriatic_expeditions_header"
+			}
+		}
+		
+		textbox = {
+			parentanchor = top|hcenter
+			margin = { 0 10 }
+			align = center|nobaseline
+			autoresize = yes
+			multiline = yes
+			max_width = 480
+			elide = right
+			fontsize = 18
+			text = "eqfm_gui_adriatic_expeditions_none"
+			
+			background = {
+				using = dark_area
+				alpha = 0.5
+				margin = { 10 10 }
+				
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+				
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_vertical_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+					alpha = 0.5
+				}
+			}
+		}
+		
+		flowcontainer = {
+			parentanchor = top|hcenter
+			direction = vertical
+			minimumsize = { 480 -1 }
+			spacing = 5
+			margin = { 5 5 }
+			
+			background = {
+				using = entry_bg
+			}
+			
+			datamodel = "[JournalEntry.GetScriptedButtons]"
+			
+			item = {
+				eqfm_pirates_scripted_button = {
+					visible = "[ScriptedButton.HasTag('expedition')]"
+				}
+			}
 		}
 	}
 	
 	type eqfm_priates_involvement_tab = flowcontainer {
 		parentanchor = top|hcenter
 		minimumsize = { 540 100 }
+		visible = "[GetVariableSystem.HasValue('eqfm_pirates_tab', 'involvement')]"
 		
 		background = {
 			using = entry_bg
+		}
+	}
+	
+	type eqfm_pirates_scripted_button = button {
+		parentanchor = top|hcenter
+		size = { 420 40 }
+		using = default_button
+		margin_left = 15
+		
+		enabled = "[ScriptedButton.IsPossible]"
+		onclick = "[ScriptedButton.ExecuteEffect]"
+		using = select_button_sound
+		tooltip = "[ScriptedButton.GetDesc]"
+		
+		flowcontainer = {
+			parentanchor = left|vcenter
+			direction = horizontal
+			margin_left  = 10
+			
+			icon = {
+				parentanchor = left|vcenter
+				visible = "[ScriptedButton.HasIcon]"
+				texture = "[ScriptedButton.GetIcon]"
+				size = { 28 28 }
+			}
+			
+			textbox = {
+				parentanchor = left|vcenter
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				
+				raw_text = "[ScriptedButton.GetName]"
+				autoresize = yes
+				align = nobaseline
+				fontsize = 20
+				elide = right
+				margin = { 5 0 }
+			}
 		}
 	}
 }
