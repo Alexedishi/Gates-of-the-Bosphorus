@@ -1,6 +1,6 @@
 ﻿## GATES OF THE BOSPHORUS CHANGELOG
 
-#### Mod Version: 4.2.10
+#### Mod Version: 4.2.11
 #### Game Version: 1.15.3
 #### Author: Alexedishi
 
@@ -19,7 +19,7 @@
 
 
 ## Patch Notes
-### Update 4.2.110
+### Update 4.2.11
 New Additions:
 - ##New journal widget for the Pirates of the Adriatic journal
 - ##Reworked the PotA journal to behave less like a traditional expedition
@@ -30,9 +30,15 @@ Fixes:
 - ##
 
 
+### Update 4.2.10
+Fixes:
+- Replace balkfm_country_has_yugoslav_culture_trigger with balkfm_country_is_eligible_for_yugoslavism_trigger
+
+
 ### Update 4.2.9
 Fixes:
 - Reverted starting regency for GRE due to collision with engine handling
+
 
 ### Update 4.2.8
 New Additions:
