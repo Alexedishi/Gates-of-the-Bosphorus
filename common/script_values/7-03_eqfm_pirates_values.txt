@@ -1,4 +1,73 @@
-﻿eqfm_adriatic_states_value = {
+﻿eqfm_pirates_progress_value = {
+	value = 0
+	every_scope_je_involved = {
+		add = var:eqfm_adriatic_expedition_progress_var
+	}
+}
+
+eqfm_adriatic_expedition_progress_value = {
+	value = 0
+	if = {
+		limit = {
+			eqfm_has_adriatic_expedition_trigger = yes
+		}
+		add = {
+			desc = eqfm_value_from_adriatic_expedition
+			value = {
+				add = naval_power_projection
+				divide = 100
+				round_to = 0.01
+			}
+		}
+	}
+	add = {
+		desc = eqfm_value_from_naval_forts
+		value = {
+			every_scope_state = {
+				limit = {
+					is_in_geographic_region = geographic_region_adriatic_sea
+				}
+				every_scope_building = {
+					limit = {
+						is_building_type = building_naval_fortification
+					}
+					add = level
+				}
+			}
+			divide = 10
+		}
+	}
+	if = {
+		limit = {
+			any_scope_fleet = {
+				has_naval_mission_in_region = {
+					type = naval_mission_type_hunt_pirates
+					region = sr:region_adriatic_sea
+				}
+			}
+		}
+		add = {
+			desc = eqfm_value_from_piracy_mission
+			value = {
+				ordered_scope_fleet = {
+					limit = {
+						has_naval_mission_in_region = {
+							type = naval_mission_type_hunt_pirates
+							region = sr:region_adriatic_sea
+						}
+					}
+					order_by = detection
+					position = 0
+					add = {
+						value = detection
+					}
+				}
+			}
+		}
+	}
+}
+
+eqfm_adriatic_states_value = {
 	value = 0
 	every_scope_state = {
 		limit = {
