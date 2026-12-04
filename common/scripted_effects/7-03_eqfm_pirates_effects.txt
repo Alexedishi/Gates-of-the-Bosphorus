@@ -33,8 +33,9 @@
 	}
 }
 
-eqfm_update_adriatic_journal_variables_effect = {
-	## Step 1, Check for pirate leader
+## FIRE THIS FROM THE JOURNAL_ENTRY SCOPE
+eqfm_monthly_adriatic_variables_effect = {
+	## Step 1, Check for pirate leader; recapture/regen as needed
 	if = {
 		limit = {
 			any_character_in_void = {
@@ -73,21 +74,54 @@ eqfm_update_adriatic_journal_variables_effect = {
 			post_notification = eqfm_jack_sparrow_reincarnated
 		}
 	}
+	set_variable = {
+		name = eqfm_jack_sparrow_var
+		value = scope:eqfm_jack_sparrow_scope
+	}
+	set_variable = {
+		name = eqfm_jack_sparrow_var
+		value = scope:eqfm_jack_sparrow_scope
+	}
 	
-	## Step 2, Update Lists and progress bars
-	global_var:je_eqfm_pirates_of_the_adriatic = {
-		set_variable = {
-			name = eqfm_jack_sparrow_var
-			value = scope:eqfm_jack_sparrow_scope
+	# Step 2, Update variable maps
+	clear_variable_map = eqfm_pirates_presence_map
+	clear_variable_map = eqfm_pirates_projection_map
+	clear_variable_map = eqfm_pirates_contribution_map
+	every_scope_je_involved = {
+		save_scope_as = eqfm_involved_scope
+		scope:journal_entry = {
+			add_to_variable_map = {
+				name = eqfm_pirates_presence_map
+				key = scope:eqfm_involved_scope
+				value = scope:eqfm_involved_scope.eqfm_adriatic_states_value
+			}
+			add_to_variable_map = {
+				name = eqfm_pirates_projection_map
+				key = scope:eqfm_involved_scope
+				value = scope:eqfm_involved_scope.naval_power_projection
+			}
+			add_to_variable_map = {
+				name = eqfm_pirates_contribution_map
+				key = scope:eqfm_involved_scope
+				value = scope:eqfm_involved_scope.eqfm_adriatic_expedition_progress_value
+			}
 		}
-		set_variable = {
-			name = eqfm_jack_sparrow_var
-			value = scope:eqfm_jack_sparrow_scope
-		}
-		set_bar_progress = {
-			name = eqfm_jack_sparrow_progress_bar
-			value = var:eqfm_pirates_var
-		}
+	}
+	
+	# Step 3, Execute math and Update Progress Bar
+	set_variable = {
+		name = eqfm_pirates_progress_var
+		value = eqfm_pirates_progress_value
+	}
+	com_change_and_clamp_variable = {
+		name = eqfm_pirates_var
+		value = var:eqfm_pirates_progress_var
+		max = 100
+		min = 0
+	}
+	set_bar_progress = {
+		name = eqfm_jack_sparrow_progress_bar
+		value = var:eqfm_pirates_var
 	}
 }
 
