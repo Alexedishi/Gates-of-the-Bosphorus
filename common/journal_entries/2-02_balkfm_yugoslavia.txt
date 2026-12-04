@@ -240,7 +240,7 @@ je_balkfm_yugoslav_project = {
 	}
 
 	should_be_involved = {
-		balkfm_country_has_yugoslav_culture_trigger = yes
+		balkfm_country_is_eligible_for_yugoslavism_trigger = yes
 	}
 
 	should_show_when_not_involved = {
@@ -281,7 +281,7 @@ je_balkfm_yugoslav_project = {
 	on_become_involved_after_activation = {
 		if = {
 			limit = {
-				balkfm_country_has_yugoslav_culture_trigger = yes
+				balkfm_country_is_eligible_for_yugoslavism_trigger = yes
 				NOT = {
 					has_variable = je_yugoslavia_is_active
 				}
@@ -436,15 +436,16 @@ je_balkfm_yugoslav_project = {
 
 	on_weekly_pulse = {
 		effect = {
-			ordered_country = {
-				limit = {
-					is_involved_in_journal_entry = je_balkfm_yugoslav_project
-					balkfm_country_has_yugoslav_culture_trigger = yes
+			scope:journal_entry = {
+				ordered_scope_je_involved = {
+					limit = {
+						balkfm_country_is_eligible_for_yugoslavism_trigger = yes
+					}
+					order_by = prestige
+					position = 0
+					check_range_bounds = no
+					save_scope_as = balkfm_yugoslav_leader_scope
 				}
-				order_by = prestige
-				position = 0
-				check_range_bounds = no
-				save_scope_as = balkfm_yugoslav_leader_scope
 			}
 			if = {
 				limit = {
@@ -472,17 +473,16 @@ je_balkfm_yugoslav_project = {
 
 	on_monthly_pulse = {
 		effect = {
-			every_country = {
-				if = {
+			scope:journal_entry = {
+				ordered_scope_je_involved = {
 					limit = {
-						is_involved_in_journal_entry = je_balkfm_yugoslav_project
 						NOR = {
 							balkfm_country_is_eligible_for_yugoslavism_trigger = yes
 							any_scope_state = {
 								is_in_geographic_region = geographic_region_yugoslavia
 							}
 							any_subject_or_below = {
-								balkfm_country_has_yugoslav_culture_trigger = yes
+								balkfm_country_is_eligible_for_yugoslavism_trigger = yes
 							}
 						}
 					}
@@ -490,19 +490,20 @@ je_balkfm_yugoslav_project = {
 						remove_involved_country = prev
 					}
 				}
+			}
+			every_country = {
 				if = {
 					limit = {
 						NOT = {
 							is_involved_in_journal_entry = je_balkfm_yugoslav_project
 						}
 						OR = {
-							balkfm_country_has_yugoslav_culture_trigger = yes
-							has_variable = bul_pursued_greater_yugoslavism
+							balkfm_country_is_eligible_for_yugoslavism_trigger = yes
 							any_scope_state = {
 								is_in_geographic_region = geographic_region_yugoslavia
 							}
 							any_subject_or_below = {
-								balkfm_country_has_yugoslav_culture_trigger = yes
+								balkfm_country_is_eligible_for_yugoslavism_trigger = yes
 							}
 						}
 					}
