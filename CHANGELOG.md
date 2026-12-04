@@ -1,6 +1,6 @@
 ﻿## GATES OF THE BOSPHORUS CHANGELOG
 
-#### Mod Version: 4.2.8
+#### Mod Version: 4.2.9
 #### Game Version: 1.15.3
 #### Author: Alexedishi
 
@@ -8,7 +8,7 @@
 
 | GotB Release | Victoria 3 Version |
 |--------------|--------------------|
-| 4.2.8| 1.15.3|
+| 4.2.9| 1.15.3|
 | 4.1.1 | 1.13.11/1.14.2|
 | 3.3.7  | 1.10.6/1.11.1|
 | 3.2.8  | 1.9.8|
@@ -18,11 +18,24 @@
 | 1.0.0  | 1.5.6|
 
 ## Patch Notes
+### Update 4.2.9
+New Additions:
+- ##New journal widget for the Pirates of the Adriatic journal
+- ##Reworked the PotA journal to behave less like a traditional expedition
+- ##Several new Adriatic Piracy events for all involved countries
+
+Fixes:
+- ##Unwrapped all instances of custom_description in Piracy Expedition events (parameters currently break its functionality)
+- ##
+
+
 ### Update 4.2.8
 New Additions:
 - Two new Secret Police law variants "Palace Service" and "Teşkilat" to represent Ottoman internal security
 - Added option to grefm_greece.021 to appoint Elimar of Oldenburg as heir of Greece
 - New event "A Fragile Dynasty" for continuing the Bavarocracy without the Wittelsbach dynasty
+- Amalia will become a notable in GRE if married to Otto
+- Armansperg will be transferred to BAV if he is ejected via grefm_greece.008
 
 Balance:
 - Both grefm_greece.021 and grefm_greece.024 will spawn liberal movements if they don't exist yet
@@ -30,9 +43,13 @@ Balance:
 - balkfm_mon_principality_button has an alternate trigger should MON be a subject
 - On_action gbbf_on_yug_formed will remove modifier_balkfm_declared_principality and modifier_balkfm_declared_principality if YUG was formed from MON
 - Added a fallback decision to Declare the Principality should MON lack its journal
+- Dynastic support values now draw strictly from Serb loyalists/radicals
+- Dynastic support values now use expected sol vs average sol instead of comparing against an arbitrary value of 10
 
 Fixes:
-- Fixed localization with Armansperg referring to himself during regency events
+- Fixed localization with Armansperg referring to himself as during regency events
+- Improved option triggers in grefm_greece.021 to dodge missing scopes
+- Added tooltips for grefm_greece.035 options since show_as_unavailable is bugged in release
 
 
 ### Update 4.2.7
