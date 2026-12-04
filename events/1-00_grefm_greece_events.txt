@@ -543,8 +543,7 @@ grefm_greece.005 = {
 		custom_tooltip = {
 			text = grefm_greece.005.tt
 			scope:queen_amalia_scope = {
-				add_character_role = character_role_notable
-				free_character_from_void = yes
+				gbbf_free_from_void = yes
 			}
 		}
 	}
@@ -1848,6 +1847,19 @@ grefm_greece.021 = {
 	
 	trigger = {
 		year > 1848
+		OR = {
+			c:BAV ?= {
+				has_law_or_variant = law_type:law_monarchy
+			}
+			AND = {
+				c:OLD ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
+				any_scope_character = {
+					has_template = grefm_oldenburg_amalia
+				}
+			}
+		}
 	}
 	
 	fire_only_once = yes
@@ -1859,33 +1871,27 @@ grefm_greece.021 = {
 	}
 	
 	immediate = {
-		create_character = {
-			template = grefm_wittelsbach_adalbert
-			on_created = {
-				place_character_in_void = 12
-			}
-		}
-		create_character = {
-			template = grefm_oldenburg_elimar
-			on_created = {
-				save_scope_as = grefm_elimar_scope
-				place_character_in_void = 12
-			}
-		}
 		ruler = {
 			save_scope_as = grefm_ruler_scope
 		}
-		random_character_in_void = {
+		if = {
 			limit = {
-				has_template = grefm_wittelsbach_adalbert
+				c:BAV ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
 			}
-			save_scope_as = grefm_adalbert_scope
-		}
-		random_character_in_void = {
-			limit = {
-				has_template = grefm_oldenburg_elimar
+			create_character = {
+				template = grefm_wittelsbach_adalbert
+				on_created = {
+					place_character_in_void = 12
+				}
 			}
-			save_scope_as = grefm_elimar_scope
+			random_character_in_void = {
+				limit = {
+					has_template = grefm_wittelsbach_adalbert
+				}
+				save_scope_as = grefm_adalbert_scope
+			}
 		}
 		random_scope_character = {
 			limit = {
@@ -1893,11 +1899,34 @@ grefm_greece.021 = {
 			}
 			save_scope_as = queen_amalia_scope
 		}
+		if = {
+			limit = {
+				exists = scope:queen_amalia_scope # We only advance to this if step if Amalia was married
+				c:OLD ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
+			}
+			create_character = {
+				template = grefm_oldenburg_elimar
+				on_created = {
+					save_scope_as = grefm_elimar_scope
+					place_character_in_void = 12
+				}
+			}
+			random_character_in_void = {
+				limit = {
+					has_template = grefm_oldenburg_elimar
+				}
+				save_scope_as = grefm_elimar_scope
+			}
+		}
 	}
 	
 	option = {
 		name = grefm_greece.021.a
-		default_option = yes
+		trigger = {
+			exists = scope:grefm_adalbert_scope
+		}
 		scope:grefm_ruler_scope = {
 			add_modifier = modifier_grefm_suspected_impotence
 			hidden_effect = {
@@ -1960,9 +1989,7 @@ grefm_greece.021 = {
 	option = {
 		name = grefm_greece.021.c
 		trigger = {
-			c:OLD ?= {
-				has_law_or_variant = law_type:law_monarchy
-			}
+			exists = scope:grefm_elimar_scope
 		}
 		scope:grefm_ruler_scope = {
 			add_modifier = modifier_grefm_suspected_impotence
@@ -1980,6 +2007,7 @@ grefm_greece.021 = {
 	
 	option = {
 		name = grefm_greece.021.e
+		default_option = yes
 		scope:grefm_ruler_scope = {
 			add_modifier = modifier_grefm_suspected_impotence
 			hidden_effect = {
@@ -1994,8 +2022,11 @@ grefm_greece.021 = {
 	}
 	
 	after = {
-		scope:grefm_adalbert_scope = {
-			free_character_from_void = yes
+		scope:grefm_elimar_scope ?= {
+			gbbf_free_from_void = yes
+		}
+		scope:grefm_adalbert_scope ?= {
+			gbbf_free_from_void = yes
 		}
 	}
 }
