@@ -148,6 +148,18 @@ gbbf_on_yug_formed = {
 			else = {
 				add_primary_culture = cu:serb
 			}
+			if = {
+				limit = {
+					has_modifier = modifier_balkfm_declared_principality
+				}
+				remove_modifier = modifier_balkfm_declared_principality
+			}
+			if = {
+				limit = {
+					has_modifier = modifier_balkfm_declared_kingdom
+				}
+				remove_modifier = modifier_balkfm_declared_kingdom
+			}
 			set_state_religion = rel:orthodox
 		}
 		else_if = {
@@ -960,14 +972,49 @@ grefm_on_new_ruler = {
 	trigger = {
 		owner = {
 			c:GRE ?= this
-			has_law_or_variant = law_type:law_monarchy
-			has_variable = grefm_1862_election_held
+			OR = {
+				has_law_or_variant = law_type:law_monarchy
+				has_law_or_variant = law_type:law_social_monarchy
+			}
 		}
 	}
 	effect = {
-		set_variable = {
-			name = grefm_1862_election_held
-			value = 0
+		if = {
+			limit = {
+				owner = {
+					has_journal_entry = je_grefm_bavarocracy_main
+					has_variable = no_heirs
+					var:je_grefm_bavarocracy_main = {
+						has_variable = grefm_succession_crisis_var
+					}
+				}
+				NOR = {
+					has_template = grefm_armansperg_josef
+					has_template = grefm_wittelsbach_otto
+				}
+				OR = {
+					has_template = grefm_wittelsbach_adalbert
+					has_template = grefm_wittelsbach_ludwig_ferdinand
+					has_template = grefm_oldenburg_elimar
+					has_template = grefm_oldenburg_amalia
+				}
+			}
+			owner = {
+				trigger_event = {
+					id = grefm_greece.020
+				}
+			}
+		}
+		owner = {
+			if = {
+				limit = {
+					has_variable = grefm_1862_election_held
+				}
+				set_variable = {
+					name = grefm_1862_election_held
+					value = 0
+				}
+			}
 		}
 	}
 }

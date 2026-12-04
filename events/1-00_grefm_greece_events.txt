@@ -40,7 +40,7 @@ namespace = grefm_greece
 #	017 - The National Bank of Greece
 #	018 - ##
 #	019 - ##
-#	020 - ##
+#	020 - A Fragile Dynasty
 #	021 - An Impending Crisis
 #	022 - The Philorthodox Conspiracy
 #	023 - The True Faith of Greece (IP3 Imported)
@@ -540,7 +540,12 @@ grefm_greece.005 = {
 			id = wedding.1
 			popup = yes
 		}
-		custom_tooltip = grefm_greece.005.tt
+		custom_tooltip = {
+			text = grefm_greece.005.tt
+			scope:queen_amalia_scope = {
+				gbbf_free_from_void = yes
+			}
+		}
 	}
 	
 	option = {
@@ -766,13 +771,7 @@ grefm_greece.008 = {
 			}
 			save_scope_as = grefm_armansperg_scope
 		}
-		create_character = {
-			template = grefm_rudhart_ignaz
-			on_created = {
-				place_character_in_void = 12 # just for this event
-			}
-		}
-		random_character_in_void = {
+		random_scope_character = {
 			limit = {
 				has_template = grefm_rudhart_ignaz
 			}
@@ -788,11 +787,18 @@ grefm_greece.008 = {
 			remove_modifier = modifier_grefm_feebleminded
 			set_character_as_ruler = yes
 		}
-		scope:grefm_armansperg_scope = {
-			exile_character = yes
+		if = {
+			limit = {
+				exists = c:BAV
+			}
+			scope:grefm_armansperg_scope = {
+				transfer_character = c:BAV
+			}
 		}
-		scope:grefm_rudhart_scope = {
-			gbbf_free_from_void_leader = yes
+		else = {
+			scope:grefm_armansperg_scope = {
+				exile_character = yes
+			}
 		}
 		grefm_bavarocracy_medium_support_effect = yes
 	}
@@ -802,6 +808,9 @@ grefm_greece.008 = {
 		name = grefm_greece.008.b
 		scope:grefm_otto_scope = {
 			set_character_as_ruler = yes
+		}
+		scope:grefm_armansperg_scope = {
+			set_as_interest_group_leader = yes
 		}
 		add_modifier = {
 			name = modifier_grefm_impotent_monarch
@@ -1715,6 +1724,112 @@ grefm_greece.017 = {
 	}
 }
 
+grefm_greece.020 = {
+	type = country_event
+	placement = root
+	icon = gfx/interface/icons/event_icons/event_disputed_crown.dds
+	duration = 3
+	dlc = dlc_grefm
+	
+	title = grefm_greece.020.t
+	desc = grefm_greece.020.d
+	flavor = grefm_greece.020.f
+	
+	event_image = {
+		video = "ip4_abdication"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	
+	trigger = {
+		# triggered by grefm_on_new_ruler
+		ruler = {
+			OR = {
+				has_template = grefm_wittelsbach_adalbert
+				has_template = grefm_wittelsbach_ludwig_ferdinand
+				has_template = grefm_oldenburg_elimar
+				has_template = grefm_oldenburg_amalia
+			}
+		}
+	}
+	
+	cancellation_trigger = {
+		NOT = {
+			has_journal_entry = je_grefm_bavarocracy_main
+		}
+	}
+	
+	immediate = {
+		var:je_grefm_bavarocracy_main = {
+			remove_variable = grefm_succession_crisis_var
+		}
+		ruler = {
+			save_scope_as = grefm_ruler_scope
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_political_movement = {
+						is_political_movement_type = movement_liberal
+					}
+				}
+			}
+			create_political_movement = {
+				type = movement_liberal
+			}
+		}
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_liberal
+			}
+			add_modifier = {
+				name = initial_movement_enthusiasm
+				days = long_modifier_time
+				multiplier = 2
+			}
+			save_scope_as = grefm_liberal_movement_scope
+		}
+		remove_variable = no_heirs
+		remove_variable = com_no_regencies
+	}
+	
+	option = {
+		name = grefm_greece.020.a
+		default_option = yes
+		ruler = {
+			add_modifier = {
+				name = modifier_grefm_insecure_dynasty
+				days = long_modifier_time
+				is_decaying = yes
+			}
+		}
+		add_modifier = {
+			name = modifier_grefm_fragile_succession
+			days = long_modifier_time
+			is_decaying = yes
+		}
+		scope:grefm_liberal_movement_scope = {
+			add_modifier = {
+				name = modifier_grefm_fragile_succession_movement
+				days = long_modifier_time
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			interest_group = ig:ig_landowners
+			value = large_radicals
+		}
+		add_radicals = {
+			interest_group = ig:ig_armed_forces
+			value = small_radicals
+		}
+		add_radicals = {
+			pop_type = peasants
+			value = small_radicals
+		}
+		grefm_bavarocracy_large_opposition_effect = yes
+	}
+}
+
 grefm_greece.021 = {
 	type = country_event
 	placement = root
@@ -1746,15 +1861,27 @@ grefm_greece.021 = {
 	}
 	
 	immediate = {
-		create_character = {
-			template = grefm_wittelsbach_adalbert
-			on_created = {
-				save_scope_as = grefm_adalbert_scope
-				place_character_in_void = 12
-			}
-		}
 		ruler = {
 			save_scope_as = grefm_ruler_scope
+		}
+		if = {
+			limit = {
+				c:BAV ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
+			}
+			create_character = {
+				template = grefm_wittelsbach_adalbert
+				on_created = {
+					place_character_in_void = 12
+				}
+			}
+			random_character_in_void = {
+				limit = {
+					has_template = grefm_wittelsbach_adalbert
+				}
+				save_scope_as = grefm_adalbert_scope
+			}
 		}
 		random_scope_character = {
 			limit = {
@@ -1762,11 +1889,34 @@ grefm_greece.021 = {
 			}
 			save_scope_as = queen_amalia_scope
 		}
+		if = {
+			limit = {
+				exists = scope:queen_amalia_scope # We only advance to this if step if Amalia was married
+				c:OLD ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
+			}
+			create_character = {
+				template = grefm_oldenburg_elimar
+				on_created = {
+					save_scope_as = grefm_elimar_scope
+					place_character_in_void = 12
+				}
+			}
+			random_character_in_void = {
+				limit = {
+					has_template = grefm_oldenburg_elimar
+				}
+				save_scope_as = grefm_elimar_scope
+			}
+		}
 	}
 	
 	option = {
 		name = grefm_greece.021.a
-		default_option = yes
+		trigger = {
+			exists = scope:grefm_adalbert_scope
+		}
 		scope:grefm_ruler_scope = {
 			add_modifier = modifier_grefm_suspected_impotence
 			hidden_effect = {
@@ -1828,6 +1978,26 @@ grefm_greece.021 = {
 	
 	option = {
 		name = grefm_greece.021.c
+		trigger = {
+			exists = scope:grefm_elimar_scope
+		}
+		scope:grefm_ruler_scope = {
+			add_modifier = modifier_grefm_suspected_impotence
+			hidden_effect = {
+				set_character_immortal = no
+			}
+		}
+		set_heir = scope:grefm_elimar_scope
+		je:je_grefm_bavarocracy_main = {
+			add_modifier = modifier_grefm_fragile_succession
+		}
+		remove_variable = no_heirs
+		custom_tooltip = grefm_greece.021.tt2
+	}
+	
+	option = {
+		name = grefm_greece.021.e
+		default_option = yes
 		scope:grefm_ruler_scope = {
 			add_modifier = modifier_grefm_suspected_impotence
 			hidden_effect = {
@@ -1842,8 +2012,11 @@ grefm_greece.021 = {
 	}
 	
 	after = {
-		scope:grefm_adalbert_scope = {
-			free_character_from_void = yes
+		scope:grefm_elimar_scope ?= {
+			gbbf_free_from_void = yes
+		}
+		scope:grefm_adalbert_scope ?= {
+			gbbf_free_from_void = yes
 		}
 	}
 }
@@ -2035,6 +2208,7 @@ grefm_greece.023 = {
 					add_trait = psychological_affliction
 				}
 				9 = {
+					custom_tooltip = gbbf_nothing_happens
 				}
 			}
 		}
@@ -2117,6 +2291,29 @@ grefm_greece.024 = {
 	}
 	
 	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					any_political_movement = {
+						is_political_movement_type = movement_liberal
+					}
+				}
+			}
+			create_political_movement = {
+				type = movement_liberal
+			}
+		}
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_liberal
+			}
+			add_modifier = {
+				name = initial_movement_enthusiasm
+				days = long_modifier_time
+				multiplier = 2
+			}
+			save_scope_as = grefm_liberal_movement_scope
+		}
 		set_variable = {
 			name = no_heirs
 			months = 6
@@ -2154,6 +2351,31 @@ grefm_greece.024 = {
 			name = modifier_grefm_succession_crisis
 			years = 1
 			is_decaying = yes
+		}
+		scope:grefm_liberal_movement_scope = {
+			add_modifier = {
+				name = all_worked_up
+				days = long_modifier_time
+				is_decaying = yes
+			}
+			add_modifier = {
+				name = modifier_movement_organizing_people_in_state
+				days = long_modifier_time
+				multiplier = 2.5
+				is_decaying = yes
+			}
+		}
+		add_radicals = {
+			interest_group = ig:ig_landowners
+			value = large_radicals
+		}
+		add_radicals = {
+			strata = middle
+			value = medium_radicals
+		}
+		add_radicals = {
+			strata = lower
+			value = small_radicals
 		}
 		custom_tooltip = grefm_caretaker_government
 		grefm_anger_greece_protectors_effect = {
@@ -3233,14 +3455,17 @@ grefm_greece.035 = {
 		name = grefm_greece.035.DEN
 		default_option = yes
 		trigger = {
-			c:DEN ?= {
-				has_law_or_variant = law_type:law_monarchy
+			custom_tooltip = {
+				text = grefm_greece.035.DEN.trigger
+				c:DEN ?= {
+					has_law_or_variant = law_type:law_monarchy
+				}
 			}
 		}
 		highlighted_option = yes
-		show_as_unavailable = { always = yes }
+		show_as_unavailable = { exists = c:DEN }
 		custom_tooltip = {
-			text = grefm_greece.035.DEN.tt
+			text = grefm_greece.035.DEN.effect
 			create_character = {
 				template = grefm_glucksburg_noble
 				first_name = George
@@ -3295,15 +3520,18 @@ grefm_greece.035 = {
 		# Philippe de Flandre - the Belgian option
 		name = grefm_greece.035.BEL
 		trigger = {
-			c:BEL ?= {
-				has_law_or_variant = law_type:law_monarchy
-				relations:root >= relations_threshold:cordial
+			custom_tooltip = {
+				text = grefm_greece.035.BEL.trigger
+				c:BEL ?= {
+					has_law_or_variant = law_type:law_monarchy
+					relations:root >= relations_threshold:cordial
+				}
 			}
 		}
 		highlighted_option = yes
 		show_as_unavailable = { always = yes }
 		custom_tooltip = {
-			text = grefm_greece.035.BEL.tt
+			text = grefm_greece.035.BEL.effect
 			create_character = {
 				template = grefm_deflandre_noble
 				first_name = Philippe
@@ -3356,17 +3584,18 @@ grefm_greece.035 = {
 		# Eynard the Philhellene - got a few votes and was a major financier in the Greek War of Independence
 		name = grefm_greece.035.SWI
 		trigger = {
-			hidden_trigger = {
+			custom_tooltip = {
+				text = grefm_greece.035.SWI.trigger
 				any_scope_character = {
 					has_template = grefm_eynard_jean_gabriel
-					}
+				}
+				has_technology_researched = central_banking
 			}
-			has_technology_researched = central_banking
 		}
 		highlighted_option = yes
 		show_as_unavailable = { always = yes }
 		custom_tooltip = {
-			text = grefm_greece.035.SWI.tt
+			text = grefm_greece.035.SWI.effect
 			random_scope_character = {
 				limit = {
 					has_template = grefm_eynard_jean_gabriel
@@ -3398,14 +3627,15 @@ grefm_greece.035 = {
 		# Alfred of Saxe-Coburg and Gotha, second son of Queen Victoria; won the election by a landslide
 		name = grefm_greece.035.GBR
 		trigger = {
-			hidden_trigger = {
+			custom_tooltip = {
+				text = grefm_greece.035.GBR.trigger
 				has_dlc_feature = ip3_content
-			}
-			c:GBR ?= {
-				has_law_or_variant = law_type:law_monarchy
-				OR = {
-					owes_obligation_to = root
-					relations:root >= relations_threshold:amicable
+				c:GBR ?= {
+					has_law_or_variant = law_type:law_monarchy
+					OR = {
+						owes_obligation_to = root
+						relations:root >= relations_threshold:amicable
+					}
 				}
 			}
 		}
@@ -3418,7 +3648,7 @@ grefm_greece.035 = {
 			}
 		}
 		custom_tooltip = {
-			text = grefm_greece.035.GBR.tt
+			text = grefm_greece.035.GBR.effect
 			if = {
 				limit = {
 					year < 1845
@@ -3462,14 +3692,15 @@ grefm_greece.035 = {
 		# The Wild French Option
 		name = grefm_greece.035.FRA
 		trigger = {
-			hidden_trigger = {
+			custom_tooltip = {
+				text = grefm_greece.035.FRA.trigger
 				has_dlc_feature = ip3_content
-			}
-			c:FRA ?= {
-				has_law_or_variant = law_type:law_monarchy
-				OR = {
-					owes_obligation_to = root
-					relations:root >= relations_threshold:amicable
+				c:FRA ?= {
+					has_law_or_variant = law_type:law_monarchy
+					OR = {
+						owes_obligation_to = root
+						relations:root >= relations_threshold:amicable
+					}
 				}
 			}
 		}
@@ -3532,7 +3763,7 @@ grefm_greece.035 = {
 		else = {
 			# Fallback just in case
 			custom_tooltip = {
-				text = grefm_greece.035.FRA.tt
+				text = grefm_greece.035.FRA.effect
 				create_character = {
 					first_name = George
 					noble = yes
@@ -3561,21 +3792,22 @@ grefm_greece.035 = {
 		# Grand Duke Nicholas Nikolaevich, most voted Russian candidate
 		name = grefm_greece.035.RUS
 		trigger = {
-			hidden_trigger = {
+			custom_tooltip = {
+				text = grefm_greece.035.RUS.trigger
 				has_dlc_feature = ip3_content
-			}
-			c:RUS ?= {
-				has_law_or_variant = law_type:law_monarchy
-				OR = {
-					owes_obligation_to = root
-					relations:root >= relations_threshold:amicable
+				c:RUS ?= {
+					has_law_or_variant = law_type:law_monarchy
+					OR = {
+						owes_obligation_to = root
+						relations:root >= relations_threshold:amicable
+					}
 				}
 			}
 		}
 		highlighted_option = yes
 		show_as_unavailable = { always = yes }
 		custom_tooltip = {
-			text = grefm_greece.035.RUS.tt
+			text = grefm_greece.035.RUS.effect
 			create_character = {
 				template = grefm_romanov_noble
 				first_name = George
@@ -3605,7 +3837,7 @@ grefm_greece.035 = {
 		name = grefm_greece.035.BASED
 		trigger = {
 			custom_tooltip = {
-				text = grefm_garibaldi_has_landed
+				text = grefm_greece.035.BASED.trigger
 				any_scope_character = {
 					has_template = garibaldi_character_template
 				}
@@ -3614,7 +3846,7 @@ grefm_greece.035 = {
 		highlighted_option = yes
 		show_as_unavailable = { always = yes }
 		custom_tooltip = {
-			text = grefm_greece.035.BASED.tt
+			text = grefm_greece.035.BASED.effect
 			random_scope_character = {
 				limit = {
 					has_template = garibaldi_character_template

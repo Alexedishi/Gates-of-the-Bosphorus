@@ -1,4 +1,10 @@
 # Gates of the Bosphorus (Victoria 3 Mod)
+Mod Version: 4.2.7
+Game Version: 1.15.2
+
+Mod Author: Alexedishi
+Contributors: LordR, Caelreader, CipherParadox
+Special Thanks: RationaLess, Bahmut|Chris
 
 ![GotB_launcher_thumbnail.png](.docs/.gfx_workspace/GotB_launcher_thumbnail.png)
 
