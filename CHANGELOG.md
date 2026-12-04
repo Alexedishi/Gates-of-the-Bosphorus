@@ -1,6 +1,6 @@
 ﻿## GATES OF THE BOSPHORUS CHANGELOG
 
-#### Mod Version: 4.2.9
+#### Mod Version: 4.2.10
 #### Game Version: 1.15.3
 #### Author: Alexedishi
 
@@ -8,7 +8,7 @@
 
 | GotB Release | Victoria 3 Version |
 |--------------|--------------------|
-| 4.2.9| 1.15.3|
+| 4.2.10| 1.15.3|
 | 4.1.1 | 1.13.11/1.14.2|
 | 3.3.7  | 1.10.6/1.11.1|
 | 3.2.8  | 1.9.8|
@@ -17,8 +17,9 @@
 | 2.0.3  | 1.5.13|
 | 1.0.0  | 1.5.6|
 
+
 ## Patch Notes
-### Update 4.2.9
+### Update 4.2.110
 New Additions:
 - ##New journal widget for the Pirates of the Adriatic journal
 - ##Reworked the PotA journal to behave less like a traditional expedition
@@ -28,6 +29,10 @@ Fixes:
 - ##Unwrapped all instances of custom_description in Piracy Expedition events (parameters currently break its functionality)
 - ##
 
+
+### Update 4.2.9
+Fixes:
+- Reverted starting regency for GRE due to collision with engine handling
 
 ### Update 4.2.8
 New Additions:
