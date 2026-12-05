@@ -490,16 +490,16 @@ eqfm_pirates.006 = {
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
-		NOR = {
-			has_variable = eqfm_piracy_chase_var
-			has_variable = eqfm_adriatic_expedition_transit_var
-		}
-		var:eqfm_adriatic_expedition_progress_var >= 8
+		# triggered by eqfm_destroy_pirate_hideout_button
 	}
 
 	cancellation_trigger = {
-		has_global_variable = eqfm_jack_sparrow_whacked
+		OR = {
+			eqfm_has_adriatic_expedition_trigger = yes
+			eqfm_has_adriatic_piracy_chase_trigger = yes
+			eqfm_adriatic_expedition_transit_trigger = no
+			has_global_variable = eqfm_jack_sparrow_whacked
+		}
 	}
 
 	immediate = {
@@ -513,14 +513,15 @@ eqfm_pirates.006 = {
 			}
 			save_scope_as = eqfm_piracy_state_scope
 		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		eqfm_clear_adriatic_expedition_variables_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 	}
 
 	option = {
 		name = eqfm_pirates.006.a
 		default_option = yes
-		eqfm_complete_adriatic_expedition_effect = yes
+		eqfm_add_5_piracy_progress_effect = yes
+		eqfm_remove_50_adriatic_expedition_progress_effect = yes
+		eqfm_remove_25_adriatic_expedition_peril_effect = yes
 	}
 
 }
@@ -550,7 +551,9 @@ eqfm_pirates.007 = { # Pirate Fleet Destroyed
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_has_adriatic_piracy_chase_trigger = yes
+		eqfm_adriatic_expedition_transit_trigger = no
 		has_variable = eqfm_piracy_chase_var
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_transit_var
@@ -576,14 +579,15 @@ eqfm_pirates.007 = { # Pirate Fleet Destroyed
 			}
 			save_scope_as = eqfm_piracy_state_scope
 		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		eqfm_clear_adriatic_expedition_variables_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 	}
 
 	option = {
 		name = eqfm_pirates.007.a
 		default_option = yes
-		eqfm_complete_adriatic_expedition_effect = yes
+		eqfm_add_5_piracy_progress_effect = yes
+		eqfm_remove_50_adriatic_expedition_progress_effect = yes
+		eqfm_remove_50_adriatic_expedition_peril_effect = yes
 	}
 
 }
@@ -801,7 +805,7 @@ eqfm_pirates.010 = { # Coastal Village Raided!
 			has_variable = eqfm_adriatic_piracy_cooldown_var
 		}
 		OR = {
-			eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+			eqfm_has_adriatic_expedition_trigger = yes
 			any_scope_state = {
 				is_in_geographic_region = geographic_region_adriatic_sea
 				is_coastal = yes
@@ -829,7 +833,7 @@ eqfm_pirates.010 = { # Coastal Village Raided!
 		eqfm_adriatic_expedition_scopes_effect = yes
 		if = {
 			limit = {
-				eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+				eqfm_has_adriatic_expedition_trigger = yes
 			}
 			random_state = {
 				limit = {
@@ -896,7 +900,7 @@ eqfm_pirates.010 = { # Coastal Village Raided!
 		name = eqfm_pirates.010.c
 		highlighted_option = yes
 		trigger = {
-			eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+			eqfm_has_adriatic_expedition_trigger = yes
 		}
 		scope:eqfm_piracy_state_scope = {
 			add_modifier = {
@@ -1061,7 +1065,7 @@ eqfm_pirates.012 = { # Nobleman Held Hostage
 		name = eqfm_pirates.012.c
 		highlighted_option = yes
 		trigger = {
-			eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+			eqfm_has_adriatic_expedition_trigger = yes
 		}
 		add_loyalists = {
 			pop_type = aristocrats
@@ -1265,7 +1269,7 @@ eqfm_pirates.014 = { # Diplomatic Communiques Intercepted
 		name = eqfm_pirates.014.c
 		highlighted_option = yes
 		trigger = {
-			eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+			eqfm_has_adriatic_expedition_trigger = yes
 		}
 		eqfm_add_expedition_progress_effect = {
 			type = adriatic
@@ -1801,7 +1805,7 @@ eqfm_pirates.020 = { # Local Informants
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -1878,7 +1882,7 @@ eqfm_pirates.021 = { # A Suspicious Inlet
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -1972,7 +1976,7 @@ eqfm_pirates.022 = { # The Runaway
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 			has_variable = eqfm_runaway_var
@@ -2065,7 +2069,7 @@ eqfm_pirates.023 = { # Spoiled Provisions
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2152,7 +2156,7 @@ eqfm_pirates.024 = { # Circular Bearing
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2255,7 +2259,7 @@ eqfm_pirates.025 = { # Windstorms in the Adriatic
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOR = {
 			has_global_variable = eqfm_adriatic_windstorm_cooldown_var
 			has_variable = eqfm_adriatic_expedition_cooldown_var
@@ -2332,7 +2336,7 @@ eqfm_pirates.026 = { # Foul Waters
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2438,7 +2442,7 @@ eqfm_pirates.027 = { # Scouts Pick Up Leads
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2518,7 +2522,7 @@ eqfm_pirates.028 = { # Emergency Repairs
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2619,7 +2623,7 @@ eqfm_pirates.029 = { # Port of Call
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2698,7 +2702,7 @@ eqfm_pirates.030 = { # Pirates Spotted!
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
+		eqfm_has_adriatic_expedition_trigger = yes
 		NOT = {
 			has_variable = eqfm_piracy_chase_var
 		}
