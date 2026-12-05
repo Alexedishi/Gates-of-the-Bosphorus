@@ -33,6 +33,35 @@
 	}
 }
 
+eqfm_validate_adriatic_journal_involvement_effect = {
+	every_scope_je_involved = {
+		limit = {
+			NOT = {
+				any_scope_state = {
+					is_in_geographic_region = geographic_region_adriatic_sea
+				}
+			}
+		}
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			remove_involved_country = prev
+		}
+	}
+	every_state_in_adriatic_sea = {
+		owner = {
+			if = {
+				limit = {
+					NOT = {
+						is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
+					}
+				}
+				global_var:je_eqfm_pirates_of_the_adriatic = {
+					add_involved_country = prev
+				}
+			}
+		}
+	}
+}
+
 ## FIRE THIS FROM THE JOURNAL_ENTRY SCOPE
 eqfm_monthly_adriatic_variables_effect = {
 	## Step 1, Check for pirate leader; recapture/regen as needed
@@ -127,46 +156,9 @@ eqfm_monthly_adriatic_variables_effect = {
 
 
 
-####---------- OLD ----------####
-eqfm_validate_adriatic_journal_involvement = {
-	every_country = {
-		limit = {
-			OR = {
-				is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
-				any_scope_state = {
-					is_in_geographic_region = geographic_region_adriatic_sea
-				}
-			}
-		}
-		if = {
-			limit = {
-				is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
-				NOT = {
-					any_scope_state = {
-						is_in_geographic_region = geographic_region_adriatic_sea
-					}
-				}
-			}
-			global_var:je_eqfm_pirates_of_the_adriatic = {
-				remove_involved_country = prev
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
-				}
-				any_scope_state = {
-					is_in_geographic_region = geographic_region_adriatic_sea
-				}
-			}
-			global_var:je_eqfm_pirates_of_the_adriatic = {
-				add_involved_country = prev
-			}
-		}
-	}
-}
 
+
+####---------- OLD ----------####
 eqfm_update_adriatic_expedition_variables_effect = {
 	## Step 1, Check for Expedition variables
 	if = {
