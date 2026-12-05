@@ -361,6 +361,7 @@ eqfm_pirates.003 = {
 	}
 
 	immediate = {
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
 		}
@@ -370,7 +371,6 @@ eqfm_pirates.003 = {
 			}
 			save_scope_as = eqfm_piracy_state_scope
 		}
-		eqfm_save_adriatic_expedition_scopes_effect = yes
 	}
 
 	option = {
@@ -411,9 +411,7 @@ eqfm_pirates.004 = {
 	trigger = {
 		has_variable = eqfm_adriatic_expedition_progress_var
 		var:eqfm_adriatic_expedition_progress_var <= 0
-		NOT = {
-			has_variable = eqfm_adriatic_expedition_cooldown_var
-		}
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
 	}
 
 	cancellation_trigger = {
@@ -424,12 +422,6 @@ eqfm_pirates.004 = {
 		set_variable = {
 			name = eqfm_adriatic_expedition_transit_var
 			months = 6
-		}
-		random_scope_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-			}
-			save_scope_as = eqfm_piracy_state_scope
 		}
 		eqfm_save_adriatic_expedition_scopes_effect = yes
 	}
@@ -503,16 +495,7 @@ eqfm_pirates.006 = {
 	}
 
 	immediate = {
-		set_variable = {
-			name = eqfm_adriatic_expedition_cooldown_var
-			days = 120
-		}
-		random_scope_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-			}
-			save_scope_as = eqfm_piracy_state_scope
-		}
+		eqfm_adriatic_expedition_major_event_cooldown_effect = yes
 		eqfm_save_adriatic_expedition_scopes_effect = yes
 	}
 
@@ -523,7 +506,6 @@ eqfm_pirates.006 = {
 		eqfm_remove_50_adriatic_expedition_progress_effect = yes
 		eqfm_remove_25_adriatic_expedition_peril_effect = yes
 	}
-
 }
 
 eqfm_pirates.007 = { # Pirate Fleet Destroyed
@@ -554,11 +536,7 @@ eqfm_pirates.007 = { # Pirate Fleet Destroyed
 		eqfm_has_adriatic_expedition_trigger = yes
 		eqfm_has_adriatic_piracy_chase_trigger = yes
 		eqfm_adriatic_expedition_transit_trigger = no
-		has_variable = eqfm_piracy_chase_var
-		NOT = {
-			has_variable = eqfm_adriatic_expedition_transit_var
-		}
-		var:eqfm_adriatic_expedition_progress_var >= 8
+		var:eqfm_adriatic_expedition_progress_var >= 100
 	}
 
 	cancellation_trigger = {
@@ -566,20 +544,11 @@ eqfm_pirates.007 = { # Pirate Fleet Destroyed
 	}
 
 	immediate = {
-		eqfm_add_expedition_cooldown_effect = {
-			type = adriatic
-			months = 4
-		}
+		eqfm_adriatic_expedition_major_event_cooldown_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
 		}
-		random_scope_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-			}
-			save_scope_as = eqfm_piracy_state_scope
-		}
-		eqfm_save_adriatic_expedition_scopes_effect = yes
 	}
 
 	option = {
@@ -589,10 +558,10 @@ eqfm_pirates.007 = { # Pirate Fleet Destroyed
 		eqfm_remove_50_adriatic_expedition_progress_effect = yes
 		eqfm_remove_50_adriatic_expedition_peril_effect = yes
 	}
-
 }
 
-eqfm_pirates.008 = { # Jack Sparrow Clapped in Irons!
+# Jack Sparrow Clapped in Irons!
+eqfm_pirates.008 = {
 	type = country_event
 	placement = p:x2861CB
 
@@ -618,20 +587,15 @@ eqfm_pirates.008 = { # Jack Sparrow Clapped in Irons!
 	dlc = dlc_grefm
 
 	trigger = {
-		# triggered by eqfm_complete_adriatic_expedition_effect
+		# TODO this needs to be triggered somehow
 	}
 
 	immediate = {
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
 		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_scope_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-			}
-			save_scope_as = eqfm_piracy_state_scope
-		}
+		set_variable = eqfm_jack_sparrow_captor
 		every_country = {
 			limit = {
 				is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
@@ -717,7 +681,8 @@ eqfm_pirates.008 = { # Jack Sparrow Clapped in Irons!
 
 }
 
-eqfm_pirates.009 = { # Jack Sparrow Whacked
+# Jack Sparrow Whacked
+eqfm_pirates.009 = {
 	type = country_event
 	placement = scope:eqfm_piracy_country_scope
 
@@ -742,7 +707,7 @@ eqfm_pirates.009 = { # Jack Sparrow Whacked
 	}
 
 	immediate = {
-		eqfm_adriatic_expedition_scopes_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 		random_country = {
 			limit = {
 				has_variable = eqfm_jack_sparrow_captor
@@ -801,9 +766,7 @@ eqfm_pirates.010 = { # Coastal Village Raided!
 	dlc = dlc_grefm
 
 	trigger = {
-		NOT = {
-			has_variable = eqfm_adriatic_piracy_cooldown_var
-		}
+		eqfm_has_adriatic_piracy_event_cooldown_trigger = no
 		OR = {
 			eqfm_has_adriatic_expedition_trigger = yes
 			any_scope_state = {
@@ -826,11 +789,8 @@ eqfm_pirates.010 = { # Coastal Village Raided!
 	}
 
 	immediate = {
-		set_variable = {
-			name = eqfm_adriatic_piracy_cooldown_var
-			months = 6
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
+		eqfm_adriatic_piracy_event_cooldown_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 		if = {
 			limit = {
 				eqfm_has_adriatic_expedition_trigger = yes
