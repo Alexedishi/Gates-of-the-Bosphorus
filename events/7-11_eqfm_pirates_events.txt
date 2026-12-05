@@ -72,7 +72,7 @@ namespace = eqfm_pirates
 
 ########################################
 
-# If you should ever find yourself in Albania, be sure to visit the cave of Haxhi Ali, the famed Albanian pirate. Seriously, it's a stop on tours out of Vlore. Whether or not it has any actual relation to the guy is, well, up to interpretation.
+# If you should ever find yourself in Albania, be sure to visit the cave of Haxhi Ali, the famed Albanian pirate. Seriously, it's a stop on tours out of Vlore. Whether or not it has any actual relation to the guy is, well, "up to interpretation."
 
 ########################################
 
@@ -121,7 +121,6 @@ eqfm_pirates.001 = { # The Pirates of the Adriatic
 		default_option = yes
 		custom_tooltip = eqfm_pirates.001.tt
 	}
-
 }
 
 eqfm_pirates.002 = { # Pacifying the Adriatic
@@ -164,7 +163,7 @@ eqfm_pirates.002 = { # Pacifying the Adriatic
 
 	immediate = {
 		set_variable = {
-			name = eqfm_adriatic_expedition_transit_var
+			name = eqfm_adriatic_expedition_selection_var
 			months = 3
 		}
 		gbbf_event_location_flag_effect = {
@@ -282,16 +281,7 @@ eqfm_pirates.002 = { # Pacifying the Adriatic
 			exists = scope:expedition_leader_1
 		}
 		scope:expedition_leader_1 ?= {
-			set_character_busy_and_immortal = yes
-			add_modifier = modifier_eqfm_leading_adriatic_expedition
-		}
-		trigger_event = {
-			id = eqfm_pirates.003
-			days = { 15 45 }
-		}
-		set_variable = {
-			name = eqfm_adriatic_expedition_transit_var
-			months = 3
+			eqfm_deploy_adriatic_expedition_effect = yes
 		}
 	}
 
@@ -301,16 +291,7 @@ eqfm_pirates.002 = { # Pacifying the Adriatic
 			exists = scope:expedition_leader_2
 		}
 		scope:expedition_leader_2 ?= {
-			set_character_busy_and_immortal = yes
-			add_modifier = modifier_eqfm_leading_adriatic_expedition
-		}
-		trigger_event = {
-			id = eqfm_pirates.003
-			days = { 15 45 }
-		}
-		set_variable = {
-			name = eqfm_adriatic_expedition_transit_var
-			months = 3
+			eqfm_deploy_adriatic_expedition_effect = yes
 		}
 	}
 
@@ -320,16 +301,7 @@ eqfm_pirates.002 = { # Pacifying the Adriatic
 			exists = scope:expedition_leader_3
 		}
 		scope:expedition_leader_3 ?= {
-			set_character_busy_and_immortal = yes
-			add_modifier = modifier_eqfm_leading_adriatic_expedition
-		}
-		trigger_event = {
-			id = eqfm_pirates.003
-			days = { 15 45 }
-		}
-		set_variable = {
-			name = eqfm_adriatic_expedition_transit_var
-			months = 3
+			eqfm_deploy_adriatic_expedition_effect = yes
 		}
 	}
 
@@ -339,27 +311,18 @@ eqfm_pirates.002 = { # Pacifying the Adriatic
 			exists = scope:expedition_leader_4
 		}
 		scope:expedition_leader_4 ?= {
-			set_character_busy_and_immortal = yes
-			add_modifier = modifier_eqfm_leading_adriatic_expedition
-		}
-		trigger_event = {
-			id = eqfm_pirates.003
-			days = { 15 45 }
-		}
-		set_variable = {
-			name = eqfm_adriatic_expedition_transit_var
-			months = 3
+			eqfm_deploy_adriatic_expedition_effect = yes
 		}
 	}
 	
 	option = {
 		name = eqfm_pirates.002.g
-		custom_tooltip = {
-			text = gbbf_nothing_happens
-			eqfm_clear_adriatic_expedition_variables_effect = yes
-		}
+		custom_tooltip = gbbf_nothing_happens
 	}
-
+	
+	after = {
+		remove_variable = eqfm_adriatic_expedition_selection_var
+	}
 }
 
 eqfm_pirates.003 = { # Cutler Beckett Arrives in the Adriatic
@@ -404,10 +367,6 @@ eqfm_pirates.003 = { # Cutler Beckett Arrives in the Adriatic
 			}
 			save_scope_as = eqfm_piracy_state_scope
 		}
-		eqfm_start_expedition_effect = {
-			type = adriatic
-			progress_timer = 6
-		}
 		eqfm_adriatic_expedition_scopes_effect = yes
 	}
 
@@ -416,7 +375,6 @@ eqfm_pirates.003 = { # Cutler Beckett Arrives in the Adriatic
 		default_option = yes
 		custom_tooltip = gbbf_no_immediate_effects
 	}
-
 }
 
 eqfm_pirates.004 = { # Cutler Beckett Withdraws from the Adriatic
@@ -457,14 +415,17 @@ eqfm_pirates.004 = { # Cutler Beckett Withdraws from the Adriatic
 	}
 
 	immediate = {
+		set_variable = {
+			name = eqfm_adriatic_expedition_transit_var
+			months = 6
+		}
 		random_scope_state = {
 			limit = {
 				is_in_geographic_region = geographic_region_adriatic_sea
 			}
 			save_scope_as = eqfm_piracy_state_scope
 		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		eqfm_clear_adriatic_expedition_variables_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 	}
 
 	option = {
@@ -472,37 +433,14 @@ eqfm_pirates.004 = { # Cutler Beckett Withdraws from the Adriatic
 		default_option = yes
 		eqfm_fail_adriatic_expedition_effect = yes
 	}
-
-
 }
 
-eqfm_pirates.005 = { # Cutler Beckett Has Died!
+eqfm_pirates.005 = {
 	type = country_event
-	placement = p:x2861CB
-
-	title = eqfm_pirates.005.t
-	desc = eqfm_pirates.005.d
-	flavor = eqfm_pirates.005.f
-
-	event_image = {
-		video = "ep1_printing_press"
-	}
-
-	icon = "gfx/interface/icons/event_icons/event_skull.dds"
-
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	duration = 2
-
-	dlc = dlc_grefm
+	hidden = yes
 
 	trigger = {
-		has_variable = eqfm_cutler_beckett_var
-		NOR = {
-			has_variable = eqfm_adriatic_expedition_cooldown_var
-			exists = var:eqfm_cutler_beckett_var
-		}
-		var:eqfm_adriatic_expedition_progress_var < 8
+		# triggered by eqfm_fail_adriatic_expedition_effect / eqfm_cancel_adriatic_expedition_effect
 	}
 
 	cancellation_trigger = {
@@ -510,26 +448,13 @@ eqfm_pirates.005 = { # Cutler Beckett Has Died!
 	}
 
 	immediate = {
-		gbbf_event_location_flag_effect = {
-			flag = gbbf_georegion_adriatic_article
-		}
-		random_scope_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-			}
-			save_scope_as = eqfm_piracy_state_scope
+		var:eqfm_cutler_beckett_var ?= {
+			remove_modifier = modifier_eqfm_leading_adriatic_expedition
 		}
 		remove_variable = eqfm_cutler_beckett_var
-		eqfm_adriatic_expedition_scopes_effect = yes
-		eqfm_clear_adriatic_expedition_variables_effect = yes
+		remove_variable = eqfm_adriatic_expedition_transit_var
+		post_notification = eqfm_cutler_beckett_available
 	}
-
-	option = {
-		name = eqfm_pirates.005.a
-		default_option = yes
-		eqfm_fail_adriatic_expedition_effect = yes
-	}
-
 }
 
 eqfm_pirates.006 = { # Pirate Hideout Located
@@ -557,7 +482,7 @@ eqfm_pirates.006 = { # Pirate Hideout Located
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOR = {
 			has_variable = eqfm_piracy_chase_var
 			has_variable = eqfm_adriatic_expedition_transit_var
@@ -617,7 +542,7 @@ eqfm_pirates.007 = { # Pirate Fleet Destroyed
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		has_variable = eqfm_piracy_chase_var
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_transit_var
@@ -868,7 +793,7 @@ eqfm_pirates.010 = { # Coastal Village Raided!
 			has_variable = eqfm_adriatic_piracy_cooldown_var
 		}
 		OR = {
-			eqfm_has_adriatic_expedition_trigger = yes
+			eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 			any_scope_state = {
 				is_in_geographic_region = geographic_region_adriatic_sea
 				is_coastal = yes
@@ -896,7 +821,7 @@ eqfm_pirates.010 = { # Coastal Village Raided!
 		eqfm_adriatic_expedition_scopes_effect = yes
 		if = {
 			limit = {
-				eqfm_has_adriatic_expedition_trigger = yes
+				eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 			}
 			random_state = {
 				limit = {
@@ -963,7 +888,7 @@ eqfm_pirates.010 = { # Coastal Village Raided!
 		name = eqfm_pirates.010.c
 		highlighted_option = yes
 		trigger = {
-			eqfm_has_adriatic_expedition_trigger = yes
+			eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		}
 		scope:eqfm_piracy_state_scope = {
 			add_modifier = {
@@ -1128,7 +1053,7 @@ eqfm_pirates.012 = { # Nobleman Held Hostage
 		name = eqfm_pirates.012.c
 		highlighted_option = yes
 		trigger = {
-			eqfm_has_adriatic_expedition_trigger = yes
+			eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		}
 		add_loyalists = {
 			pop_type = aristocrats
@@ -1332,7 +1257,7 @@ eqfm_pirates.014 = { # Diplomatic Communiques Intercepted
 		name = eqfm_pirates.014.c
 		highlighted_option = yes
 		trigger = {
-			eqfm_has_adriatic_expedition_trigger = yes
+			eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		}
 		eqfm_add_expedition_progress_effect = {
 			type = adriatic
@@ -1868,7 +1793,7 @@ eqfm_pirates.020 = { # Local Informants
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -1945,7 +1870,7 @@ eqfm_pirates.021 = { # A Suspicious Inlet
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2039,7 +1964,7 @@ eqfm_pirates.022 = { # The Runaway
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 			has_variable = eqfm_runaway_var
@@ -2132,7 +2057,7 @@ eqfm_pirates.023 = { # Spoiled Provisions
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2219,7 +2144,7 @@ eqfm_pirates.024 = { # Circular Bearing
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2322,7 +2247,7 @@ eqfm_pirates.025 = { # Windstorms in the Adriatic
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOR = {
 			has_global_variable = eqfm_adriatic_windstorm_cooldown_var
 			has_variable = eqfm_adriatic_expedition_cooldown_var
@@ -2399,7 +2324,7 @@ eqfm_pirates.026 = { # Foul Waters
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2505,7 +2430,7 @@ eqfm_pirates.027 = { # Scouts Pick Up Leads
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2585,7 +2510,7 @@ eqfm_pirates.028 = { # Emergency Repairs
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2686,7 +2611,7 @@ eqfm_pirates.029 = { # Port of Call
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_adriatic_expedition_cooldown_var
 		}
@@ -2765,7 +2690,7 @@ eqfm_pirates.030 = { # Pirates Spotted!
 	dlc = dlc_grefm
 
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_deployed_adriatic_expedition_trigger_trigger = yes
 		NOT = {
 			has_variable = eqfm_piracy_chase_var
 		}
