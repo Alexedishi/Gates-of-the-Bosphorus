@@ -1742,36 +1742,34 @@ eqfm_pirates.021 = {
 
 }
 
-eqfm_pirates.022 = { # The Runaway
+# The Runaway
+eqfm_pirates.022 = {
 	type = country_event
 	placement = p:x2861CB
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 3
+	dlc = dlc_grefm
 
 	title = eqfm_pirates.022.t
 	desc = eqfm_pirates.022.d
 	flavor = eqfm_pirates.022.f
 
 	gui_window = event_window_2char_discussion
-
 	left_icon = scope:eqfm_runaway_pirate_scope
 	right_icon = scope:eqfm_jack_sparrow_scope
 
 	event_image = {
 		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
 	}
-
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	duration = 3
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
 		NOT = {
-			has_variable = eqfm_adriatic_expedition_cooldown_var
-			has_variable = eqfm_runaway_var
+			any_scope_admiral = {
+				has_variable = eqfm_runaway_var
+			}
 		}
 	}
 
@@ -1780,14 +1778,11 @@ eqfm_pirates.022 = { # The Runaway
 	}
 
 	immediate = {
-		eqfm_add_expedition_cooldown_effect = {
-			type = adriatic
-			months = 2
-		}
+		eqfm_adriatic_expedition_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
 		}
-		eqfm_adriatic_expedition_scopes_effect = yes
 		create_character = {
 			age = 30
 			culture = cu:albanian
@@ -1809,13 +1804,6 @@ eqfm_pirates.022 = { # The Runaway
 			}
 			save_scope_as = eqfm_runaway_pirate_scope
 		}
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-				is_coastal = yes
-			}
-			save_scope_as = eqfm_piracy_state_scope
-		}
 	}
 
 	option = { # Hire the Pirate
@@ -1833,37 +1821,39 @@ eqfm_pirates.022 = { # The Runaway
 			pop_type = soldiers
 			value = small_radicals
 		}
+		scope:eqfm_runaway_pirate_scope = {
+			kill_character = yes
+		}
 	}
 }
 
-eqfm_pirates.023 = { # Spoiled Provisions
+# Spoiled Provisions
+eqfm_pirates.023 = {
 	type = country_event
 	placement = p:x2861CB
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 3
+	dlc = dlc_grefm
 
 	title = eqfm_pirates.023.t
 	desc = eqfm_pirates.023.d
 	flavor = eqfm_pirates.023.f
 
 	gui_window = event_window_1char_adventure
-
 	left_icon = scope:eqfm_cutler_beckett_scope
 
 	event_image = {
 		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
 	}
-
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-
 	on_opened_soundeffect = "event:/SFX/DLC/1.3_ip1/Events/unspecific/gunboat_diplomacy"
-
-	duration = 3
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
-		NOT = {
-			has_variable = eqfm_adriatic_expedition_cooldown_var
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
+		var:eqfm_cutler_beckett_var ?= {
+			NOT = {
+				has_trait = dockyard_master
+			}
 		}
 	}
 
@@ -1876,30 +1866,17 @@ eqfm_pirates.023 = { # Spoiled Provisions
 	}
 
 	immediate = {
-		eqfm_add_expedition_cooldown_effect = {
-			type = adriatic
-			months = 2
-		}
+		eqfm_adriatic_expedition_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-				is_coastal = yes
-			}
-			save_scope_as = eqfm_piracy_state_scope
 		}
 	}
 
 	option = {
 		name = eqfm_pirates.023.a
 		default_option = yes
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 2
-		}
+		eqfm_add_25_adriatic_expedition_peril_effect = yes
 	}
 
 	option = {
@@ -1915,43 +1892,34 @@ eqfm_pirates.023 = { # Spoiled Provisions
 				has_trait = resupply_commander
 			}
 		}
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 1
-		}
+		eqfm_add_10_adriatic_expedition_peril_effect = yes
 	}
 
 }
 
-eqfm_pirates.024 = { # Circular Bearing
+# Circular Bearing
+eqfm_pirates.024 = {
 	type = country_event
 	placement = p:x2861CB
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 2
+	dlc = dlc_grefm
 
 	title = eqfm_pirates.024.t
 	desc = eqfm_pirates.024.d
 	flavor = eqfm_pirates.024.f
 
 	gui_window = event_window_1char_adventure
-
 	left_icon = scope:eqfm_cutler_beckett_scope
 
 	event_image = {
 		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
 	}
-
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-
 	on_opened_soundeffect = "event:/SFX/Events/unspecific/arctic"
-
-	duration = 2
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
-		NOT = {
-			has_variable = eqfm_adriatic_expedition_cooldown_var
-		}
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
 	}
 
 	cancellation_trigger = {
@@ -1963,34 +1931,18 @@ eqfm_pirates.024 = { # Circular Bearing
 	}
 
 	immediate = {
-		eqfm_add_expedition_cooldown_effect = {
-			type = adriatic
-			months = 2
-		}
+		eqfm_adriatic_expedition_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-				is_coastal = yes
-			}
-			save_scope_as = eqfm_piracy_state_scope
 		}
 	}
 
 	option = {
 		name = eqfm_pirates.024.a
 		default_option = yes
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = -2
-		}
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 2
-		}
+		eqfm_remove_15_adriatic_expedition_progress_effect = yes
+		eqfm_add_10_adriatic_expedition_peril_effect = yes
 	}
 
 	option = {
@@ -2014,47 +1966,39 @@ eqfm_pirates.024 = { # Circular Bearing
 				}
 			}
 		}
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = -1
-		}
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 1
-		}
+		eqfm_remove_5_adriatic_expedition_progress_effect = yes
+		eqfm_add_5_adriatic_expedition_peril_effect = yes
 	}
-
 }
 
-eqfm_pirates.025 = { # Windstorms in the Adriatic
+# Windstorms in the Adriatic
+eqfm_pirates.025 = {
 	type = country_event
 	placement = p:x2861CB
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 2
+	dlc = dlc_grefm
 
 	title = eqfm_pirates.025.t
 	desc = eqfm_pirates.025.d
 	flavor = eqfm_pirates.025.f
 
 	gui_window = event_window_1char_adventure
-
 	left_icon = scope:eqfm_cutler_beckett_scope
 
 	event_image = {
 		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
 	}
-
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-
 	on_opened_soundeffect = "event:/SFX/Events/unspecific/arctic"
-
-	duration = 2
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
-		NOR = {
-			has_global_variable = eqfm_adriatic_windstorm_cooldown_var
-			has_variable = eqfm_adriatic_expedition_cooldown_var
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
+		s:STATE_ADRIATIC_SEA = {
+			OR = {
+				has_harvest_condition = strong_winds
+				has_harvest_condition = rough_waters
+			}
 		}
 	}
 
@@ -2067,71 +2011,45 @@ eqfm_pirates.025 = { # Windstorms in the Adriatic
 	}
 
 	immediate = {
-		eqfm_add_expedition_cooldown_effect = {
-			type = adriatic
-			months = 2
-		}
+		eqfm_adriatic_expedition_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
-		}
-		set_global_variable = {
-			name = eqfm_adriatic_windstorm_cooldown_var
-			years = 5
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-				is_coastal = yes
-			}
-			save_scope_as = eqfm_piracy_state_scope
 		}
 	}
 
 	option = {
 		name = eqfm_pirates.025.a
 		default_option = yes
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 2
-		}
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = -1
-		}
+		eqfm_add_20_adriatic_expedition_peril_effect = yes
+		eqfm_remove_25_adriatic_expedition_progress_effect = yes
 	}
 
 }
 
-eqfm_pirates.026 = { # Foul Waters
+# Foul Waters
+eqfm_pirates.026 = {
 	type = country_event
 	placement = p:x2861CB
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 2
+	dlc = dlc_grefm
 
 	title = eqfm_pirates.026.t
 	desc = eqfm_pirates.026.d
 	flavor = eqfm_pirates.026.f
 
 	gui_window = event_window_1char_adventure
-
 	left_icon = scope:eqfm_cutler_beckett_scope
 
 	event_image = {
 		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
 	}
-
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-
 	on_opened_soundeffect = "event:/SFX/Events/unspecific/iceberg_in_the_antartica"
-
-	duration = 2
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
-		NOT = {
-			has_variable = eqfm_adriatic_expedition_cooldown_var
-		}
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
 	}
 
 	cancellation_trigger = {
@@ -2143,56 +2061,28 @@ eqfm_pirates.026 = { # Foul Waters
 	}
 
 	immediate = {
-		eqfm_add_expedition_cooldown_effect = {
-			type = adriatic
-			months = 2
-		}
+		eqfm_adriatic_expedition_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-				is_coastal = yes
-			}
-			save_scope_as = eqfm_piracy_state_scope
 		}
 	}
 
 	option = {
 		name = eqfm_pirates.026.a
 		default_option = yes
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 1
-		}
+		eqfm_add_10_adriatic_expedition_peril_effect = yes
+		eqfm_remove_10_adriatic_expedition_progress_effect = yes
 	}
 
 	option = {
 		name = eqfm_pirates.026.b
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 2
-		}
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = 1
-		}
+		eqfm_add_15_adriatic_expedition_peril_effect = yes
+		eqfm_add_5_adriatic_expedition_progress_effect = yes
 	}
 
 	option = {
 		name = eqfm_pirates.026.c
-		show_as_unavailable = {
-			scope:eqfm_cutler_beckett_scope = {
-				OR = {
-					has_trait = basic_naval_commander
-					has_trait = experienced_naval_commander
-					has_trait = expert_naval_commander
-				}
-			}
-		}
-		highlighted_option = yes
 		trigger = {
 			scope:eqfm_cutler_beckett_scope = {
 				OR = {
@@ -2202,42 +2092,43 @@ eqfm_pirates.026 = { # Foul Waters
 				}
 			}
 		}
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = 1
+		highlighted_option = yes
+		show_as_unavailable = {
+			scope:eqfm_cutler_beckett_scope = {
+				OR = {
+					has_trait = basic_naval_commander
+					has_trait = experienced_naval_commander
+					has_trait = expert_naval_commander
+				}
+			}
 		}
+		eqfm_add_5_adriatic_expedition_progress_effect = yes
 	}
 }
 
-eqfm_pirates.027 = { # Scouts Pick Up Leads
+# Scouts Pick Up Leads
+eqfm_pirates.027 = {
 	type = country_event
 	placement = p:x2861CB
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 2
+	dlc = dlc_grefm
 
 	title = eqfm_pirates.027.t
 	desc = eqfm_pirates.027.d
 	flavor = eqfm_pirates.027.f
 
 	gui_window = event_window_1char_adventure
-
 	left_icon = scope:eqfm_cutler_beckett_scope
 
 	event_image = {
 		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
 	}
-
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-
 	on_opened_soundeffect = "event:/SFX/DLC/1.3_ip1/Events/unspecific/gunboat_diplomacy"
-
-	duration = 2
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
-		NOT = {
-			has_variable = eqfm_adriatic_expedition_cooldown_var
-		}
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
 	}
 
 	cancellation_trigger = {
@@ -2249,77 +2140,79 @@ eqfm_pirates.027 = { # Scouts Pick Up Leads
 	}
 
 	immediate = {
-		eqfm_add_expedition_cooldown_effect = {
-			type = adriatic
-			months = 2
-		}
+		eqfm_adriatic_expedition_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-				is_coastal = yes
-			}
-			save_scope_as = eqfm_piracy_state_scope
 		}
 	}
 
 	option = {
 		name = eqfm_pirates.027.a
 		default_option = yes
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = 2
+		if = {
+			limit = {
+				var:eqfm_adriatic_expedition_progress_var < 100
+			}
+			eqfm_add_10_adriatic_expedition_progress_effect = yes
+		}
+		else = {
+			eqfm_add_5_piracy_progress_effect = yes
 		}
 	}
 
 	option = {
 		name = eqfm_pirates.027.b
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = 3
+		if = {
+			limit = {
+				var:eqfm_adriatic_expedition_progress_var < 100
+			}
+			eqfm_add_25_adriatic_expedition_progress_effect = yes
 		}
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 1
+		else = {
+			eqfm_add_10_piracy_progress_effect = yes
+		}
+		eqfm_add_15_adriatic_expedition_peril_effect = yes
+		scope:eqfm_cutler_beckett_scope = {
+			add_trait = war_criminal
+			random_list = {
+				1 = {
+					add_trait = psychological_affliction
+				}
+				9 = {
+					custom_tooltip = gbbf_nothing_happens
+				}
+			}
 		}
 	}
-
 }
 
-eqfm_pirates.028 = { # Emergency Repairs
+# Emergency Repairs
+eqfm_pirates.028 = {
 	type = country_event
 	placement = p:x2861CB
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 2
+	dlc = dlc_grefm
 
 	title = eqfm_pirates.028.t
 	desc = eqfm_pirates.028.d
 	flavor = eqfm_pirates.028.f
 
 	gui_window = event_window_1char_adventure
-
 	left_icon = scope:eqfm_cutler_beckett_scope
 
 	event_image = {
 		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
 	}
-
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-
 	on_opened_soundeffect = "event:/SFX/Events/unspecific/iceberg_in_the_antartica"
-
-	duration = 2
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
-		NOT = {
-			has_variable = eqfm_adriatic_expedition_cooldown_var
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
+		eqfm_has_less_than_adriatic_expedition_peril_trigger = {
+			value = 25
 		}
-		has_variable = eqfm_adriatic_expedition_peril_var
-		var:eqfm_adriatic_expedition_peril_var > 3
 	}
 
 	cancellation_trigger = {
@@ -2331,42 +2224,23 @@ eqfm_pirates.028 = { # Emergency Repairs
 	}
 
 	immediate = {
-		eqfm_add_expedition_cooldown_effect = {
-			type = adriatic
-			months = 2
-		}
+		eqfm_adriatic_expedition_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-				is_coastal = yes
-			}
-			save_scope_as = eqfm_piracy_state_scope
 		}
 	}
 
 	option = {
 		name = eqfm_pirates.028.a
 		default_option = yes
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = -2
-		}
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = -1
-		}
+		eqfm_remove_25_adriatic_expedition_progress_effect = yes
+		eqfm_remove_10_adriatic_expedition_peril_effect = yes
 	}
 
 	option = {
 		name = eqfm_pirates.028.b
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 2
-		}
+		eqfm_add_15_adriatic_expedition_peril_effect = yes
 	}
 
 	option = {
@@ -2382,43 +2256,33 @@ eqfm_pirates.028 = { # Emergency Repairs
 				has_trait = engineer
 			}
 		}
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 1
-		}
+		eqfm_remove_10_adriatic_expedition_peril_effect = yes
 	}
-
 }
 
-eqfm_pirates.029 = { # Port of Call
+# Port of Call
+eqfm_pirates.029 = {
 	type = country_event
 	placement = scope:eqfm_piracy_state_scope
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 2
+	dlc = dlc_grefm
 
 	title = eqfm_pirates.029.t
 	desc = eqfm_pirates.029.d
 	flavor = eqfm_pirates.029.f
 
 	gui_window = event_window_1char_adventure
-
 	left_icon = scope:eqfm_cutler_beckett_scope
 
 	event_image = {
 		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_coastal_village.dds"
 	}
-
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-
 	on_opened_soundeffect = "event:/SFX/DLC/1.3_ip1/Events/unspecific/gunboat_diplomacy"
-
-	duration = 2
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
-		eqfm_has_adriatic_expedition_trigger = yes
-		NOT = {
-			has_variable = eqfm_adriatic_expedition_cooldown_var
-		}
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
 	}
 
 	cancellation_trigger = {
@@ -2430,42 +2294,28 @@ eqfm_pirates.029 = { # Port of Call
 	}
 
 	immediate = {
-		set_variable = {
-			name = eqfm_adriatic_expedition_cooldown_var
-			days = 45
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-				is_coastal = yes
-			}
-			save_scope_as = eqfm_piracy_state_scope
+		eqfm_adriatic_expedition_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
+		gbbf_event_location_flag_effect = {
+			flag = gbbf_georegion_adriatic_article
 		}
 	}
 
 	option = {
 		name = eqfm_pirates.029.a
 		default_option = yes
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = -1
-		}
+		eqfm_add_5_adriatic_expedition_peril_effect = yes
 	}
 
 	option = {
 		name = eqfm_pirates.029.b
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = -2
-		}
+		eqfm_remove_10_adriatic_expedition_peril_effect = yes
 		add_modifier = {
 			name = modifier_eqfm_resupply_costs
 			months = gbbf_short_modifier_time
 			multiplier = money_amount_multiplier_small
 		}
 	}
-
 }
 
 #### PIRATES OF THE ADRIATIC CHASE EVENTS ####
