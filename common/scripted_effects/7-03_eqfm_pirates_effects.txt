@@ -63,66 +63,22 @@ eqfm_validate_adriatic_journal_involvement_effect = {
 }
 
 ## FIRE THIS FROM THE JOURNAL_ENTRY SCOPE
-eqfm_monthly_adriatic_variables_effect = {
+eqfm_update_adriatic_situation_variables_effect = {
 	## Step 1, Check for pirate leader; recapture/regen as needed
-	if = {
-		limit = {
-			any_character_in_void = {
-				has_template = eqfm_jack_sparrow
-			}
-		}
-		random_character_in_void = {
-			limit = {
-				has_template = eqfm_jack_sparrow
-			}
-			save_scope_as = eqfm_jack_sparrow_scope
-		}
-	}
-	else = {
-		random_country = {
-			limit = {
-				is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
-			}
-			create_character = {
-				template = eqfm_jack_sparrow
-				on_created = {
-					place_character_in_void = 300
-				}
-			}
-		}
-		random_character_in_void = {
-			limit = {
-				has_template = eqfm_jack_sparrow
-			}
-			save_scope_as = eqfm_jack_sparrow_scope
-		}
-		every_country = {
-			limit = {
-				is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
-			}
-			post_notification = eqfm_jack_sparrow_reincarnated
-		}
-	}
-	set_variable = {
-		name = eqfm_jack_sparrow_var
-		value = scope:eqfm_jack_sparrow_scope
-	}
-	set_variable = {
-		name = eqfm_jack_sparrow_var
-		value = scope:eqfm_jack_sparrow_scope
-	}
+	eqfm_check_jack_sparrow_effect = yes
 	
 	# Step 2, Update variable maps
 	clear_variable_map = eqfm_pirates_presence_map
 	clear_variable_map = eqfm_pirates_projection_map
 	clear_variable_map = eqfm_pirates_contribution_map
 	every_scope_je_involved = {
+		eqfm_update_adriatic_expedition_variables_effect = yes
 		save_scope_as = eqfm_involved_scope
 		scope:journal_entry = {
 			add_to_variable_map = {
 				name = eqfm_pirates_presence_map
 				key = scope:eqfm_involved_scope
-				value = scope:eqfm_involved_scope.eqfm_adriatic_states_value
+				value = scope:eqfm_involved_scope.var:eqfm_adriatic_presence_var
 			}
 			add_to_variable_map = {
 				name = eqfm_pirates_projection_map
@@ -132,71 +88,31 @@ eqfm_monthly_adriatic_variables_effect = {
 			add_to_variable_map = {
 				name = eqfm_pirates_contribution_map
 				key = scope:eqfm_involved_scope
-				value = scope:eqfm_involved_scope.eqfm_adriatic_expedition_progress_value
+				value = scope:eqfm_involved_scope.var:eqfm_adriatic_expedition_progress_var
 			}
 		}
 	}
-	
-	# Step 3, Execute math and Update Progress Bar
-	set_variable = {
-		name = eqfm_pirates_progress_var
-		value = eqfm_pirates_progress_value
-	}
-	com_change_and_clamp_variable = {
-		name = eqfm_pirates_var
-		value = var:eqfm_pirates_progress_var
-		max = 100
-		min = 0
-	}
-	set_bar_progress = {
-		name = eqfm_jack_sparrow_progress_bar
-		value = var:eqfm_pirates_var
-	}
 }
 
-
-
-
-
-####---------- OLD ----------####
-eqfm_update_adriatic_expedition_variables_effect = {
-	## Step 1, Check for Expedition variables
+eqfm_update_adriatic_expedition_variables_effect = { 
+	# Step 1, Update Tracking Variables
+	set_variable = {
+		name = eqfm_adriatic_presence_var
+		value = eqfm_adriatic_states_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_progress_var
+		value = eqfm_adriatic_expedition_progress_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_peril_var
+		value = eqfm_adriatic_expedition_peril_value
+	}
 	if = {
 		limit = {
 			eqfm_has_adriatic_expedition_trigger = yes
 			NOT = {
 				has_variable = eqfm_adriatic_expedition_transit_var
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_variable = eqfm_adriatic_expedition_progress_var
-				}
-			}
-			set_variable = {
-				name = eqfm_adriatic_expedition_progress_var
-				value = 0
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_variable = eqfm_adriatic_expedition_peril_var
-				}
-			}
-			set_variable = {
-				name = eqfm_adriatic_expedition_peril_var
-				value = 0
-			}
-		}
-	}
-	
-	## Step 2, Check for Expedition Leader
-	if = {
-		limit = {
-			any_scope_character = {
-				has_modifier = modifier_eqfm_leading_adriatic_expedition
 			}
 		}
 		random_scope_character = {
@@ -205,12 +121,7 @@ eqfm_update_adriatic_expedition_variables_effect = {
 			}
 			save_scope_as = eqfm_cutler_beckett_scope
 		}
-	}
-	if = {
-		limit = {
-			exists = scope:eqfm_cutler_beckett_scope
-		}
-		set_variable = {
+		set_variable = { 
 			name = eqfm_cutler_beckett_var
 			value = scope:eqfm_cutler_beckett_scope
 		}
@@ -218,132 +129,350 @@ eqfm_update_adriatic_expedition_variables_effect = {
 	else = {
 		remove_variable = eqfm_cutler_beckett_var
 	}
-	
-	## Step 3, Update Lists and progress bars
-	scope:journal_entry = {
+}
+
+eqfm_check_jack_sparrow_effect = {
+	global_var:je_eqfm_pirates_of_the_adriatic = {
+		remove_variable = eqfm_jack_sparrow_var
 		if = {
 			limit = {
-				exists = scope:eqfm_cutler_beckett_scope
+				any_character_in_void = {
+					has_template = eqfm_jack_sparrow
+				}
 			}
-			add_to_variable_list = {
-				name = com_journal_characters
-				target = scope:eqfm_cutler_beckett_scope
-			}
-			if = {
+			random_character_in_void = {
 				limit = {
-					owner = {
-						has_variable = eqfm_adriatic_expedition_progress_var
+					has_template = eqfm_jack_sparrow
+				}
+				save_scope_as = eqfm_jack_sparrow_scope
+			}
+		}
+		else = {
+			random_country = {
+				limit = {
+					is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
+				}
+				create_character = {
+					template = eqfm_jack_sparrow
+					on_created = {
+						place_character_in_void = 300
 					}
 				}
-				set_bar_progress = {
-					name = eqfm_cutler_beckett_progress_bar
-					value = owner.var:eqfm_adriatic_expedition_progress_var
-				}
 			}
-			if = {
+			random_character_in_void = {
 				limit = {
-					owner = {
-						has_variable = eqfm_adriatic_expedition_peril_var
-					}
+					has_template = eqfm_jack_sparrow
 				}
-				set_bar_progress = {
-					name = eqfm_cutler_beckett_peril_bar
-					value = owner.var:eqfm_adriatic_expedition_peril_var
-				}
+				save_scope_as = eqfm_jack_sparrow_scope
 			}
+			every_country = {
+				limit = {
+					is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
+				}
+				post_notification = eqfm_jack_sparrow_reincarnated
+			}
+		}
+		set_variable = {
+			name = eqfm_jack_sparrow_var
+			value = scope:eqfm_jack_sparrow_scope
+		}
+		set_variable = {
+			name = eqfm_jack_sparrow_var
+			value = scope:eqfm_jack_sparrow_scope
 		}
 	}
 }
 
-eqfm_adriatic_expedition_scopes_effect = {
-	random_character_in_void = {
-		limit = {
-			has_template = eqfm_jack_sparrow
+####---------- Adriatic Expedition Effects ----------####
+eqfm_deploy_adriatic_expedition_effect = {
+	set_character_busy_and_immortal = yes
+	add_modifier = modifier_eqfm_leading_adriatic_expedition
+	root = {
+		eqfm_update_adriatic_expedition_variables_effect = yes
+		set_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = 80 # Easy starting value
 		}
+		set_variable = {
+			name = eqfm_adriatic_expedition_transit_var
+			months = 3
+		}
+		trigger_event = {
+			id = eqfm_pirates.003
+			days = { 10 25 }
+		}
+	}
+}
+
+eqfm_save_adriatic_expedition_scopes_effect = {
+	eqfm_check_jack_sparrow_effect = yes
+	global_var:je_eqfm_pirates_of_the_adriatic.var:eqfm_jack_sparrow_var = {
 		save_scope_as = eqfm_jack_sparrow_scope
 	}
-	random_scope_character = {
-		limit = {
-			has_modifier = modifier_eqfm_leading_adriatic_expedition
-		}
+	var:eqfm_cutler_beckett_var ?= {
 		save_scope_as = eqfm_cutler_beckett_scope
 	}
 }
 
-eqfm_clear_adriatic_expedition_variables_effect = {
-	eqfm_clear_expedition_variables_effect = {
-		type = adriatic
-	}
-	remove_variable = eqfm_piracy_chase_var
-	remove_variable = eqfm_cutler_beckett_var
+eqfm_update_adriatic_expedition_cost_effect = {
+	# TODO
 }
 
-eqfm_clear_adriatic_expedition_effect = {
-	eqfm_clear_expedition_modifiers_effect = {
-		type = adriatic
+####---------- Adriatic Expedition Progress & Peril Effects ----------####
+## NOTE: Parameterized custom_description is broken in base game
+## Either use the provided static calls or use an unwrapped custom_description
+
+eqfm_change_adriatic_expedition_progress_effect = {
+	custom_description = { 
+		text = eqfm_change_adriatic_expedition_progress_effect
+		subject = this
+		value = $value$
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_progress_var
+			value = $value$
+			max = 100
+			min = 0
+		}
 	}
-	eqfm_clear_adriatic_expedition_variables_effect = yes
 }
 
-eqfm_complete_adriatic_expedition_effect = {
-	eqfm_adriatic_expedition_scopes_effect = yes
-	eqfm_clear_adriatic_expedition_effect = yes
-	scope:eqfm_cutler_beckett_scope ?= {
-		add_modifier = {
-			name = modifier_eqfm_completed_adriatic_expedition
-			months = gbbf_long_modifier_time
+eqfm_change_adriatic_expedition_peril_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_peril_effect
+		subject = this
+		value = $value$
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = $value$
+			max = 100
+			min = 0
 		}
 	}
-	custom_tooltip = {
-		text = eqfm_piracy_advance_1
-		global_var:je_eqfm_pirates_of_the_adriatic = {
-			change_variable = {
-				name = eqfm_pirates_var
-				add = 1
-			}
-			set_bar_progress = {
-				name = eqfm_jack_sparrow_progress_bar
-				value = var:eqfm_pirates_var
-			}
-		}
-		set_variable = eqfm_completed_pirate_expedition
-		hidden_effect = {
-			if = {
-				limit = {
-					global_var:je_eqfm_pirates_of_the_adriatic.var:eqfm_pirates_var >= 4
-				}
-				set_variable = eqfm_jack_sparrow_captor
-				trigger_event = {
-					id = eqfm_pirates.008
-					popup = yes
-				}
-			}
-		}
-	}
-	eqfm_update_expedition_costs_effect = yes
 }
 
-eqfm_fail_adriatic_expedition_effect = {
-	eqfm_adriatic_expedition_scopes_effect = yes
-	eqfm_clear_adriatic_expedition_effect = yes
-	scope:eqfm_cutler_beckett_scope ?= {
-		add_modifier = {
-			name = modifier_eqfm_failed_adriatic_expedition_character
-			months = gbbf_long_modifier_time
+####---------- Static Progress Effects ----------####
+eqfm_add_5_adriatic_expedition_progress_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_progress_effect
+		subject = this
+		value = 5
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_progress_var
+			value = 5
+			max = 100
+			min = 0
 		}
 	}
-	add_modifier = {
-		name = modifier_eqfm_failed_adriatic_expedition_country
-		months = gbbf_short_modifier_time
-	}
-	eqfm_update_expedition_costs_effect = yes
 }
 
-eqfm_cancel_adriatic_expedition_effect = {
-	eqfm_clear_adriatic_expedition_effect = yes
-	add_modifier = {
-		name = modifier_eqfm_cancelled_adriatic_expedition
-		months = gbbf_short_modifier_time
+eqfm_add_10_adriatic_expedition_progress_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_progress_effect
+		subject = this
+		value = 10
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_progress_var
+			value = 10
+			max = 100
+			min = 0
+		}
 	}
-	eqfm_update_expedition_costs_effect = yes
+}
+
+eqfm_add_25_adriatic_expedition_progress_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_progress_effect
+		subject = this
+		value = 25
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_progress_var
+			value = 25
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_add_50_adriatic_expedition_progress_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_progress_effect
+		subject = this
+		value = 50
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_progress_var
+			value = 50
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_remove_5_adriatic_expedition_progress_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_progress_effect
+		subject = this
+		value = 5
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_progress_var
+			value = -5
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_remove_10_adriatic_expedition_progress_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_progress_effect
+		subject = this
+		value = 10
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_progress_var
+			value = -10
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_remove_25_adriatic_expedition_progress_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_progress_effect
+		subject = this
+		value = 25
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_progress_var
+			value = -25
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_remove_50_adriatic_expedition_progress_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_progress_effect
+		subject = this
+		value = 50
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_progress_var
+			value = -50
+			max = 100
+			min = 0
+		}
+	}
+}
+
+####---------- Static Peril Effects ----------####
+# Remember that peril is reversed since we use it for "morale"
+eqfm_add_5_adriatic_expedition_peril_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_peril_effect
+		subject = this
+		value = 5
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = -5
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_add_10_adriatic_expedition_peril_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_peril_effect
+		subject = this
+		value = 10
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = -10
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_add_25_adriatic_expedition_peril_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_peril_effect
+		subject = this
+		value = 25
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = -25
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_add_50_adriatic_expedition_peril_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_peril_effect
+		subject = this
+		value = 50
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = -50
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_remove_5_adriatic_expedition_peril_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_peril_effect
+		subject = this
+		value = 5
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = 5
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_remove_10_adriatic_expedition_peril_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_peril_effect
+		subject = this
+		value = 10
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = 10
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_remove_25_adriatic_expedition_peril_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_peril_effect
+		subject = this
+		value = 25
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = 25
+			max = 100
+			min = 0
+		}
+	}
+}
+
+eqfm_remove_50_adriatic_expedition_peril_effect = {
+	custom_description = {
+		text = eqfm_change_adriatic_expedition_peril_effect
+		subject = this
+		value = 50
+		com_change_and_clamp_variable = {
+			name = eqfm_adriatic_expedition_peril_var
+			value = 50
+			max = 100
+			min = 0
+		}
+	}
 }
