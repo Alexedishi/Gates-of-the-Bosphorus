@@ -2329,36 +2329,38 @@ eqfm_pirates.029 = {
 }
 
 #### PIRATES OF THE ADRIATIC CHASE EVENTS ####
-eqfm_pirates.030 = { # Pirates Spotted!
+# Pirates Spotted!
+eqfm_pirates.030 = {
 	type = country_event
 	placement = p:x3BDCFA
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 1
+	dlc = dlc_grefm
 
 	title = eqfm_pirates.030.t
 	desc = eqfm_pirates.030.d
 	flavor = eqfm_pirates.030.f
 
 	gui_window = event_window_1char_adventure
-
 	left_icon = scope:eqfm_cutler_beckett_scope
 
 	event_image = {
 		video = "votp_gunboat_diplomacy"
 	}
-
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	duration = 1
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			NOT = {
+				has_variable = eqfm_piracy_chase_var
+			}
+		}
 		eqfm_is_adriatic_expedition_available_trigger = yes
-		eqfm_has_adriatic_piracy_chase_trigger = yes
+		eqfm_has_adriatic_piracy_chase_trigger = no
 		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
-		var:eqfm_adriatic_expedition_progress_var >= 2
-		var:eqfm_adriatic_expedition_progress_var < 6
+		eqfm_has_at_least_adriatic_expedition_progress_trigger = {
+			value = 50
+		}
 	}
 
 	cancellation_trigger = {
@@ -2370,17 +2372,43 @@ eqfm_pirates.030 = { # Pirates Spotted!
 	}
 
 	immediate = {
-		set_variable = eqfm_adriatic_expedition_cooldown_var # locks out all other events until chase is completed
-		eqfm_adriatic_expedition_scopes_effect = yes
-		set_variable = eqfm_piracy_chase_var
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			set_variable = eqfm_piracy_chase_var # This is to block multiple chases from running concurrently
+		}
+		eqfm_adriatic_expedition_chase_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
+		
 	}
 
 	option = {
 		name = eqfm_pirates.030.a
 		default_option = yes
-		custom_tooltip = gbbf_no_immediate_effects
+		custom_tooltip = {
+			text = eqfm_chase_started
+			set_variable = {
+				name = eqfm_piracy_chase_var
+				value = 0
+			}
+		}
 	}
-
+	
+	option = {
+		name = eqfm_pirates.030.b
+		eqfm_remove_25_adriatic_expedition_progress_effect = yes
+		eqfm_remove_10_adriatic_expedition_peril_effect = yes
+		eqfm_remove_10_piracy_progress_effect = yes
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			every_scope_je_involved = {
+				limit = {
+					this != root
+				}
+				change_relations = {
+					country = root
+					value = -15
+				}
+			}
+		}
+	}
 }
 
 eqfm_pirates.031 = { # Man Overboard!
