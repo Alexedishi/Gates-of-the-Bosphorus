@@ -741,7 +741,8 @@ eqfm_pirates.009 = {
 }
 
 #### PIRATES OF THE ADRIATIC PIRACY EVENTS ####
-eqfm_pirates.010 = { # Coastal Village Raided!
+# Coastal Village Raided!
+eqfm_pirates.010 = {
 	type = country_event
 	placement = scope:eqfm_piracy_state_scope
 
@@ -873,19 +874,13 @@ eqfm_pirates.010 = { # Coastal Village Raided!
 				months = gbbf_short_modifier_time
 			}
 		}
-		eqfm_add_expedition_peril_effect = {
-			type = adriatic
-			value = 3
-		}
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = 2
-		}
+		eqfm_add_5_adriatic_expedition_progress_effect = yes
+		eqfm_add_10_adriatic_expedition_peril_effect = yes
 	}
-
 }
 
-eqfm_pirates.011 = { # Merchant Vessels Raided!
+# Merchant Vessels Raided!
+eqfm_pirates.011 = {
 	type = country_event
 	placement = p:x2861CB
 
@@ -906,12 +901,10 @@ eqfm_pirates.011 = { # Merchant Vessels Raided!
 	dlc = dlc_grefm
 
 	trigger = {
-		NOR = {
-			has_variable = eqfm_adriatic_piracy_cooldown_var
+		eqfm_has_adriatic_piracy_event_cooldown_trigger = no
+		eqfm_has_eligible_adriatic_piracy_state_trigger = yes
+		NOT = {
 			has_modifier = modifier_eqfm_merchants_raided
-		}
-		any_scope_state = {
-			is_coastal = yes
 		}
 	}
 
@@ -920,14 +913,11 @@ eqfm_pirates.011 = { # Merchant Vessels Raided!
 	}
 
 	immediate = {
-		set_variable = {
-			name = eqfm_adriatic_piracy_cooldown_var
-			months = 6
-		}
+		eqfm_adriatic_piracy_event_cooldown_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
 		}
-		eqfm_adriatic_expedition_scopes_effect = yes
 	}
 
 	option = {
@@ -938,10 +928,10 @@ eqfm_pirates.011 = { # Merchant Vessels Raided!
 			months = gbbf_normal_modifier_time
 		}
 	}
-
 }
 
-eqfm_pirates.012 = { # Nobleman Held Hostage
+# Nobleman Held Hostage
+eqfm_pirates.012 = {
 	type = country_event
 	placement = p:x2861CB
 
@@ -962,12 +952,8 @@ eqfm_pirates.012 = { # Nobleman Held Hostage
 	dlc = dlc_grefm
 
 	trigger = {
-		NOT = {
-			has_variable = eqfm_adriatic_piracy_cooldown_var
-		}
-		any_scope_state = {
-			is_coastal = yes
-		}
+		eqfm_has_adriatic_piracy_event_cooldown_trigger = no
+		eqfm_has_eligible_adriatic_piracy_state_trigger = yes
 	}
 
 	cancellation_trigger = {
@@ -979,19 +965,10 @@ eqfm_pirates.012 = { # Nobleman Held Hostage
 	}
 
 	immediate = {
-		set_variable = {
-			name = eqfm_adriatic_piracy_cooldown_var
-			months = 6
-		}
+		eqfm_adriatic_piracy_event_cooldown_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-			}
-			save_scope_as = eqfm_piracy_state_scope
 		}
 	}
 
@@ -1026,7 +1003,7 @@ eqfm_pirates.012 = { # Nobleman Held Hostage
 		name = eqfm_pirates.012.c
 		highlighted_option = yes
 		trigger = {
-			eqfm_has_adriatic_expedition_trigger = yes
+			eqfm_is_adriatic_expedition_available_trigger = yes
 		}
 		add_loyalists = {
 			pop_type = aristocrats
@@ -1036,15 +1013,57 @@ eqfm_pirates.012 = { # Nobleman Held Hostage
 			pop_type = officers
 			value = medium_radicals
 		}
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = -1
+		eqfm_remove_10_adriatic_expedition_progress_effect = yes
+		eqfm_add_5_adriatic_expedition_peril_effect = yes
+		scope:eqfm_cutler_beckett_scope ?= {
+			if = {
+				limit = {
+					NOT = {
+						has_modifier = modifier_eqfm_rescued_hostage
+					}
+				}
+				add_modifier = {
+					name = modifier_eqfm_rescued_hostage
+					days = very_long_modifier_time
+					is_decaying = yes
+				}
+			}
 		}
 	}
-
+	
+	option = { # Drop a fleet on them
+		name = eqfm_pirates.012.e
+		trigger = {
+			eqfm_is_hunting_adriatic_pirates_trigger = yes
+		}
+		add_loyalists = {
+			pop_type = aristocrats
+			value = medium_radicals
+		}
+		add_loyalists = {
+			pop_type = officers
+			value = medium_radicals
+		}
+		eqfm_remove_5_adriatic_expedition_progress_effect = yes
+		scope:eqfm_adriatic_admiral_scope ?= {
+			if = {
+				limit = {
+					NOT = {
+						has_modifier = modifier_eqfm_rescued_hostage
+					}
+				}
+				add_modifier = {
+					name = modifier_eqfm_rescued_hostage
+					days = very_long_modifier_time
+					is_decaying = yes
+				}
+			}
+		}
+	}
 }
 
-eqfm_pirates.013 = { # A Pirate's Booty
+# A Pirate's Booty
+eqfm_pirates.013 = {
 	type = country_event
 	placement = scope:eqfm_piracy_state_scope
 
@@ -1054,7 +1073,7 @@ eqfm_pirates.013 = { # A Pirate's Booty
 
 	gui_window = event_window_1char_adventure
 
-	left_icon = scope:eqfm_piracy_character_scope
+	left_icon = scope:eqfm_adriatic_admiral_scope
 
 	event_image = {
 		video = "votp_gunboat_diplomacy"
@@ -1069,21 +1088,16 @@ eqfm_pirates.013 = { # A Pirate's Booty
 	dlc = dlc_grefm
 
 	trigger = {
-		NOT = {
-			has_variable = eqfm_adriatic_piracy_cooldown_var
+		eqfm_has_adriatic_piracy_event_cooldown_trigger = no
+		OR = {
+			eqfm_is_adriatic_expedition_available_trigger = yes
+			eqfm_is_hunting_adriatic_pirates_trigger = yes
 		}
-		any_scope_state = {
-			is_coastal = yes
-		}
-		any_military_formation = {
-			is_fleet = yes
-			OR = {
-				current_hq ?= p:xEFA0C0.naval_hq # BALKANS HQ
-				current_hq ?= p:xB040A0.naval_hq # ITALY HQ
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			any_scope_je_involved = {
+				this != root
+				eqfm_has_eligible_adriatic_piracy_state_trigger = yes
 			}
-		}
-		any_scope_character = {
-			has_role_of_type = admiral
 		}
 	}
 
@@ -1096,31 +1110,22 @@ eqfm_pirates.013 = { # A Pirate's Booty
 	}
 
 	immediate = {
-		set_variable = {
-			name = eqfm_adriatic_piracy_cooldown_var
-			months = 6
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_country = {
-			limit = {
-				has_journal_entry = je_eqfm_pirates_of_the_adriatic
-				NOT = {
-					this = ROOT
+		eqfm_adriatic_piracy_event_cooldown_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			random_scope_je_involved = {
+				limit = {
+					this != root
+					eqfm_has_eligible_adriatic_piracy_state_trigger = yes
+				}
+				save_scope_as = eqfm_piracy_country_scope
+				random_scope_state = {
+					limit = {
+						is_in_geographic_region = geographic_region_adriatic_sea
+					}
+					save_scope_as = eqfm_piracy_state_scope
 				}
 			}
-			save_scope_as = eqfm_piracy_country_scope
-		}
-		random_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-			}
-			save_scope_as = eqfm_piracy_state_scope
-		}
-		random_scope_character = {
-			limit = {
-				has_role_of_type = admiral
-			}
-			save_scope_as = eqfm_piracy_character_scope
 		}
 	}
 
@@ -1144,10 +1149,10 @@ eqfm_pirates.013 = { # A Pirate's Booty
 			months = gbbf_normal_modifier_time
 		}
 	}
-
 }
 
-eqfm_pirates.014 = { # Diplomatic Communiques Intercepted
+# Diplomatic Communiques Intercepted
+eqfm_pirates.014 = {
 	type = country_event
 	placement = p:x2861CB
 
@@ -1172,12 +1177,8 @@ eqfm_pirates.014 = { # Diplomatic Communiques Intercepted
 	dlc = dlc_grefm
 
 	trigger = {
-		NOT = {
-			has_variable = eqfm_adriatic_piracy_cooldown_var
-		}
-		any_scope_state = {
-			is_coastal = yes
-		}
+		eqfm_has_adriatic_piracy_event_cooldown_trigger = no
+		eqfm_has_eligible_adriatic_piracy_state_trigger = yes
 	}
 
 	cancellation_trigger = {
@@ -1189,22 +1190,24 @@ eqfm_pirates.014 = { # Diplomatic Communiques Intercepted
 	}
 
 	immediate = {
-		set_variable = {
-			name = eqfm_adriatic_piracy_cooldown_var
-			months = 6
+		eqfm_adriatic_piracy_event_cooldown_effect = yes
+		if = {
+			limit = {
+				eqfm_is_adriatic_expedition_available_trigger = yes
+			}
+			eqfm_adriatic_expedition_event_cooldown_effect = yes
+		}
+		eqfm_save_adriatic_expedition_scopes_effect = yes
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			random_scope_je_involved = {
+				limit = {
+					this != root
+				}
+				save_scope_as = eqfm_piracy_country_scope
+			}
 		}
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
-		}
-		eqfm_adriatic_expedition_scopes_effect = yes
-		random_country = {
-			limit = {
-				has_journal_entry = je_eqfm_pirates_of_the_adriatic
-				NOT = {
-					this = ROOT
-				}
-			}
-			save_scope_as = eqfm_piracy_country_scope
 		}
 	}
 
@@ -1230,14 +1233,10 @@ eqfm_pirates.014 = { # Diplomatic Communiques Intercepted
 		name = eqfm_pirates.014.c
 		highlighted_option = yes
 		trigger = {
-			eqfm_has_adriatic_expedition_trigger = yes
+			eqfm_is_adriatic_expedition_available_trigger = yes
 		}
-		eqfm_add_expedition_progress_effect = {
-			type = adriatic
-			value = -1
-		}
+		eqfm_add_5_adriatic_expedition_peril_effect = yes
 	}
-
 }
 
 eqfm_pirates.015 = { # Slavers Intercepted
@@ -1261,9 +1260,7 @@ eqfm_pirates.015 = { # Slavers Intercepted
 	dlc = dlc_grefm
 
 	trigger = {
-		NOT = {
-			has_variable = eqfm_adriatic_piracy_cooldown_var
-		}
+		eqfm_has_adriatic_piracy_event_cooldown_trigger = no
 		c:TUR != this
 		c:TUR ?= {
 			is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
@@ -1289,14 +1286,11 @@ eqfm_pirates.015 = { # Slavers Intercepted
 	}
 
 	immediate = {
-		set_variable = {
-			name = eqfm_adriatic_piracy_cooldown_var
-			months = 6
-		}
+		eqfm_adriatic_piracy_event_cooldown_effect = yes
+		eqfm_save_adriatic_expedition_scopes_effect = yes
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
 		}
-		eqfm_adriatic_expedition_scopes_effect = yes
 		c:TUR = {
 			save_scope_as = ottoman_scope
 		}
@@ -1309,12 +1303,6 @@ eqfm_pirates.015 = { # Slavers Intercepted
 			random_primary_culture = {
 				save_scope_as = eqfm_piracy_culture_scope
 			}
-		}
-		random_scope_state = {
-			limit = {
-				is_coastal = yes
-			}
-			save_scope_as = eqfm_piracy_state_scope
 		}
 	}
 
@@ -1407,7 +1395,6 @@ eqfm_pirates.015 = { # Slavers Intercepted
 			target = scope:eqfm_piracy_country_scope
 		}
 	}
-
 }
 
 eqfm_pirates.016 = { # Greener Pastures
