@@ -1239,7 +1239,8 @@ eqfm_pirates.014 = {
 	}
 }
 
-eqfm_pirates.015 = { # Slavers Intercepted
+# Slavers Intercepted
+eqfm_pirates.015 = {
 	type = country_event
 	placement = p:x2861CB
 
@@ -1261,18 +1262,18 @@ eqfm_pirates.015 = { # Slavers Intercepted
 
 	trigger = {
 		eqfm_has_adriatic_piracy_event_cooldown_trigger = no
-		c:TUR != this
+		has_law_or_variant = law_type:law_slavery_banned
 		c:TUR ?= {
+			this != root
 			is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
 			NOT = {
 				has_law_or_variant = law_type:law_slavery_banned
 			}
 		}
-		any_country_in_adriatic_sea = {
-			is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
-			NOR = {
-				c:TUR ?= this
-				this = root
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			any_scope_je_involved = {
+				this != c:TUR
+				this != root
 			}
 		}
 	}
@@ -1294,14 +1295,16 @@ eqfm_pirates.015 = { # Slavers Intercepted
 		c:TUR = {
 			save_scope_as = ottoman_scope
 		}
-		random_country = {
-			limit = {
-				has_journal_entry = je_eqfm_pirates_of_the_adriatic
-				c:TUR != this
-			}
-			save_scope_as = eqfm_piracy_country_scope
-			random_primary_culture = {
-				save_scope_as = eqfm_piracy_culture_scope
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			random_scope_je_involved = {
+				limit = {
+					this != c:TUR
+					this != root
+				}
+				save_scope_as = eqfm_piracy_country_scope
+				random_primary_culture = {
+					save_scope_as = eqfm_piracy_culture_scope
+				}
 			}
 		}
 	}
