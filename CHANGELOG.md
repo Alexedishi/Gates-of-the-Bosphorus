@@ -1,6 +1,6 @@
 ﻿## GATES OF THE BOSPHORUS CHANGELOG
 
-#### Mod Version: 4.2.10
+#### Mod Version: 4.2.11
 #### Game Version: 1.15.3
 #### Author: Alexedishi
 
@@ -8,7 +8,7 @@
 
 | GotB Release | Victoria 3 Version |
 |--------------|--------------------|
-| 4.2.10| 1.15.3|
+| 4.2.11| 1.15.3|
 | 4.1.1 | 1.13.11/1.14.2|
 | 3.3.7  | 1.10.6/1.11.1|
 | 3.2.8  | 1.9.8|
@@ -18,6 +18,11 @@
 | 1.0.0  | 1.5.6|
 
 ## Patch Notes
+
+### Update 4.2.11
+Fixes:
+- Fixed a NOR instead of an OR causing gbbf_has_gov_regency_trigger to kill the Bavarocracy journal
+
 
 ### Update 4.2.10
 Fixes:
