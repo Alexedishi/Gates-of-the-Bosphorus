@@ -30,6 +30,11 @@ Fixes:
 - ##
 
 
+### Update 4.2.11
+Fixes:
+- Fixed a NOR instead of an OR causing gbbf_has_gov_regency_trigger to kill the Bavarocracy journal
+
+
 ### Update 4.2.10
 Fixes:
 - Replace balkfm_country_has_yugoslav_culture_trigger with balkfm_country_is_eligible_for_yugoslavism_trigger
