@@ -67,7 +67,7 @@ eqfm_found_pirate_state_button = {
 eqfm_deploy_adriatic_expedition_button = {
 	name = eqfm_deploy_adriatic_expedition_name
 	desc = eqfm_deploy_adriatic_expedition_desc
-	icon = gfx/interface/icons/diplomatic_treaties_articles_icons/abandon_piracy.dds
+	icon = gfx/interface/icons/commander_order_icons/hunt_pirates.dds
 	
 	tags = { expedition }
 
@@ -75,18 +75,13 @@ eqfm_deploy_adriatic_expedition_button = {
 		eqfm_has_adriatic_expedition_trigger = no
 	}
 	possible = {
-		eqfm_has_adriatic_expedition_trigger = no
-		any_scope_state = {
-			is_in_geographic_region = geographic_region_adriatic_sea
-			is_coastal = yes
-		}
 		any_scope_admiral = {
 			NOT = {
 				has_role_of_type = ruler
 			}
 			is_busy = no
 		}
-		NOR = {
+		NOT = {
 			has_modifier = modifier_eqfm_failed_adriatic_expedition_country
 		}
 	}
@@ -111,14 +106,9 @@ eqfm_recall_adriatic_expedition_button = {
 
 	visible = {
 		eqfm_has_adriatic_expedition_trigger = yes
-		NOT = {
-			hidden_trigger = {
-				has_variable = eqfm_adriatic_expedition_transit_var
-			}
-		}
 	}
 	possible = {
-		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_is_adriatic_expedition_in_transit_trigger = no
 	}
 	effect = {
 		eqfm_cancel_adriatic_expedition_effect = yes
@@ -144,20 +134,14 @@ eqfm_resupply_adriatic_expedition_button = {
 	visible = {
 		eqfm_has_adriatic_expedition_trigger = yes
 	}
+	selected = {
+		has_modifier = modifier_eqfm_resupplied_adriatic_expedition
+	}
 	possible = {
-		NOR = {
+		eqfm_is_adriatic_expedition_in_transit_trigger = no
+		eqfm_has_adriatic_piracy_chase_trigger = no
+		NOT = {
 			has_modifier = modifier_eqfm_resupplied_adriatic_expedition
-			custom_tooltip = {
-				text = eqfm_resupply_adriatic_expedition_possible_1
-				has_variable = eqfm_piracy_chase_var
-			}
-			hidden_trigger = {
-				has_variable = eqfm_adriatic_expedition_transit_var
-			}
-		}
-		custom_tooltip = {
-			text = eqfm_resupply_adriatic_expedition_possible_2
-			var:eqfm_adriatic_expedition_peril_var >= 3
 		}
 		
 	}
@@ -167,22 +151,48 @@ eqfm_resupply_adriatic_expedition_button = {
 			months = gbbf_short_modifier_time
 			multiplier = money_amount_multiplier_small
 		}
-		custom_tooltip = {
-			text = eqfm_resupply_adriatic_expedition_effect
-			change_variable = {
-				name = eqfm_adriatic_expedition_peril_var
-				subtract = 3
-			}
+		eqfm_change_adriatic_expedition_peril_effect = {
+			value = 20
 		}
 	}
 	ai_chance = {
 		value = 5
 		if = {
 			limit = {
-				var:eqfm_adriatic_expedition_peril_var >= 4
+				var:eqfm_adriatic_expedition_peril_var <= 40
 				gbbf_is_broke_trigger = no
 			}
 			add = 25
 		}
+	}
+}
+
+eqfm_destroy_pirate_hideout_button = {
+	name = eqfm_destroy_pirate_hideout_name
+	desc = eqfm_destroy_pirate_hideout_desc
+	icon = gfx/interface/icons/diplomatic_treaties_articles_icons/abandon_piracy.dds
+	
+	tags = { expedition }
+	
+	visible = {
+		eqfm_has_adriatic_expedition_trigger = yes
+	}
+	possible = {
+		eqfm_has_at_least_adriatic_expedition_progress_trigger = {
+			value = 100
+		}
+		eqfm_has_adriatic_piracy_chase_trigger = no
+	}
+	effect = {
+		eqfm_change_adriatic_expedition_progress_effect = {
+			value = 50
+		}
+		trigger_event = {
+			id = eqfm_pirates.006
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 100
 	}
 }
