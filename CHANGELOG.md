@@ -24,6 +24,7 @@ New Additions:
 - ##New journal widget for the Pirates of the Adriatic journal
 - ##Reworked the PotA journal to behave less like a traditional expedition
 - ##Several new Adriatic Piracy events for all involved countries
+- Bora event in Karadag expeditions now checks for strong_winds in the Adriatic
 
 Fixes:
 - ##Unwrapped all instances of custom_description in Piracy Expedition events (parameters currently break its functionality)
