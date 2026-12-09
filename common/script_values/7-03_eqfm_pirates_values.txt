@@ -1,8 +1,9 @@
 ﻿eqfm_pirates_progress_value = {
 	value = 0
 	every_scope_je_involved = {
-		add = var:eqfm_adriatic_expedition_progress_var
+		add = var:eqfm_adriatic_impact_var
 	}
+	round_to = 0.01
 }
 
 eqfm_jack_sparrow_rum_supply_value = {
@@ -14,6 +15,35 @@ eqfm_jack_sparrow_rum_supply_value = {
 	min = 0
 }
 
+eqfm_adriatic_presence_value = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			eqfm_state_is_eligible_for_adriatic_piracy = yes
+		}
+		add = 1
+	}
+}
+
+eqfm_adriatic_piracy_impact_value = {
+	value = 0
+	if = {
+		limit = {
+			eqfm_has_adriatic_expedition_trigger = yes
+			eqfm_is_adriatic_expedition_in_transit_trigger = no
+		}
+		add = {
+			value = naval_power_projection
+			divide = 1000
+		}
+		multiply = {
+			add = var:eqfm_adriatic_expedition_progress_var
+			divide = 100
+		}
+		round_to = 0.01
+	}
+}
+
 eqfm_adriatic_expedition_progress_value = {
 	value = 0
 	if = {
@@ -22,28 +52,13 @@ eqfm_adriatic_expedition_progress_value = {
 		}
 		add = {
 			desc = eqfm_value_from_adriatic_expedition
-			value = {
-				add = naval_power_projection
-				divide = 100
-				round_to = 0.01
-			}
+			value = 2
 		}
 	}
-	add = {
-		desc = eqfm_value_from_naval_forts
-		value = {
-			every_scope_state = {
-				limit = {
-					is_in_geographic_region = geographic_region_adriatic_sea
-				}
-				every_scope_building = {
-					limit = {
-						is_building_type = building_naval_fortification
-					}
-					add = level
-				}
-			}
-			divide = 10
+	else = {
+		subtract = {
+			desc = eqfm_value_from_passive_decay
+			value = 5
 		}
 	}
 #	if = {
@@ -76,6 +91,27 @@ eqfm_adriatic_expedition_progress_value = {
 #	}
 }
 
+eqfm_adriatic_expedition_base_value = {
+	value = 0
+	add = {
+		desc = eqfm_value_from_naval_forts
+		value = {
+			every_scope_state = {
+				limit = {
+					is_in_geographic_region = geographic_region_adriatic_sea
+				}
+				every_scope_building = {
+					limit = {
+						is_building_type = building_naval_fortification
+					}
+					add = level
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
 eqfm_adriatic_expedition_peril_value = {
 	value = 0
 	add = {
@@ -90,15 +126,5 @@ eqfm_adriatic_expedition_peril_value = {
 			desc = eqfm_value_from_adriatic_expedition_resupply
 			value = 0.5
 		}
-	}
-}
-
-eqfm_adriatic_states_value = {
-	value = 0
-	every_scope_state = {
-		limit = {
-			is_in_geographic_region = geographic_region_adriatic_sea
-		}
-		add = 1
 	}
 }

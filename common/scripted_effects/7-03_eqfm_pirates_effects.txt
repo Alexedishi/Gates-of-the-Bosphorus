@@ -1,7 +1,15 @@
 ﻿eqfm_initialize_pirates_variables_effect = {
 	set_variable = {
 		name = eqfm_adriatic_presence_var
-		value = eqfm_adriatic_states_value
+		value = eqfm_adriatic_presence_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_impact_var
+		value = eqfm_adriatic_piracy_impact_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_contribution_var
+		value = 0
 	}
 	set_variable = {
 		name = eqfm_adriatic_expedition_progress_var
@@ -87,29 +95,8 @@ eqfm_update_adriatic_situation_variables_effect = {
 	eqfm_check_jack_sparrow_effect = yes
 	
 	# Step 2, Update variable maps
-	clear_variable_map = eqfm_pirates_presence_map
-	clear_variable_map = eqfm_pirates_projection_map
-	clear_variable_map = eqfm_pirates_contribution_map
 	every_scope_je_involved = {
-		eqfm_update_adriatic_expedition_variables_effect = yes
-		save_scope_as = eqfm_involved_scope
-		scope:journal_entry = {
-			add_to_variable_map = {
-				name = eqfm_pirates_presence_map
-				key = scope:eqfm_involved_scope
-				value = scope:eqfm_involved_scope.var:eqfm_adriatic_presence_var
-			}
-			add_to_variable_map = {
-				name = eqfm_pirates_projection_map
-				key = scope:eqfm_involved_scope
-				value = scope:eqfm_involved_scope.naval_power_projection
-			}
-			add_to_variable_map = {
-				name = eqfm_pirates_contribution_map
-				key = scope:eqfm_involved_scope
-				value = scope:eqfm_involved_scope.var:eqfm_adriatic_expedition_progress_var
-			}
-		}
+		eqfm_update_local_adriatic_variables_effect = yes
 	}
 	
 	# Step 3, Calculate the progress variable
@@ -117,14 +104,16 @@ eqfm_update_adriatic_situation_variables_effect = {
 		name = eqfm_pirates_progress_var
 		value = eqfm_pirates_progress_value
 	}
+	com_change_and_clamp_variable = {
+		name = eqfm_pirates_var
+		value = var:eqfm_piracy_started
+		max = 100
+		min = 0
+	}
 }
 
-eqfm_update_adriatic_expedition_variables_effect = { 
-	# Step 1, Update Tracking Variables
-	set_variable = {
-		name = eqfm_adriatic_presence_var
-		value = eqfm_adriatic_states_value
-	}
+eqfm_update_local_adriatic_variables_effect = {
+	# Step 1, Check for Expedition
 	if = {
 		limit = {
 			eqfm_has_adriatic_expedition_trigger = yes
@@ -138,13 +127,39 @@ eqfm_update_adriatic_expedition_variables_effect = {
 			}
 			save_scope_as = eqfm_cutler_beckett_scope
 		}
-		set_variable = { 
+		set_variable = {
 			name = eqfm_cutler_beckett_var
 			value = scope:eqfm_cutler_beckett_scope
 		}
 	}
 	else = {
 		remove_variable = eqfm_cutler_beckett_var
+	}
+	
+	# Step 2, Update Tracking Variables
+	set_variable = {
+		name = eqfm_adriatic_presence_var
+		value = eqfm_adriatic_presence_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_impact_var
+		value = eqfm_adriatic_piracy_impact_value
+	}
+	com_change_variable = {
+		name = eqfm_adriatic_contribution_var
+		value = var:eqfm_adriatic_impact_var
+	}
+	com_change_and_clamp_variable = {
+		name = eqfm_adriatic_expedition_progress_var
+		value = eqfm_adriatic_expedition_progress_value
+		max = 100
+		min = eqfm_adriatic_expedition_base_value
+	}
+	com_change_and_clamp_variable = {
+		name = eqfm_adriatic_expedition_peril_var
+		value = eqfm_adriatic_expedition_peril_value
+		max = 100
+		min = 0
 	}
 }
 
