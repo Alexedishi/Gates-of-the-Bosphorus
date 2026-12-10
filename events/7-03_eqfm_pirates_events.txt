@@ -41,7 +41,7 @@ namespace = eqfm_pirates
 #	016 - Greener Pastures
 #	017 - The [Goods] Smugglers
 #	018 - The Peasant's Pirate
-#	019 - ##
+#	019 - ##Postal Inspections
 #	020 - ##
 #	021 - ##
 #	022 - ##
@@ -79,13 +79,19 @@ namespace = eqfm_pirates
 #	050 - Pirates Spotted!
 #	051 - Man Overboard!
 #	052 - The Pillagers' Wake
-#	053 - ##
+#	053 - ##Through the Mist
 #	054 - Without a Trace
 #	055 - Bearing Down
 #	056 - Cut and Run
 #	057 - Action Along the Coast
 #	058 - Naval Duel on the High Seas!
 #	059 - Naval Duel Outcome
+#	060 - ##
+#	061 - ##
+#	062 - ##
+#	063 - ##
+#	064 - ##
+#	065 - ##
 
 #180-189 - Pirates of the Adriatic Decision Events
 #	80 - Treating with Corsairs
@@ -2654,7 +2660,85 @@ eqfm_pirates.052 = {
 	}
 }
 
-#eqfm_pirates.053
+eqfm_pirates.053 = {
+	type = country_event
+	placement = root
+	icon = gfx/interface/icons/commander_order_icons/piracy_privateering.dds
+	duration = 3
+	dlc = dlc_grefm
+	
+	title = eqfm_pirates.053.t
+	desc = eqfm_pirates.053.d
+	flavor = eqfm_pirates.053.f
+	
+	gui_window = event_window_1char_adventure
+	left_icon = scope:eqfm_cutler_beckett_scope
+	
+	event_image = {
+		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
+	}
+	on_opened_soundeffect = "event:/SFX/DLC/1.3_ip1/Events/unspecific/gunboat_diplomacy"
+	
+	trigger = {
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_piracy_chase_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
+	}
+	
+	cancellation_trigger = {
+		has_global_variable = eqfm_jack_sparrow_whacked
+	}
+	
+	cooldown = {
+		months = 2 # to prevent duplicate events
+	}
+	
+	immediate = {
+		eqfm_adriatic_expedition_chase_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
+		gbbf_event_location_flag_effect = {
+			flag = gbbf_georegion_adriatic_article
+		}
+	}
+	
+	option = {
+		name = eqfm_pirates.053.a
+		default_option = yes
+		eqfm_change_adriatic_expedition_organization_effect = {
+			value = 5
+		}
+		eqfm_change_piracy_chase_progress_effect = {
+			value = -1
+		}
+	}
+	
+	option = {
+		name = eqfm_pirates.053.b
+		random_list = {
+			10 = {
+				custom_tooltip = notification_eqfm_piracy_into_the_mist_positive_name
+				eqfm_change_piracy_chase_progress_effect = {
+					value = 2
+				}
+				post_notification = eqfm_piracy_into_the_mist_positive
+			}
+			20 = {
+				custom_tooltip = notification_eqfm_piracy_into_the_mist_neutral_name
+				eqfm_change_adriatic_expedition_organization_effect = {
+					value = -5
+				}
+				post_notification = eqfm_piracy_into_the_mist_neutral
+			}
+			5 = {
+				custom_tooltip = notification_eqfm_piracy_into_the_mist_negative_name
+				eqfm_change_adriatic_expedition_organization_effect = {
+					value = -15
+				}
+				post_notification = eqfm_piracy_into_the_mist_negative
+			}
+		}
+	}
+}
 
 # Without a Trace
 eqfm_pirates.054 = {
