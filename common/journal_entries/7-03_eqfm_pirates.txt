@@ -99,10 +99,45 @@
 		trigger = {
 			custom_tooltip = {
 				text = je_eqfm_pirates_of_the_adriatic_complete
-				has_global_variable = eqfm_jack_sparrow_whacked
+				scope:journal_entry = {
+					has_variable = eqfm_pirates_var
+					var:eqfm_pirates_var >= 100
+					any_scope_je_involved = {
+						eqfm_has_adriatic_expedition_trigger = yes
+						eqfm_is_adriatic_expedition_in_transit_trigger = no
+					}
+				}
 			}
 		}
 		effect = {
+			scope:journal_entry = {
+				ordered_scope_je_involved = {
+					limit = {
+						eqfm_has_adriatic_expedition_trigger = yes
+						eqfm_is_adriatic_expedition_in_transit_trigger = no
+					}
+					order_by = var:eqfm_adriatic_contribution_var
+					position = 0
+					trigger_event = {
+						id = eqfm_pirates.008
+					}
+					set_variable = {
+						name = eqfm_jack_sparrow_captor
+						months = 3
+					}
+				}
+				every_scope_je_involved = {
+					limit = {
+						NOT = {
+							has_variable = eqfm_jack_sparrow_captor
+						}
+					}
+					trigger_event = {
+						id = eqfm_pirates.009 # Jack Sparrow Whacked
+					}
+				}
+			}
+			set_global_variable = eqfm_jack_sparrow_whacked
 			remove_global_variable = je_eqfm_pirates_of_the_adriatic
 		}
 		effect_all_involved = {
