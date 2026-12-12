@@ -389,30 +389,83 @@ eqfm_change_piracy_progress_effect = {
 }
 
 eqfm_change_adriatic_expedition_presence_effect = {
-	custom_description = { 
-		text = eqfm_change_adriatic_expedition_presence_effect
-		subject = this
-		value = $value$
-		com_change_and_clamp_variable = {
-			name = eqfm_adriatic_expedition_progress_var
-			value = $value$
-			max = 100
-			min = 0
+	if = {
+		limit = {
+			var:eqfm_adriatic_expedition_progress_var >= 100
+			$alt_value$ > 0
 		}
+		custom_description = {
+			text = eqfm_change_piracy_progress_effect
+			subject = this
+			value = $alt_value$
+			global_var:je_eqfm_pirates_of_the_adriatic.var:eqfm_pirates_var = {
+				com_change_and_clamp_variable = {
+					name = eqfm_pirates_var
+					value = $alt_value$
+					max = 100
+					min = 0
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				AND = {
+					$value$ > 0
+					var:eqfm_adriatic_expedition_progress_var < 100
+				}
+				AND = {
+					$value$ < 0
+					var:eqfm_adriatic_expedition_progress_var > 0
+				}
+			}
+		}
+		custom_description = {
+			text = eqfm_change_adriatic_expedition_presence_effect
+			subject = this
+			value = $value$
+			com_change_and_clamp_variable = {
+				name = eqfm_adriatic_expedition_progress_var
+				value = $value$
+				max = 100
+				min = 0
+			}
+		}
+	}
+	else = {
+		custom_tooltip = eqfm_adriatic_expedition_presence_no_change
 	}
 }
 
 eqfm_change_adriatic_expedition_organization_effect = {
-	custom_description = {
-		text = eqfm_change_adriatic_expedition_organization_effect
-		subject = this
-		value = $value$
-		com_change_and_clamp_variable = {
-			name = eqfm_adriatic_expedition_peril_var
-			value = $value$
-			max = 100
-			min = 0
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					$value$ > 0
+					var:eqfm_adriatic_expedition_peril_var < 100
+				}
+				AND = {
+					$value$ < 0
+					var:eqfm_adriatic_expedition_peril_var > 0
+				}
+			}
 		}
+		custom_description = {
+			text = eqfm_change_adriatic_expedition_organization_effect
+			subject = this
+			value = $value$
+			com_change_and_clamp_variable = {
+				name = eqfm_adriatic_expedition_peril_var
+				value = $value$
+				max = 100
+				min = 0
+			}
+		}
+	}
+	else = {
+		custom_tooltip = eqfm_adriatic_expedition_peril_no_change
 	}
 }
 
