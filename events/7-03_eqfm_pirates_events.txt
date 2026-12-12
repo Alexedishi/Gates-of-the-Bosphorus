@@ -2660,6 +2660,7 @@ eqfm_pirates.052 = {
 	}
 }
 
+# Into the Mist
 eqfm_pirates.053 = {
 	type = country_event
 	placement = root
@@ -3010,11 +3011,14 @@ eqfm_pirates.058 = {
 		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
 		var:eqfm_piracy_chase_var >= 7
 		var:eqfm_piracy_chase_var < 10
-		NOT = {
-			has_global_variable = eqfm_maelstrom_var
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			# This ensures that only one duel happens at a time globally
+			NOT = {
+				has_global_variable = eqfm_maelstrom_var
+			}
+			# Jack will only show if he's not scared shitless
+			var:eqfm_pirates_var < 80
 		}
-		var:eqfm_adriatic_expedition_progress_var >= 5
-		global_var:je_eqfm_pirates_of_the_adriatic.var:eqfm_pirates_var < 80 # Jack will only show if he's not scared shitless
 	}
 
 	cancellation_trigger = {
@@ -3022,7 +3026,7 @@ eqfm_pirates.058 = {
 	}
 	
 	cooldown = {
-		months = 12 # ideally, once per chase, but you can rematch if it goes on long enough
+		months = 12
 	}
 
 	immediate = {
@@ -3031,9 +3035,11 @@ eqfm_pirates.058 = {
 		gbbf_event_location_flag_effect = {
 			flag = gbbf_georegion_adriatic_article
 		}
-		set_global_variable = {
-			name = eqfm_maelstrom_var
-			value = 0
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			set_variable = {
+				name = eqfm_maelstrom_var
+				value = 0
+			}
 		}
 	}
 
@@ -3042,9 +3048,11 @@ eqfm_pirates.058 = {
 		default_option = yes
 		random_list = {
 			5 = {
-				set_global_variable = {
-					name = eqfm_maelstrom_var
-					value = 1 # Jack Wins
+				global_var:je_eqfm_pirates_of_the_adriatic = {
+					set_variable = {
+						name = eqfm_maelstrom_var
+						value = 1 # Jack Wins
+					}
 				}
 				modifier = {
 					if = {
@@ -3082,9 +3090,11 @@ eqfm_pirates.058 = {
 				}
 			}
 			5 = {
-				set_global_variable = {
-					name = eqfm_maelstrom_var
-					value = 2 # Cutler Wins
+				global_var:je_eqfm_pirates_of_the_adriatic = {
+					set_variable = {
+						name = eqfm_maelstrom_var
+						value = 2 # Cutler Wins
+					}
 				}
 				modifier = {
 					if = {
@@ -3196,7 +3206,14 @@ eqfm_pirates.059 = {
 	}
 
 	cancellation_trigger = {
-		has_global_variable = eqfm_jack_sparrow_whacked
+		OR = {
+			has_global_variable = eqfm_jack_sparrow_whacked
+			global_var:je_eqfm_pirates_of_the_adriatic = {
+				NOT = {
+					has_variable = eqfm_maelstrom_var
+				}
+			}
+		}
 	}
 
 	immediate = {
@@ -3207,7 +3224,7 @@ eqfm_pirates.059 = {
 		}
 		if = {
 			limit = {
-				global_var:eqfm_maelstrom_var = 1 # Jack Wins
+				global_var:je_eqfm_pirates_of_the_adriatic.var:eqfm_maelstrom_var = 1 # Jack Wins
 			}
 			random_character_in_void = {
 				limit = {
@@ -3242,7 +3259,7 @@ eqfm_pirates.059 = {
 		name = eqfm_pirates.059.a
 		default_option = yes
 		trigger = {
-			global_var:eqfm_maelstrom_var = 1
+			global_var:je_eqfm_pirates_of_the_adriatic.var:eqfm_maelstrom_var = 1
 		}
 		scope:eqfm_cutler_beckett_scope = {
 			add_modifier = {
@@ -3261,7 +3278,7 @@ eqfm_pirates.059 = {
 	option = { # Cutler Wins
 		name = eqfm_pirates.059.b
 		trigger = {
-			global_var:eqfm_maelstrom_var = 2
+			global_var:je_eqfm_pirates_of_the_adriatic.var:eqfm_maelstrom_var = 2
 		}
 		scope:eqfm_cutler_beckett_scope = {
 			add_modifier = {
@@ -3277,9 +3294,75 @@ eqfm_pirates.059 = {
 		}
 		remove_variable = eqfm_piracy_chase_var
 	}
-
+	
 	after = {
-		remove_global_variable = eqfm_maelstrom_var
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			remove_variable = eqfm_maelstrom_var
+		}
+	}
+}
+
+# Broken Communications
+eqfm_pirates.060 = {
+	type = country_event
+	placement = root
+	icon = gfx/interface/icons/commander_order_icons/piracy_privateering.dds
+	duration = 3
+	dlc = dlc_grefm
+	
+	title = eqfm_pirates.060.t
+	desc = eqfm_pirates.060.d
+	flavor = eqfm_pirates.060.f
+	
+	gui_window = event_window_1char_adventure
+	left_icon = scope:eqfm_cutler_beckett_scope
+	
+	event_image = {
+		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
+	}
+	on_opened_soundeffect = "event:/SFX/Events/unspecific/naval_battle"
+	
+	trigger = {
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_piracy_chase_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
+	}
+	
+	cancellation_trigger = {
+		has_global_variable = eqfm_jack_sparrow_whacked
+	}
+	
+	cooldown = {
+		months = 4
+	}
+	
+	immediate = {
+		eqfm_adriatic_expedition_chase_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
+		gbbf_event_location_flag_effect = {
+			flag = gbbf_georegion_adriatic_article
+		}
+	}
+	
+	option = {
+		name = eqfm_pirates.060.a
+		default_option = yes
+		eqfm_change_piracy_chase_progress_effect = {
+			value = 1
+		}
+		eqfm_change_adriatic_expedition_organization_effect = {
+			value = -5
+		}
+	}
+	
+	option = {
+		name = eqfm_pirates.060.b
+		eqfm_change_piracy_chase_progress_effect = {
+			value = -1
+		}
+		eqfm_change_adriatic_expedition_organization_effect = {
+			value = 10
+		}
 	}
 }
 
