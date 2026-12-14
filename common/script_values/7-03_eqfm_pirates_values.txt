@@ -60,54 +60,7 @@ eqfm_adriatic_piracy_impact_value = {
 	}
 }
 
-eqfm_adriatic_expedition_progress_value = {
-	value = 0
-	if = {
-		limit = {
-			eqfm_has_adriatic_expedition_trigger = yes
-		}
-		add = {
-			desc = eqfm_value_from_adriatic_expedition
-			value = 2
-		}
-	}
-	else = {
-		subtract = {
-			desc = eqfm_value_from_passive_decay
-			value = 5
-		}
-	}
-#	if = {
-#		limit = {
-#			any_scope_fleet = {
-#				has_naval_mission_in_region = {
-#					type = naval_mission_type_hunt_pirates
-#					region = sr:region_adriatic_sea
-#				}
-#			}
-#		}
-#		add = {
-#			desc = eqfm_value_from_piracy_mission
-#			value = {
-#				ordered_scope_fleet = {
-#					limit = {
-#						has_naval_mission_in_region = {
-#							type = naval_mission_type_hunt_pirates
-#							region = sr:region_adriatic_sea
-#						}
-#					}
-#					order_by = this.detection
-#					position = 0
-#					add = {
-#						value = this.detection
-#					}
-#				}
-#			}
-#		}
-#	}
-}
-
-eqfm_adriatic_expedition_base_value = {
+eqfm_adriatic_expedition_presence_base_value = {
 	value = 0
 	add = {
 		desc = eqfm_value_from_naval_forts
@@ -128,19 +81,31 @@ eqfm_adriatic_expedition_base_value = {
 	}
 }
 
-eqfm_adriatic_expedition_peril_value = {
+eqfm_adriatic_expedition_presence_progress_value = {
 	value = 0
-	add = {
-		desc = eqfm_value_from_base_supply
-		value = 0.1
-	}
 	if = {
 		limit = {
-			has_modifier = modifier_eqfm_resupplied_adriatic_expedition
+			eqfm_has_adriatic_expedition_trigger = yes
 		}
-		add = {
-			desc = eqfm_value_from_adriatic_expedition_resupply
-			value = 0.5
+		add = modifier:country_eqfm_expedition_presence_from_hub_growth_add
+		add = modifier:country_eqfm_expedition_presence_growth_add
+	}
+	else = {
+		subtract = 5
+	}
+}
+
+eqfm_adriatic_expedition_organization_progress_value = {
+	value = 0
+	if = {
+		limit = {
+			eqfm_has_adriatic_expedition_trigger = yes
 		}
+		subtract = 0.5 # Base Decay
+		add = modifier:country_eqfm_expedition_organization_from_hub_growth_add
+		add = modifier:country_eqfm_expedition_organization_growth_add
+	}
+	else = {
+		add = 5
 	}
 }
