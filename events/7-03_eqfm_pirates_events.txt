@@ -42,7 +42,7 @@ namespace = eqfm_pirates
 #	017 - The [Goods] Smugglers
 #	018 - The Peasant's Pirate
 #	019 - ##Postal Inspections
-#	020 - ##
+#	020 - ##Treating with Corsairs
 #	021 - ##
 #	022 - ##
 #	023 - ##
@@ -92,9 +92,6 @@ namespace = eqfm_pirates
 #	063 - ##
 #	064 - ##
 #	065 - ##
-
-#180-189 - Pirates of the Adriatic Decision Events
-#	80 - Treating with Corsairs
 
 ########################################
 
@@ -1762,6 +1759,97 @@ eqfm_pirates.019 = {
 			value = 15
 			alt_value = 3
 		}
+	}
+}
+
+# Treating with Corsairs
+eqfm_pirates.020 = { # Treating with Corsairs
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
+	duration = 2
+	dlc = dlc_grefm
+	
+	title = eqfm_pirates.020.t
+	desc = eqfm_pirates.020.d
+	flavor = eqfm_pirates.020.f
+	
+	event_image = {
+		video = "votp_gunboat_diplomacy"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	
+	trigger = {
+		# triggered by eqfm_hire_retired_pirates_button
+	}
+	
+	cancellation_trigger = {
+		NOT = {
+			has_journal_entry = je_eqfm_pirates_of_the_adriatic
+		}
+	}
+	
+	immediate = {
+		random_scope_state = {
+			limit = {
+				is_in_geographic_region = geographic_region_adriatic_sea
+			}
+			save_scope_as = eqfm_piracy_state_scope
+		}
+		create_character = {
+			template = eqfm_hector_barbossa
+			on_created = {
+				place_character_in_void = 12
+			}
+		}
+		random_character_in_void = {
+			limit = {
+				has_template = eqfm_hector_barbossa
+			}
+			save_scope_as = eqfm_hector_barbossa_scope
+		}
+	}
+	
+	option = {
+		name = eqfm_pirates.020.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_eqfm_hired_pirates
+			months = gbbf_long_modifier_time
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = modifier_eqfm_corsair_recruits
+			months = gbbf_long_modifier_time
+		}
+	}
+	
+	option = {
+		name = eqfm_pirates.020.b
+		default_option = yes
+		scope:eqfm_hector_barbossa_scope = {
+			gbbf_free_from_void = yes
+			add_character_role = admiral
+		}
+		add_modifier = {
+			name = modifier_eqfm_hired_pirates
+			months = gbbf_long_modifier_time
+			is_decaying = yes
+		}
+	}
+	
+	option = {
+		name = eqfm_pirates.020.c
+		custom_tooltip = {
+			text = gbbf_nothing_happens
+			scope:eqfm_hector_barbossa_scope = {
+				free_character_from_void = yes
+			}
+		}
+	}
+	
+	after = {
+		remove_variable = eqfm_selecting_recruits
 	}
 }
 
@@ -3457,96 +3545,5 @@ eqfm_pirates.060 = {
 		eqfm_change_adriatic_expedition_organization_effect = {
 			value = 10
 		}
-	}
-}
-
-## Pirates of the Adriatic Decision Events ##
-eqfm_pirates.080 = { # Treating with Corsairs
-	type = country_event
-	placement = root
-	icon = "gfx/interface/icons/commander_order_icons/piracy_privateering.dds"
-	duration = 2
-	dlc = dlc_grefm
-
-	title = eqfm_pirates.080.t
-	desc = eqfm_pirates.080.d
-	flavor = eqfm_pirates.080.f
-
-	event_image = {
-		video = "votp_gunboat_diplomacy"
-	}
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	trigger = {
-		# triggered by eqfm_hire_retired_pirates_button
-	}
-
-	cancellation_trigger = {
-		NOT = {
-			has_journal_entry = je_eqfm_pirates_of_the_adriatic
-		}
-	}
-
-	immediate = {
-		random_scope_state = {
-			limit = {
-				is_in_geographic_region = geographic_region_adriatic_sea
-			}
-			save_scope_as = eqfm_piracy_state_scope
-		}
-		create_character = {
-			template = eqfm_hector_barbossa
-			on_created = {
-				place_character_in_void = 12
-			}
-		}
-		random_character_in_void = {
-			limit = {
-				has_template = eqfm_hector_barbossa
-			}
-			save_scope_as = eqfm_hector_barbossa_scope
-		}
-	}
-
-	option = {
-		name = eqfm_pirates.080.a
-		default_option = yes
-		add_modifier = {
-			name = modifier_eqfm_hired_pirates
-			months = gbbf_long_modifier_time
-			is_decaying = yes
-		}
-		add_modifier = {
-			name = modifier_eqfm_corsair_recruits
-			months = gbbf_long_modifier_time
-		}
-	}
-
-	option = {
-		name = eqfm_pirates.080.b
-		default_option = yes
-		scope:eqfm_hector_barbossa_scope = {
-			gbbf_free_from_void = yes
-			add_character_role = admiral
-		}
-		add_modifier = {
-			name = modifier_eqfm_hired_pirates
-			months = gbbf_long_modifier_time
-			is_decaying = yes
-		}
-	}
-
-	option = {
-		name = eqfm_pirates.080.c
-		custom_tooltip = {
-			text = gbbf_nothing_happens
-			scope:eqfm_hector_barbossa_scope = {
-				free_character_from_void = yes
-			}
-		}
-	}
-
-	after = {
-		remove_variable = eqfm_selecting_recruits
 	}
 }
