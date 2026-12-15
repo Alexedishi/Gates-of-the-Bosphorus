@@ -117,9 +117,6 @@ eqfm_calculate_local_adriatic_variables_effect = {
 	if = {
 		limit = {
 			eqfm_has_adriatic_expedition_trigger = yes
-			NOT = {
-				has_variable = eqfm_adriatic_expedition_transit_var
-			}
 		}
 		random_scope_character = {
 			limit = {
@@ -249,6 +246,7 @@ eqfm_adriatic_expedition_major_event_cooldown_effect = {
 
 ####---------- Adriatic Expedition Effects ----------####
 eqfm_deploy_adriatic_expedition_effect = {
+	save_scope_as = eqfm_cutler_beckett_scope
 	set_character_busy_and_immortal = yes
 	add_modifier = modifier_eqfm_leading_adriatic_expedition
 	root = {
@@ -260,6 +258,29 @@ eqfm_deploy_adriatic_expedition_effect = {
 		set_variable = {
 			name = eqfm_adriatic_expedition_transit_var
 			months = 6
+		}
+		set_variable = {
+			name = eqfm_cutler_beckett_var
+			value = scope:eqfm_cutler_beckett_scope
+		}
+		random_scope_state = {
+			limit = {
+				eqfm_state_is_eligible_for_adriatic_piracy = yes
+			}
+			create_building = {
+				building = gbbf_building_adriatic_expedition
+				add_ownership = {
+					country = {
+						country = root
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = {
+					pm_adriatic_expedition_base
+					pm_adriatic_expedition_transport_clippers
+				}
+			}
 		}
 		trigger_event = {
 			id = eqfm_pirates.003
