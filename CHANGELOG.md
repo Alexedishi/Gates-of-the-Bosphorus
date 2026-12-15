@@ -26,6 +26,9 @@ New Additions:
 - ##Several new Adriatic Piracy events for all involved countries
 - Bora event in Karadag expeditions now checks for strong_winds in the Adriatic
 
+Balance:
+- Ottoman Intelligentsia will now start without the Constitutionalist ideology until the start of the Young Ottomans content
+
 Fixes:
 - ##Unwrapped all instances of custom_description in Piracy Expedition events (parameters currently break its functionality)
 - ##
