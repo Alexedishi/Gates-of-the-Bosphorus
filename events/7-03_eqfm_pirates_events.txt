@@ -65,7 +65,7 @@ namespace = eqfm_pirates
 #	038 - Emergency Repairs
 #	039 - Port of Call
 #	040 - An Eager Pilot
-#	041 - ##Rowdy Afterhours
+#	041 - Rowdy Afterhours
 #	042 - ##
 #	043 - ##
 #	044 - ##
@@ -86,8 +86,8 @@ namespace = eqfm_pirates
 #	057 - Action Along the Coast
 #	058 - Naval Duel on the High Seas!
 #	059 - A Devastating Showdown
-#	060 - ##Broken Communications
-#	061 - ##The Straggler
+#	060 - Broken Communications
+#	061 - The Straggler
 #	062 - ##Dodging Flotsam
 #	063 - ##
 #	064 - ##
@@ -1674,7 +1674,7 @@ eqfm_pirates.018 = {
 eqfm_pirates.019 = {
 	type = country_event
 	placement = scope:eqfm_piracy_state_scope
-	icon = gfx/interface/icons/commander_order_icons/piracy_privateering.dds
+	icon = gfx/interface/icons/event_icons/event_piracy.dds
 	duration = 3
 	dlc = dlc_grefm
 	
@@ -3060,7 +3060,7 @@ eqfm_pirates.052 = {
 eqfm_pirates.053 = {
 	type = country_event
 	placement = root
-	icon = gfx/interface/icons/commander_order_icons/piracy_privateering.dds
+	icon = gfx/interface/icons/event_icons/event_piracy.dds
 	duration = 3
 	dlc = dlc_grefm
 	
@@ -3704,7 +3704,7 @@ eqfm_pirates.059 = {
 eqfm_pirates.060 = {
 	type = country_event
 	placement = root
-	icon = gfx/interface/icons/commander_order_icons/piracy_privateering.dds
+	icon = gfx/interface/icons/event_icons/event_piracy.dds
 	duration = 3
 	dlc = dlc_grefm
 	
@@ -3760,6 +3760,72 @@ eqfm_pirates.060 = {
 		}
 		eqfm_change_adriatic_expedition_organization_effect = {
 			value = 10
+		}
+	}
+}
+
+eqfm_pirates.061 = {
+	type = country_event
+	placement = root
+	icon = gfx/interface/icons/event_icons/event_piracy.dds
+	duration = 3
+	dlc = dlc_grefm
+	
+	title = eqfm_pirates.061.t
+	desc = eqfm_pirates.061.d
+	flavor = eqfm_pirates.061.f
+	
+	gui_window = event_window_1char_adventure
+	left_icon = scope:eqfm_cutler_beckett_scope
+	
+	event_image = {
+		texture = "gfx/interface/illustrations/event_backgrounds/gbbf_open_ocean.dds"
+	}
+	on_opened_soundeffect = "event:/SFX/DLC/1.3_ip1/Events/unspecific/gunboat_diplomacy"
+	
+	trigger = {
+		eqfm_is_adriatic_expedition_available_trigger = yes
+		eqfm_has_adriatic_piracy_chase_trigger = yes
+		eqfm_has_adriatic_expedition_event_cooldown_trigger = no
+	}
+	
+	cancellation_trigger = {
+		has_global_variable = eqfm_jack_sparrow_whacked
+	}
+	
+	cooldown = {
+		months = 4
+	}
+	
+	immediate = {
+		eqfm_adriatic_expedition_chase_event_cooldown_effect = yes
+		eqfm_save_adriatic_event_scopes_effect = yes
+		gbbf_event_location_flag_effect = {
+			flag = gbbf_georegion_adriatic_article
+		}
+	}
+	
+	option = {
+		name = eqfm_pirates.061.a
+		default_option = yes
+		eqfm_change_piracy_chase_progress_effect = {
+			value = 1
+		}
+	}
+	
+	option = {
+		name = eqfm_pirates.061.b
+		eqfm_change_adriatic_expedition_organization_effect = {
+			value = 5
+		}
+		random_scope_state = {
+			limit = {
+				has_building = gbbf_building_adriatic_expedition
+			}
+			add_loyalists_in_state = {
+				pop_type = soldiers
+				value = small_radicals
+			}
 		}
 	}
 }
