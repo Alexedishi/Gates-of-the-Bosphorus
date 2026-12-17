@@ -20,6 +20,7 @@ flowcontainer = {
 		direction = vertical
 		spacing = 5
 		
+		eqfm_pirates_progress_bar = {}
 		eqfm_pirates_tab_buttons = {}
 		eqfm_pirates_overview_tab = {}
 		eqfm_pirates_expeditions_tab = {}
@@ -30,6 +31,24 @@ flowcontainer = {
 ####---------- INJECTABLE JOURNAL ENTRY TYPES ----------####
 
 types gbbf_journal_entry_widget_types {
+	type eqfm_pirates_progress_bar = default_progressbar_horizontal {
+		parentanchor = center
+		size = { 504 30 }
+		tooltip = eqfm_gui_jack_sparrow_progress_bar_desc
+		blockoverride "values" {
+			value = "[JournalEntry.MakeScope.Var('eqfm_pirates_var').GetValue]"
+			min = 0
+			max = "[JournalEntry.MakeScope.ScriptValue('eqfm_pirates_max_value')]"
+		}
+		textbox = {
+			text = eqfm_gui_jack_sparrow_progress_bar
+			autoresize = yes
+			align = nobaseline
+			margin_left = 10
+			parentanchor = vcenter
+		}
+	}
+	
 	type eqfm_pirates_tab_buttons = widget {
 		parentanchor = top|hcenter
 		size = { 540 40 }
@@ -621,34 +640,43 @@ types gbbf_journal_entry_widget_types {
 					spacing = 15
 					
 					### ADRIATIC STATES
-					power_bloc_header_grid_item = {
+					eqfm_pirates_grid_item = {
 						blockoverride "icon" {
 							raw_text = "@gbbf_pirates_states!"
 						}
 						blockoverride "text" {
 							text = eqfm_gui_involvement_states_text
 						}
+						blockoverride "item_fontsize" {
+							fontsize = 16
+						}
 						tooltip = eqfm_gui_involvement_states_tooltip
 					}
 					
 					### CURRENT IMPACT
-					power_bloc_header_grid_item = {
+					eqfm_pirates_grid_item = {
 						blockoverride "icon" {
 							raw_text = "@gbbf_pirates_impact!"
 						}
 						blockoverride "text" {
 							text = eqfm_gui_involvement_impact_text
 						}
+						blockoverride "item_fontsize" {
+							fontsize = 16
+						}
 						tooltip = eqfm_gui_involvement_impact_tooltip
 					}
 					
 					### TOTAL CONTRIBUTION
-					power_bloc_header_grid_item = {
+					eqfm_pirates_grid_item = {
 						blockoverride "icon" {
 							raw_text = "@gbbf_pirates_contribution!"
 						}
 						blockoverride "text" {
 							text = eqfm_gui_involvement_contribution_text
+						}
+						blockoverride "item_fontsize" {
+							fontsize = 16
 						}
 						tooltip = eqfm_gui_involvement_contribution_tooltip
 					}
@@ -659,7 +687,7 @@ types gbbf_journal_entry_widget_types {
 					parentanchor = hcenter
 					
 					### EXPEDITION PROGRESS
-					power_bloc_header_grid_item = {
+					eqfm_pirates_grid_item = {
 						blockoverride "icon" {
 							raw_text = "@gbbf_pirates_presence!"
 						}
@@ -670,7 +698,7 @@ types gbbf_journal_entry_widget_types {
 					}
 					
 					### EXPEDITION PERIL
-					power_bloc_header_grid_item = {
+					eqfm_pirates_grid_item = {
 						blockoverride "icon" {
 							raw_text = "@gbbf_pirates_organization!"
 						}
@@ -681,7 +709,7 @@ types gbbf_journal_entry_widget_types {
 					}
 					
 					### EXPEDITION CHASE
-					power_bloc_header_grid_item = {
+					eqfm_pirates_grid_item = {
 						blockoverride "icon" {
 							raw_text = "@gbbf_pirates_pursuit!"
 						}
@@ -707,6 +735,45 @@ types gbbf_journal_entry_widget_types {
 					tooltip = eqfm_gui_adriatic_expedition_leader_tooltip
 				}
 			}
+		}
+	}
+	
+	type eqfm_pirates_grid_item = widget {
+		size = { 100 30 }
+		
+		textbox = {
+			parentanchor = vcenter
+			position = { 25 0 }
+			block "text" {
+				raw_text = "99999999"
+			}
+			align = hcenter|nobaseline
+			elide = right
+			block "item_fontsize" {
+				fontsize = 14
+			}
+			autoresize = yes
+			default_format = "#v"
+		}
+		
+		textbox = {
+			parentanchor = vcenter
+			position = { 6 0 }
+			block "icon" {
+				raw_text = "ikon"
+			}
+			using = fontsize_xl
+			align = hcenter|nobaseline
+		}
+		
+		background = {
+			using = entry_bg_simple
+			alpha = 0.5
+		}
+		
+		container = {
+			parentanchor = right|vcenter
+			position = { -7 0 }
 		}
 	}
 }
