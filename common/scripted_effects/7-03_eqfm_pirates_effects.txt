@@ -1,7 +1,7 @@
 ﻿eqfm_initialize_pirates_variables_effect = {
 	set_variable = {
-		name = eqfm_adriatic_presence_var
-		value = eqfm_adriatic_presence_value
+		name = eqfm_adriatic_states_var
+		value = eqfm_adriatic_states_value
 	}
 	set_variable = {
 		name = eqfm_adriatic_impact_var
@@ -12,12 +12,20 @@
 		value = 0
 	}
 	set_variable = {
-		name = eqfm_adriatic_expedition_progress_var
+		name = eqfm_adriatic_expedition_presence_var
 		value = 0
 	}
 	set_variable = {
-		name = eqfm_adriatic_expedition_peril_var
+		name = eqfm_adriatic_expedition_presence_progress_var
+		value = 0
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_organization_var
 		value = 100
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_organization_progress_var
+		value = 0
 	}
 }
 
@@ -138,12 +146,20 @@ eqfm_calculate_local_adriatic_variables_effect = {
 	
 	# Step 2, Update Tracking Variables
 	set_variable = {
-		name = eqfm_adriatic_presence_var
-		value = eqfm_adriatic_presence_value
+		name = eqfm_adriatic_states_var
+		value = eqfm_adriatic_states_value
 	}
 	set_variable = {
 		name = eqfm_adriatic_impact_var
 		value = eqfm_adriatic_piracy_impact_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_presence_progress_var
+		value = eqfm_adriatic_expedition_presence_progress_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_organization_progress_var
+		value = eqfm_adriatic_expedition_organization_progress_value
 	}
 }
 
@@ -153,13 +169,13 @@ eqfm_advance_adriatic_expedition_variables_effect = {
 		value = var:eqfm_adriatic_impact_var
 	}
 	com_change_and_clamp_variable = {
-		name = eqfm_adriatic_expedition_progress_var
+		name = eqfm_adriatic_expedition_presence_var
 		value = eqfm_adriatic_expedition_presence_progress_value
 		max = 100
 		min = eqfm_adriatic_expedition_presence_base_value
 	}
 	com_change_and_clamp_variable = {
-		name = eqfm_adriatic_expedition_peril_var
+		name = eqfm_adriatic_expedition_organization_var
 		value = eqfm_adriatic_expedition_organization_progress_value
 		max = 100
 		min = 0
@@ -255,7 +271,7 @@ eqfm_deploy_adriatic_expedition_effect = {
 	root = {
 		eqfm_calculate_local_adriatic_variables_effect = yes
 		set_variable = {
-			name = eqfm_adriatic_expedition_peril_var
+			name = eqfm_adriatic_expedition_organization_var
 			value = 80 # Easy starting value
 		}
 		set_variable = {
@@ -345,7 +361,7 @@ eqfm_fail_adriatic_expedition_effect = {
 		}
 		remove_variable = eqfm_piracy_chase_var
 		set_variable = {
-			name = eqfm_adriatic_expedition_peril_var
+			name = eqfm_adriatic_expedition_organization_var
 			value = 100
 		}
 	}
@@ -376,7 +392,7 @@ eqfm_cancel_adriatic_expedition_effect = {
 		}
 		remove_variable = eqfm_piracy_chase_var
 		set_variable = {
-			name = eqfm_adriatic_expedition_peril_var
+			name = eqfm_adriatic_expedition_organization_var
 			value = 100
 		}
 	}
@@ -405,7 +421,7 @@ eqfm_clear_adriatic_expedition_effect = {
 		remove_variable = eqfm_adriatic_expedition_transit_var
 		remove_variable = eqfm_piracy_chase_var
 		set_variable = {
-			name = eqfm_adriatic_expedition_peril_var
+			name = eqfm_adriatic_expedition_organization_var
 			value = 100
 		}
 	}
@@ -450,7 +466,7 @@ eqfm_change_piracy_progress_effect = {
 eqfm_change_adriatic_expedition_presence_effect = {
 	if = {
 		limit = {
-			var:eqfm_adriatic_expedition_progress_var >= 100
+			var:eqfm_adriatic_expedition_presence_var >= 100
 			$alt_value$ > 0
 		}
 		custom_description = {
@@ -472,11 +488,11 @@ eqfm_change_adriatic_expedition_presence_effect = {
 			OR = {
 				AND = {
 					$value$ > 0
-					var:eqfm_adriatic_expedition_progress_var < 100
+					var:eqfm_adriatic_expedition_presence_var < 100
 				}
 				AND = {
 					$value$ < 0
-					var:eqfm_adriatic_expedition_progress_var > 0
+					var:eqfm_adriatic_expedition_presence_var > 0
 				}
 			}
 		}
@@ -485,7 +501,7 @@ eqfm_change_adriatic_expedition_presence_effect = {
 			subject = this
 			value = $value$
 			com_change_and_clamp_variable = {
-				name = eqfm_adriatic_expedition_progress_var
+				name = eqfm_adriatic_expedition_presence_var
 				value = $value$
 				max = 100
 				min = 0
@@ -503,11 +519,11 @@ eqfm_change_adriatic_expedition_organization_effect = {
 			OR = {
 				AND = {
 					$value$ > 0
-					var:eqfm_adriatic_expedition_peril_var < 100
+					var:eqfm_adriatic_expedition_organization_var < 100
 				}
 				AND = {
 					$value$ < 0
-					var:eqfm_adriatic_expedition_peril_var > 0
+					var:eqfm_adriatic_expedition_organization_var > 0
 				}
 			}
 		}
@@ -516,7 +532,7 @@ eqfm_change_adriatic_expedition_organization_effect = {
 			subject = this
 			value = $value$
 			com_change_and_clamp_variable = {
-				name = eqfm_adriatic_expedition_peril_var
+				name = eqfm_adriatic_expedition_organization_var
 				value = $value$
 				max = 100
 				min = 0

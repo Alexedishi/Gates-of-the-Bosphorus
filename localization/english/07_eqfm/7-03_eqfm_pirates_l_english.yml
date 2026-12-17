@@ -11,7 +11,7 @@
  
  eqfm_gui_pirates_expeditions_header: "Operations"
  eqfm_gui_adriatic_presence_header: "[GetPlayer.GetAdjective] Presence on the $gbbf_georegion_adriatic$"
- eqfm_gui_adriatic_presence_states: "Adriatic $gbbf_states$: #v [GetPlayer.MakeScope.Var('eqfm_adriatic_presence_var').GetValue]#! [GetPlayer.GetCustom('eqfm_adriatic_exposure_type')]"
+ eqfm_gui_adriatic_presence_states: "Adriatic $gbbf_states$: #v [GetPlayer.MakeScope.Var('eqfm_adriatic_states_var').GetValue]#! [GetPlayer.GetCustom('eqfm_adriatic_exposure_type')]"
  eqfm_gui_adriatic_presence_projection: "$gbbf_naval_projection$: #v [GetPlayer.GetNavyPowerProjection|Dv]#! [GetPlayer.GetCustom('eqfm_adriatic_projection_type')]"
  eqfm_gui_adriatic_presence_impact: "Monthly Anti-Piracy Impact: #blue #v [GetPlayer.MakeScope.Var('eqfm_adriatic_impact_var').GetValue]#!#!#!"
  eqfm_gui_adriatic_presence_contribution: "Overall Contribution: #v [GetPlayer.MakeScope.Var('eqfm_adriatic_contribution_var').GetValue]#!"
@@ -22,14 +22,14 @@
  eqfm_gui_adriatic_expedition_status: "Status: [GetPlayer.GetCustom('eqfm_adriatic_expedition_status_type')]"
  eqfm_gui_adriatic_expedition_chase_none: "$eqfm_adriatic_expedition_pursuit$: @information! No pursuit in progress"
  eqfm_gui_adriatic_expedition_chase_active: "$eqfm_adriatic_expedition_pursuit$: [GetPlayer.MakeScope.Var('eqfm_piracy_chase_var').GetValue|v0]"
- eqfm_gui_adriatic_expedition_progress: "$eqfm_adriatic_expedition_progress$: [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_progress_var').GetValue|v0]"
- eqfm_gui_adriatic_expedition_peril: "$eqfm_adriatic_expedition_peril$: [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_peril_var').GetValue|v0]"
+ eqfm_gui_adriatic_expedition_progress: "$eqfm_adriatic_expedition_progress$: [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_presence_var').GetValue|v0]"
+ eqfm_gui_adriatic_expedition_peril: "$eqfm_adriatic_expedition_peril$: [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_organization_var').GetValue|v0]"
  eqfm_gui_adriatic_expedition_cost_text: "[AddLocalizationIf(GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_hub_var').IsSet,'eqfm_gui_adriatic_expedition_cost_value')]"
  eqfm_gui_adriatic_expedition_cost_value: "@money! [GetBuildingType('gbbf_building_adriatic_expedition').GetName] Expenses: [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_hub_var').GetBuilding.GetGovernmentExpenses|D-]"
  
  eqfm_gui_pirates_involvement_header: "Involvement"
- eqfm_gui_involvement_states_text: "[AddLocalizationIf(Country.MakeScope.Var('eqfm_adriatic_presence_var').IsSet,'eqfm_gui_involvement_states_value')]"
- eqfm_gui_involvement_states_value: "[Country.MakeScope.Var('eqfm_adriatic_presence_var').GetValue|v0]"
+ eqfm_gui_involvement_states_text: "[AddLocalizationIf(Country.MakeScope.Var('eqfm_adriatic_states_var').IsSet,'eqfm_gui_involvement_states_value')]"
+ eqfm_gui_involvement_states_value: "[Country.MakeScope.Var('eqfm_adriatic_states_var').GetValue|v0]"
  eqfm_gui_involvement_states_tooltip: "Number of $gbbf_states$ on the $gbbf_georegion_adriatic$"
  
  eqfm_gui_involvement_impact_text: "[AddLocalizationIf(Country.MakeScope.Var('eqfm_adriatic_impact_var').IsSet,'eqfm_gui_involvement_impact_value')]"
@@ -41,11 +41,11 @@
  eqfm_gui_involvement_contribution_tooltip: "Total contribution towards suppressing [concept_albanian_piracy]"
  
  eqfm_gui_involvement_presence_text: "[AddLocalizationIf(Country.MakeScope.Var('eqfm_adriatic_expedition_var').IsSet,'eqfm_gui_involvement_presence_value')][AddLocalizationIf(Not(Country.MakeScope.Var('eqfm_adriatic_expedition_var').IsSet),'-')]"
- eqfm_gui_involvement_presence_value: "[Country.MakeScope.Var('eqfm_adriatic_expedition_progress_var').GetValue|v0]"
+ eqfm_gui_involvement_presence_value: "[Country.MakeScope.Var('eqfm_adriatic_expedition_presence_var').GetValue|v0]"
  eqfm_gui_involvement_presence_tooltip: "$eqfm_adriatic_expedition_progress_desc$"
  
  eqfm_gui_involvement_organization_text: "[AddLocalizationIf(Country.MakeScope.Var('eqfm_adriatic_expedition_var').IsSet,'eqfm_gui_involvement_organization_value')][AddLocalizationIf(Not(Country.MakeScope.Var('eqfm_adriatic_expedition_var').IsSet),'-')]"
- eqfm_gui_involvement_organization_value: "[Country.MakeScope.Var('eqfm_adriatic_expedition_peril_var').GetValue|v0]"
+ eqfm_gui_involvement_organization_value: "[Country.MakeScope.Var('eqfm_adriatic_expedition_organization_var').GetValue|v0]"
  eqfm_gui_involvement_organization_tooltip: "$eqfm_adriatic_expedition_peril_desc$"
  
  eqfm_gui_involvement_pursuit_text: "[AddLocalizationIf(Country.MakeScope.Var('eqfm_piracy_chase_var').IsSet,'eqfm_gui_involvement_pursuit_value')][AddLocalizationIf(Not(Country.MakeScope.Var('eqfm_piracy_chase_var').IsSet),'-')]"
@@ -210,9 +210,5 @@
  
  eqfm_piracy_advance_1: "Progress towards suppressing [concept_albanian_piracy] will advance by #bold #green 1#!#!."
  eqfm_thrown_in_jail_tt: "[SCOPE.sCharacter('jack_sparrow_scope').GetFullName] will languish in prison."
- eqfm_cutler_beckett_expedition_default: "[GetPlayer.MakeScope.Var('eqfm_cutler_beckett_var').GetCharacter.GetFullName] leads the $eqfm_expedition$.\n$eqfm_expedition_progress$: #bold #green [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_progress_var').GetValue]#!/8#! $eqfm_expedition_peril$: #bold #red [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_peril_var').GetValue]#!/5#!"
- eqfm_cutler_beckett_expedition_chase: "[GetPlayer.MakeScope.Var('eqfm_cutler_beckett_var').GetCharacter.GetFullName] is giving chase!\n$eqfm_expedition_progress$: #bold #green [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_progress_var').GetValue]#!/8#! $eqfm_expedition_peril$: #bold #red [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_peril_var').GetValue]#!/5#!"
- 
- # Opinion Flags
- eqfm_jack_sparrow_opinion_1: "#red #bold Marauding Along the Coastlines#!#!"
- eqfm_cutler_beckett_opinion: "#green #bold Bringing Justice to the Adriatic#!#!"
+ eqfm_cutler_beckett_expedition_default: "[GetPlayer.MakeScope.Var('eqfm_cutler_beckett_var').GetCharacter.GetFullName] leads the $eqfm_expedition$.\n$eqfm_expedition_progress$: #bold #green [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_presence_var').GetValue]#!/8#! $eqfm_expedition_peril$: #bold #red [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_organization_var').GetValue]#!/5#!"
+ eqfm_cutler_beckett_expedition_chase: "[GetPlayer.MakeScope.Var('eqfm_cutler_beckett_var').GetCharacter.GetFullName] is giving chase!\n$eqfm_expedition_progress$: #bold #green [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_presence_var').GetValue]#!/8#! $eqfm_expedition_peril$: #bold #red [GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_organization_var').GetValue]#!/5#!"
