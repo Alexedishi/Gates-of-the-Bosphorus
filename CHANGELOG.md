@@ -21,17 +21,16 @@
 ## Patch Notes
 ### Update 4.2.11
 New Additions:
-- ##New journal widget for the Pirates of the Adriatic journal
-- ##Reworked the PotA journal to behave less like a traditional expedition
-- ##Several new Adriatic Piracy events for all involved countries
+- Complete rework of the "Pirates of the Adriatic" journal with a custom widget, new mechanics, and more events
+- Several new Adriatic Piracy events for all involved countries
 - Bora event in Karadag expeditions now checks for strong_winds in the Adriatic
 
 Balance:
 - Ottoman Intelligentsia will now start without the Constitutionalist ideology until the start of the Young Ottomans content
 
 Fixes:
-- ##Unwrapped all instances of custom_description in Piracy Expedition events (parameters currently break its functionality)
-- ##
+- Unwrapped all instances of custom_description in Piracy Expedition events (parameters currently break its functionality)
+- Fixed more terrible trigger nonsense causing Otto to get immediately yeeted out of Greece
 
 
 ### Update 4.2.11
