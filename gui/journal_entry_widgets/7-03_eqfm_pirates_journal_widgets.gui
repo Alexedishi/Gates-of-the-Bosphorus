@@ -1,0 +1,779 @@
+# INHERITED FROM BASE GAME
+@panel_width_minus_30 = 510
+@panel_width_minus_20 = 520
+@panel_width_minus_10 = 530 # used to be 450
+@panel_width = 540 # used to be 460
+@panel_width_half = 270 # used to be 230
+@panel_width_plus_10 = 550 # used to be 470
+@panel_width_plus_14 = 554 # used to be 474
+@panel_width_plus_14_half = 277 # used to be 237
+@panel_width_plus_20 = 560 # used to be 480
+@panel_width_plus_30 = 570 # used to be 490
+@panel_width_plus_70 = 610 # used to be 530
+
+####---------- INJECTABLE JOURNAL ENTRY WIDGETS ----------####
+flowcontainer = {
+	name = "widget_gbbf_pirates_situation"
+	ignoreinvisible = yes
+	
+	flowcontainer = {
+		direction = vertical
+		spacing = 5
+		
+		eqfm_pirates_progress_bar = {}
+		eqfm_pirates_tab_buttons = {}
+		eqfm_pirates_overview_tab = {}
+		eqfm_pirates_expeditions_tab = {}
+		eqfm_pirates_involvement_tab = {}
+	}
+}
+
+####---------- INJECTABLE JOURNAL ENTRY TYPES ----------####
+
+types gbbf_journal_entry_widget_types {
+	type eqfm_pirates_progress_bar = default_progressbar_horizontal {
+		parentanchor = top|hcenter
+		size = { 504 30 }
+		tooltip = eqfm_gui_jack_sparrow_progress_bar_desc
+		blockoverride "values" {
+			value = "[JournalEntry.MakeScope.Var('eqfm_pirates_var').GetValue]"
+			min = 0
+			max = "[JournalEntry.MakeScope.ScriptValue('eqfm_pirates_max_value')]"
+		}
+		textbox = {
+			text = eqfm_gui_jack_sparrow_progress_bar
+			autoresize = yes
+			align = nobaseline
+			margin_left = 10
+			parentanchor = vcenter
+		}
+	}
+	
+	type eqfm_pirates_tab_buttons = widget {
+		parentanchor = top|hcenter
+		size = { 540 40 }
+		
+		tab_buttons = {
+			parentanchor = center
+			# OVERVIEW TAB
+			blockoverride "first_button" {
+				text = "eqfm_gui_pirates_overview_header"
+			}
+			blockoverride "first_button_selected" {
+				text = "eqfm_gui_pirates_overview_header"
+			}
+			blockoverride "first_button_visibility_checked" {
+				visible = "[And(
+					Not(GetVariableSystem.HasValue('eqfm_pirates_tab', 'overview')),
+					GetVariableSystem.Exists('eqfm_pirates_tab')
+				)]"
+			}
+			blockoverride "first_button_visibility" {
+				visible = "[Or(
+					GetVariableSystem.HasValue('eqfm_pirates_tab', 'overview'),
+					Not(GetVariableSystem.Exists('eqfm_pirates_tab'))
+				)]"
+			}
+			blockoverride "first_button_click" {
+				onclick = "[GetVariableSystem.Set('eqfm_pirates_tab', 'overview')]"
+			}
+			
+			# EXPEDITIONS TAB
+			blockoverride "second_button" {
+				text = "eqfm_gui_pirates_expeditions_header"
+			}
+			blockoverride "second_button_selected" {
+				text = "eqfm_gui_pirates_expeditions_header"
+			}
+			blockoverride "second_button_visibility_checked" {
+				visible = "[And(
+					GetScriptedGui('eqfm_pirates_journal_involvement_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope ).End),
+					Not(GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions'))
+				)]"
+			}
+			blockoverride "second_button_visibility" {
+				visible = "[And(
+					GetScriptedGui('eqfm_pirates_journal_involvement_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope ).End),
+					GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions')
+				)]"
+			}
+			blockoverride "second_button_click" {
+				onclick = "[GetVariableSystem.Set('eqfm_pirates_tab', 'expeditions')]"
+			}
+			
+			# INVOLVEMENT TAB
+			blockoverride "third_button" {
+				text = "eqfm_gui_pirates_involvement_header"
+			}
+			blockoverride "third_button_selected" {
+				text = "eqfm_gui_pirates_involvement_header"
+			}
+			blockoverride "third_button_visibility_checked" {
+				visible = "[Not(GetVariableSystem.HasValue('eqfm_pirates_tab', 'involvement'))]"
+			}
+			blockoverride "third_button_visibility" {
+				visible = "[GetVariableSystem.HasValue('eqfm_pirates_tab', 'involvement')]"
+			}
+			blockoverride "third_button_click" {
+				onclick = "[GetVariableSystem.Set('eqfm_pirates_tab', 'involvement')]"
+			}
+		}
+	}
+	
+	type eqfm_pirates_overview_tab = flowcontainer {
+		parentanchor = top|hcenter
+		direction = vertical
+		minimumsize = { 540 -1 }
+		spacing = 5
+		margin = { 0 10 }
+		margin_bottom = 5
+		
+		visible = "[Or(
+			GetVariableSystem.HasValue('eqfm_pirates_tab', 'overview'),
+			Not(GetVariableSystem.Exists('eqfm_pirates_tab'))
+		)]"
+		
+		default_header_clean_faded = {
+			parentanchor = top|hcenter
+			size = { 520 40 }
+			blockoverride "text" {
+				text = "eqfm_gui_adriatic_situation_header"
+			}
+		}
+		
+		com_journal_reason_text = {
+			maximumsize = { 520 -1 }
+		}
+		
+		default_header_clean_faded = {
+			parentanchor = top|hcenter
+			size = { 520 40 }
+			blockoverride "text" {
+				text = "eqfm_gui_adriatic_main_actions_header"
+			}
+		}
+		
+		flowcontainer = {
+			parentanchor = top|hcenter
+			direction = vertical
+			minimumsize = { 520 -1 }
+			spacing = 5
+			margin = { 0 5 }
+			
+			background = {
+				using = entry_bg
+			}
+			
+			datamodel = "[JournalEntry.GetScriptedButtons]"
+			
+			item = {
+				eqfm_pirates_scripted_button = {
+					visible = "[ScriptedButton.HasTag('decision')]"
+				}
+			}
+		}
+	}
+	
+	type eqfm_pirates_expeditions_tab = flowcontainer {
+		parentanchor = top|hcenter
+		direction = vertical
+		minimumsize = { 540 -1 }
+		spacing = 5
+		margin = { 10 10 }
+		
+		visible = "[And(
+			GetScriptedGui('eqfm_pirates_journal_involvement_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope ).End),
+			GetVariableSystem.HasValue('eqfm_pirates_tab', 'expeditions')
+		)]"
+		
+		using = entry_bg_fancy
+		
+		default_header_clean_faded = {
+			parentanchor = top|hcenter
+			size = { 520 40 }
+			blockoverride "text" {
+				text = "eqfm_gui_adriatic_presence_header"
+			}
+		}
+		
+		flowcontainer = {
+			parentanchor = top|left
+			direction = vertical
+			minimumsize = { 250 -1 }
+			spacing = 5
+			margin_top = 5
+			margin_left = 10
+			margin_bottom = 5
+			
+			textbox = {
+				parentanchor = top|left
+				align = nobaseline
+				autoresize = yes
+				max_width = 480
+				elide = right
+				fontsize_min = 16
+				text = "eqfm_gui_adriatic_presence_states"
+			}
+			
+			textbox = {
+				parentanchor = top|left
+				align = left|nobaseline
+				autoresize = yes
+				max_width = 480
+				elide = right
+				fontsize_min = 16
+				text = "eqfm_gui_adriatic_presence_projection"
+			}
+			
+			textbox = {
+				parentanchor = top|left
+				align = nobaseline
+				autoresize = yes
+				max_width = 480
+				elide = right
+				fontsize_min = 16
+				text = "eqfm_gui_adriatic_presence_impact"
+			}
+
+			textbox = {
+				parentanchor = top|left
+				align = nobaseline
+				autoresize = yes
+				max_width = 480
+				elide = right
+				fontsize_min = 16
+				text = "eqfm_gui_adriatic_presence_contribution"
+			}
+		}
+		
+		default_header_clean_faded = {
+			parentanchor = top|hcenter
+			size = { 520 40 }
+			blockoverride "text" {
+				text = "eqfm_gui_adriatic_expeditions_header"
+			}
+		}
+		
+		textbox = {
+			parentanchor = top|hcenter
+			margin = { 0 10 }
+			max_width = 480
+			
+			text = "eqfm_gui_adriatic_expeditions_none"
+			align = center|nobaseline
+			autoresize = yes
+			multiline = yes
+			elide = right
+			fontsize = 18
+			
+			visible = "[Not(GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_var').IsSet)]"
+			
+			background = {
+				using = dark_area
+				alpha = 0.5
+				margin = { 10 10 }
+				
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_horizontal_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+				}
+				
+				modify_texture = {
+					texture = "gfx/interface/masks/fade_vertical_center.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 0 0 }
+					blend_mode = alphamultiply
+					alpha = 0.5
+				}
+			}
+		}
+		
+		flowcontainer = {
+			parentanchor = top|hcenter
+			direction = horizontal
+			minimumsize = { 500 -1 }
+			spacing = 10
+			margin = { 10 10 }
+			
+			visible = "[GetPlayer.MakeScope.Var('eqfm_adriatic_expedition_var').IsSet]"
+			
+			using = entry_bg_fancy
+			
+			eqfm_pirates_expedition_leader_widget = {}
+			
+			flowcontainer = {
+				parentanchor = top|hcenter
+				direction = vertical
+				minimumsize = { 300 -1 }
+				margin_top = 10
+				margin_bottom = 25
+				spacing = 5
+				
+				background = {
+					using = entry_bg_unit_dark
+				}
+				
+				textbox = {
+					parentanchor = top|hcenter
+					max_width = 300
+					autoresize = yes
+					text = eqfm_gui_adriatic_expedition_status
+					elide = right
+					fontsize = 18
+					align = center|nobaseline
+				}
+				
+				divider_decorative = {}
+				
+				textbox = {
+					parentanchor = left|vcenter
+					visible = "[GetPlayer.MakeScope.Var('eqfm_piracy_chase_var').IsSet]"
+					margin_left = 10
+					max_width = 300
+					autoresize = yes
+					text = eqfm_gui_adriatic_expedition_chase_active
+					elide = right
+					fontsize_min = 14
+					align = left|nobaseline
+				}
+				
+				textbox = {
+					parentanchor = left|vcenter
+					visible = "[Not(GetPlayer.MakeScope.Var('eqfm_piracy_chase_var').IsSet)]"
+					margin_left = 10
+					max_width = 300
+					autoresize = yes
+					text = eqfm_gui_adriatic_expedition_chase_none
+					elide = right
+					fontsize_min = 14
+					align = left|nobaseline
+				}
+				
+				textbox = {
+					parentanchor = left|vcenter
+					margin_left = 10
+					max_width = 300
+					autoresize = yes
+					text = eqfm_gui_adriatic_expedition_progress
+					elide = right
+					fontsize_min = 14
+					align = left|nobaseline
+				}
+				
+				textbox = {
+					parentanchor = left|vcenter
+					margin_left = 10
+					max_width = 300
+					autoresize = yes
+					text = eqfm_gui_adriatic_expedition_peril
+					elide = right
+					fontsize_min = 14
+					align = left|nobaseline
+				}
+				
+				textbox = {
+					parentanchor = left|vcenter
+					margin_left = 10
+					max_width = 300
+					autoresize = yes
+					text = eqfm_gui_adriatic_expedition_cost_text
+					elide = right
+					fontsize_min = 14
+					align = left|nobaseline
+				}
+			}
+		}
+		
+		flowcontainer = {
+			parentanchor = top|hcenter
+			direction = vertical
+			minimumsize = { 500 -1 }
+			spacing = 5
+			margin = { 5 12 }
+			
+			background = {
+				using = entry_bg
+			}
+			
+			datamodel = "[JournalEntry.GetScriptedButtons]"
+			
+			item = {
+				eqfm_pirates_scripted_button = {
+					visible = "[ScriptedButton.HasTag('expedition')]"
+				}
+			}
+		}
+	}
+	
+	type eqfm_pirates_involvement_tab = flowcontainer {
+		parentanchor = top|hcenter
+		direction = vertical
+		minimumsize = { 540 -1 }
+		visible = "[GetVariableSystem.HasValue('eqfm_pirates_tab', 'involvement')]"
+		
+		using = entry_bg_fancy
+		
+		default_header_clean_faded = {
+			parentanchor = top|hcenter
+			size = { 520 40 }
+			blockoverride "text" {
+				text = "INVOLVED_COUNTRIES"
+			}
+		}
+		
+		flowcontainer = {
+			parentanchor = top|hcenter
+			direction = vertical
+			minimumsize = { 510 -1 }
+			spacing = 5
+			
+			visible = "[Not( IsDataModelEmpty( JournalEntry.GetInvolvedCountries ) )]"
+			
+			datamodel = "[JournalEntry.GetInvolvedCountries]"
+			
+			item = {
+				eqfm_pirates_involved_country_container = {}
+			}
+		}
+	}
+	
+	type eqfm_pirates_scripted_button = button {
+		parentanchor = top|hcenter
+		size = { 420 40 }
+		using = default_button
+		margin_left = 15
+		
+		enabled = "[IsValid(ScriptedButton.ExecuteEffect)]"
+		onclick = "[Execute(ScriptedButton.ExecuteEffect)]"
+		using = select_button_sound
+		tooltip = "SCRIPTED_ACTION_TOOLTIP"
+		
+		widget = {
+			visible = "[ScriptedButton.IsSelected]"
+			size = { 100% 100% }
+			
+			background = {
+				using = paper_bg
+			}
+		}
+		
+		flowcontainer = {
+			parentanchor = left|vcenter
+			direction = horizontal
+			margin_left  = 10
+			
+			icon = {
+				parentanchor = left|vcenter
+				visible = "[ScriptedButton.HasIcon]"
+				texture = "[ScriptedButton.GetIcon]"
+				size = { 28 28 }
+			}
+			
+			textbox = {
+				parentanchor = left|vcenter
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				
+				raw_text = "[ScriptedButton.GetName]"
+				autoresize = yes
+				align = nobaseline
+				fontsize = 20
+				elide = right
+				margin = { 5 0 }
+			}
+		}
+		
+		icon = {
+			visible = "[ScriptedButton.IsSelected]"
+			using = highlighted_square_selection
+		}
+	}
+	
+	type eqfm_pirates_expedition_leader_widget = widget {
+		parentanchor = top|hcenter
+		size = { 165 190 }
+		
+		character_portrait_medium_torso = {
+			position = { 0 5 }
+			datacontext = "[GetPlayer.MakeScope.Var('eqfm_cutler_beckett_var').GetCharacter]"
+			blockoverride "tooltip" {
+				tooltip = eqfm_gui_adriatic_expedition_leader_tooltip
+			}
+			
+			flowcontainer = {
+				direction = vertical
+				parentanchor = bottom|hcenter
+				position = { 0 0 }
+				spacing = 10
+				
+				flowcontainer = {
+					direction = vertical
+					parentanchor = top|hcenter
+					
+					background = {
+						using = dark_area
+						alpha = 0.7
+						margin = { 20 5 }
+						
+						modify_texture = {
+							texture = "gfx/interface/masks/fade_horizontal_center.dds"
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							blend_mode = alphamultiply
+						}
+						
+						modify_texture = {
+							texture = "gfx/interface/masks/fade_vertical_center.dds"
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							blend_mode = alphamultiply
+							alpha = 0.5
+						}
+					}
+					
+					textbox = {
+						parentanchor = top|hcenter
+						block "member_title_text" {
+							raw_text = "#bold [Character.GetPrimaryRole.GetName]"
+						}
+						autoresize = yes
+						elide = right
+						using = fontsize_medium
+						max_width = 200
+					}
+					
+					textbox = {
+						parentanchor = top|hcenter
+						raw_text = "[Character.GetFullName]"
+						autoresize = yes
+						elide = right
+						using = fontsize_medium
+						max_width = 200
+					}
+				}
+			}
+		}
+	}
+	
+	type eqfm_pirates_involved_country_container = flowcontainer {
+		parentanchor = hcenter
+		direction = vertical
+		
+		background = {
+			visible = "[Country.IsLocalPlayer]"
+			using = fade_left_simple
+			
+			using = fancy_pattern
+			color = "[Country.GetMapColor]"
+			using = frame_small_mask
+		}
+		
+		using = entry_bg_fancy
+		
+		# Name header
+		container = {
+			minimumsize = { @panel_width_minus_10 35 }
+			
+			background = {
+				using = fade_top_entry_header_colored
+				color = "[Country.GetMapColor]"
+			}
+			
+			flowcontainer = {
+				position = { 25 0 }
+				parentanchor = vcenter
+				spacing = 5
+				
+				textbox = {
+					parentanchor = vcenter
+					multiline = yes
+					autoresize = yes
+					align = nobaseline
+					elide = right
+					fontsize_min = 12
+					max_width = 250
+					text = "POWER_BLOC_MEMBER_COUNTRY_NAME"
+				}
+				
+				button_icon_goto = {
+					size = { 26 26 }
+					tooltip = "GO_TO_BUTTON_COUNTRY"
+					onclick = "[InformationPanelBar.OpenCountryPanelTab( Country.Self, 'default' )]"
+				}
+			}
+			
+			rank_badge = {
+				size = { 45 45 }
+				position = { -15 -15 }
+				
+				blockoverride "font_size_under_100_rank" {
+					using = fontsize_medium
+				}
+			}
+		}
+		
+		widget = {
+			parentanchor = hcenter
+			size = { 500 90 }
+			
+			fancy_flag_ui = {
+				parentanchor = vcenter
+				size = { 80 60 }
+				
+				blockoverride "overlay_button_and_bg_glow_position" {
+					position = { -9 -4 }
+				}
+				
+				blockoverride "rank_badge_block" {}
+			}
+			
+			flowcontainer = {
+				parentanchor = vcenter
+				position = { 95 0 }
+				direction = vertical
+				spacing = 7
+				
+				flowcontainer = {
+					parentanchor = hcenter
+					spacing = 15
+					
+					### ADRIATIC STATES
+					eqfm_pirates_grid_item = {
+						blockoverride "icon" {
+							raw_text = "@gbbf_pirates_states!"
+						}
+						blockoverride "text" {
+							text = eqfm_gui_involvement_states_text
+						}
+						blockoverride "item_fontsize" {
+							fontsize = 16
+						}
+						tooltip = eqfm_gui_involvement_states_tooltip
+					}
+					
+					### CURRENT IMPACT
+					eqfm_pirates_grid_item = {
+						blockoverride "icon" {
+							raw_text = "@gbbf_pirates_impact!"
+						}
+						blockoverride "text" {
+							text = eqfm_gui_involvement_impact_text
+						}
+						blockoverride "item_fontsize" {
+							fontsize = 16
+						}
+						tooltip = eqfm_gui_involvement_impact_tooltip
+					}
+					
+					### TOTAL CONTRIBUTION
+					eqfm_pirates_grid_item = {
+						blockoverride "icon" {
+							raw_text = "@gbbf_pirates_contribution!"
+						}
+						blockoverride "text" {
+							text = eqfm_gui_involvement_contribution_text
+						}
+						blockoverride "item_fontsize" {
+							fontsize = 16
+						}
+						tooltip = eqfm_gui_involvement_contribution_tooltip
+					}
+				}
+				
+				flowcontainer = {
+					spacing = 15
+					parentanchor = hcenter
+					
+					### EXPEDITION PROGRESS
+					eqfm_pirates_grid_item = {
+						blockoverride "icon" {
+							raw_text = "@gbbf_pirates_presence!"
+						}
+						blockoverride "text" {
+							text = eqfm_gui_involvement_presence_text
+						}
+						tooltip = eqfm_gui_involvement_presence_tooltip
+					}
+					
+					### EXPEDITION PERIL
+					eqfm_pirates_grid_item = {
+						blockoverride "icon" {
+							raw_text = "@gbbf_pirates_organization!"
+						}
+						blockoverride "text" {
+							text = eqfm_gui_involvement_organization_text
+						}
+						tooltip = eqfm_gui_involvement_organization_tooltip
+					}
+					
+					### EXPEDITION CHASE
+					eqfm_pirates_grid_item = {
+						blockoverride "icon" {
+							raw_text = "@gbbf_pirates_pursuit!"
+						}
+						blockoverride "text" {
+							text = eqfm_gui_involvement_pursuit_text
+						}
+						tooltip = eqfm_gui_involvement_pursuit_tooltip
+					}
+				}
+			}
+
+			character_portrait_medium = {
+				parentanchor = right|vcenter
+				position = { 10 -5 }
+
+				visible = "[And(
+				    Country.MakeScope.Var('eqfm_cutler_beckett_var').IsSet,
+				    Country.MakeScope.Var('eqfm_cutler_beckett_var').GetCharacter.IsValid
+				)]"
+				datacontext = "[Country.MakeScope.Var('eqfm_cutler_beckett_var').GetCharacter]"
+
+				blockoverride "tooltip" {
+					tooltip = eqfm_gui_adriatic_expedition_leader_tooltip
+				}
+			}
+		}
+	}
+	
+	type eqfm_pirates_grid_item = widget {
+		size = { 100 30 }
+		
+		textbox = {
+			parentanchor = vcenter
+			position = { 25 0 }
+			block "text" {
+				raw_text = "99999999"
+			}
+			align = hcenter|nobaseline
+			elide = right
+			block "item_fontsize" {
+				fontsize = 14
+			}
+			autoresize = yes
+			default_format = "#v"
+		}
+		
+		textbox = {
+			parentanchor = vcenter
+			position = { 6 0 }
+			block "icon" {
+				raw_text = "ikon"
+			}
+			using = fontsize_xl
+			align = hcenter|nobaseline
+		}
+		
+		background = {
+			using = entry_bg_simple
+			alpha = 0.5
+		}
+		
+		container = {
+			parentanchor = right|vcenter
+			position = { -7 0 }
+		}
+	}
+}

@@ -1,0 +1,292 @@
+﻿## Albanian Piracy Scripted Buttons ##
+eqfm_hire_retired_pirates_button = {
+	name = eqfm_hire_retired_pirates_name
+	desc = eqfm_hire_retired_pirates_desc
+	icon = gfx/interface/icons/scripted_action_icons/eqfm_pirates/eqfm_hire_retired_pirates.dds
+	
+	tags = { decision }
+
+	visible = {
+		c:TUR ?= this
+	}
+	possible = {
+		NOR = {
+			has_modifier = modifier_eqfm_hired_pirates
+			hidden_trigger = {
+				has_variable = eqfm_selecting_recruits
+			}
+		}
+	}
+	effect = {
+		trigger_event = {
+			id = eqfm_pirates.020
+			popup = yes
+		}
+		set_variable = {
+			name = eqfm_selecting_recruits
+			months = 3
+		}
+	}
+	ai_chance = {
+		value = 0
+	}
+}
+
+eqfm_parley_with_pirates_button = {
+	name = eqfm_parley_with_pirates_name
+	desc = eqfm_parley_with_pirates_desc
+	icon = gfx/interface/icons/scripted_action_icons/eqfm_pirates/eqfm_parley_with_pirates.dds
+	
+	tags = { decision }
+	
+	visible = {
+		eqfm_has_eligible_adriatic_piracy_state_trigger = yes
+	}
+	selected = {
+		has_modifier = modifier_eqfm_brokered_piracy_ceasefire
+	}
+	possible = {
+		NOR = {
+			hidden_trigger = {
+				has_variable = eqfm_pirates_negotiating_truce
+			}
+			has_modifier = modifier_eqfm_brokered_piracy_ceasefire
+		}
+		any_scope_state = {
+			is_in_geographic_region = geographic_region_adriatic_sea
+			OR = {
+				has_modifier = modifier_eqfm_coasts_raided
+				has_modifier = modifier_eqfm_pirate_nursing_home
+				has_modifier = modifier_eqfm_smuggling_hub
+				has_modifier = modifier_eqfm_generous_pirate
+			}
+		}
+	}
+	effect = {
+		set_variable = {
+			name = eqfm_pirates_negotiating_truce
+			months = 3
+		}
+		trigger_event = {
+			id = eqfm_pirates.021
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 0
+	}
+}
+
+eqfm_found_pirate_state_button = {
+	name = eqfm_found_pirate_state_name
+	desc = eqfm_found_pirate_state_desc
+	icon = gfx/interface/icons/scripted_action_icons/eqfm_pirates/eqfm_found_pirate_state.dds
+	
+	tags = { decision }
+	
+	visible = {
+		# Yes, technically *any* tag can pull this decision, but its stupid levels of niche
+		capital ?= {
+			state_region = s:STATE_ALBANIA
+		}
+	}
+	possible = {
+	}
+	effect = {
+	}
+	
+	ai_chance = {
+		value = -100
+		if = {
+			limit = {
+				c:ALB ?= this
+				is_subject_type = subject_type_gbbf_eyalet
+				liberty_desire >= 80
+			}
+			add = 1000 # HAXHI ALI RAIDS GAIN BOYS
+		}
+	}
+}
+
+## Adriatic Expedition Scripted Buttons ##
+eqfm_deploy_adriatic_expedition_button = {
+	name = eqfm_deploy_adriatic_expedition_name
+	desc = eqfm_deploy_adriatic_expedition_desc
+	icon = gfx/interface/icons/scripted_action_icons/eqfm_pirates/eqfm_deploy_adriatic_expedition.dds
+	
+	tags = { expedition }
+
+	visible = {
+		eqfm_has_adriatic_expedition_trigger = no
+	}
+	possible = {
+		any_scope_admiral = {
+			NOT = {
+				has_role_of_type = ruler
+			}
+			is_busy = no
+		}
+		NOT = {
+			has_modifier = modifier_eqfm_failed_adriatic_expedition_country
+		}
+	}
+	effect = {
+		trigger_event = {
+			id = eqfm_pirates.002
+			popup = yes
+		}
+		set_variable = {
+			name = eqfm_adriatic_expedition_transit_var
+			months = 6
+		}
+		set_variable = eqfm_adriatic_expedition_var
+	}
+	ai_chance = {
+		value = 5
+	}
+}
+
+eqfm_recall_adriatic_expedition_button = {
+	name = eqfm_cancel_adriatic_expedition_name
+	desc = eqfm_cancel_adriatic_expedition_desc
+	icon = gfx/interface/icons/scripted_action_icons/eqfm_pirates/eqfm_recall_adriatic_expedition.dds
+	
+	tags = { expedition }
+
+	visible = {
+		eqfm_has_adriatic_expedition_trigger = yes
+	}
+	possible = {
+		eqfm_is_adriatic_expedition_in_transit_trigger = no
+	}
+	effect = {
+		eqfm_cancel_adriatic_expedition_effect = yes
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				gbbf_is_broke_trigger = yes
+			}
+			add = 1000
+		}
+	}
+}
+
+eqfm_resupply_adriatic_expedition_button = {
+	name = eqfm_resupply_adriatic_expedition_name
+	desc = eqfm_resupply_adriatic_expedition_desc
+	icon = gfx/interface/icons/scripted_action_icons/eqfm_pirates/eqfm_resupply_adriatic_expedition.dds
+	
+	tags = { expedition }
+	
+	visible = {
+		eqfm_has_adriatic_expedition_trigger = yes
+	}
+	selected = {
+		any_scope_building = {
+			is_building_type = gbbf_building_adriatic_expedition
+			has_modifier = modifier_eqfm_resupplied_adriatic_expedition
+		}
+	}
+	possible = {
+		eqfm_is_adriatic_expedition_in_transit_trigger = no
+		eqfm_has_adriatic_piracy_chase_trigger = no
+		NOT = {
+			has_modifier = modifier_eqfm_resupplied_adriatic_expedition
+		}
+		
+	}
+	effect = {
+		add_modifier = {
+			name = modifier_eqfm_resupplied_adriatic_expedition
+			months = gbbf_short_modifier_time
+		}
+		add_modifier = {
+			name = modifier_eqfm_resupplied_adriatic_expedition_cost
+			months = gbbf_short_modifier_time
+			multiplier = money_amount_multiplier_very_small
+			is_decaying = yes
+		}
+		eqfm_change_adriatic_expedition_organization_effect = {
+			value = 20
+		}
+	}
+	ai_chance = {
+		value = 5
+		if = {
+			limit = {
+				var:eqfm_adriatic_expedition_organization_var <= 40
+				gbbf_is_broke_trigger = no
+			}
+			add = 25
+		}
+	}
+}
+
+eqfm_destroy_pirate_hideout_button = {
+	name = eqfm_destroy_pirate_hideout_name
+	desc = eqfm_destroy_pirate_hideout_desc
+	icon = gfx/interface/icons/scripted_action_icons/eqfm_pirates/eqfm_destroy_pirate_hideout.dds
+	
+	tags = { expedition }
+	
+	visible = {
+		eqfm_has_adriatic_expedition_trigger = yes
+	}
+	possible = {
+		custom_tooltip = {
+			text = gbbf_placeholder_text
+			var:eqfm_adriatic_expedition_presence_var >= 80
+		}
+		eqfm_has_adriatic_piracy_chase_trigger = no
+	}
+	effect = {
+		eqfm_change_adriatic_expedition_presence_effect = {
+			value = -75
+			alt_value = 0
+		}
+		show_as_tooltip = {
+			eqfm_change_piracy_progress_effect = {
+				value = 10
+			}
+		}
+		trigger_event = {
+			id = eqfm_pirates.006
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 100
+	}
+}
+
+eqfm_abandon_pirate_chase_button = {
+	name = eqfm_abandon_pirate_chase_name
+	desc = eqfm_abandon_pirate_chase_desc
+	icon = gfx/interface/icons/scripted_action_icons/eqfm_pirates/eqfm_abandon_pirate_chase.dds
+	
+	tags = { expedition }
+	
+	visible = {
+		eqfm_has_adriatic_expedition_trigger = yes
+		eqfm_has_adriatic_piracy_chase_trigger = yes
+	}
+	possible = {
+		eqfm_has_adriatic_piracy_chase_trigger = yes
+	}
+	effect = {
+		eqfm_fail_piracy_chase_effect = yes
+		add_radicals = {
+			pop_type = officers
+			value = medium_radicals
+		}
+		eqfm_change_adriatic_expedition_presence_effect = {
+			value = -20
+			alt_value = 0
+		}
+	}
+	ai_chance = {
+		value = 0
+	}
+}
