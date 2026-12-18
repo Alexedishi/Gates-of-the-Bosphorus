@@ -1,6 +1,6 @@
 ﻿## GATES OF THE BOSPHORUS CHANGELOG
 
-#### Mod Version: 4.2.11
+#### Mod Version: 4.2.13
 #### Game Version: 1.15.3
 #### Author: Alexedishi
 
@@ -8,7 +8,7 @@
 
 | GotB Release | Victoria 3 Version |
 |--------------|--------------------|
-| 4.2.11| 1.15.3|
+| 4.2.13| 1.15.3|
 | 4.1.1 | 1.13.11/1.14.2|
 | 3.3.7  | 1.10.6/1.11.1|
 | 3.2.8  | 1.9.8|
@@ -19,7 +19,12 @@
 
 
 ## Patch Notes
-### Update 4.2.11
+### Update 4.2.13
+Fixes:
+- Hid balkfm_montnegrin_identity_button; this isn't ready yet
+
+
+### Update 4.2.12
 New Additions:
 - Complete rework of the "Pirates of the Adriatic" journal with a custom widget, new mechanics, and more events
 - Several new Adriatic Piracy events for all involved countries
