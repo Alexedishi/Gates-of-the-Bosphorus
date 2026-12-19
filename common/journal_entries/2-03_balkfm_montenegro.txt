@@ -566,39 +566,17 @@ je_balkfm_mon_nationalism = {
 	transferable = no
 	can_deactivate = no
 	
-	scripted_button = balkfm_montnegrin_identity_button
-	
-	# is_shown_in_lobby = {
-	# 	has_dlc_feature = ip3_content
-	# 	c:MON ?= this
-	# }
-	#
-	
-	is_shown_when_inactive = {
+	is_shown_in_lobby = {
 		has_dlc_feature = ip3_content
 		c:MON ?= this
-		NOT = {
-			has_variable = serbian_montenegro
-		}
-	}
-	
-	possible = {
-		has_technology_researched = nationalism
-		custom_tooltip = {
-			text = je_balkfm_mon_nationalism_possible_1
-			NOR = {
-				has_variable = balkfm_serbenegrotron_var
-				has_variable = serbian_montenegro
-			}
-		}
-		custom_tooltip = {
-			text = je_balkfm_mon_nationalism_possible_2
-			has_global_variable = balkfm_yugoslavism_started
-		}
 	}
 	
 	immediate = {
 		trigger_event = balkfm_montenegro.200
+	}
+	
+	modifiers_while_active = {
+		modifier_balkfm_cultural_schism
 	}
 	
 	outcome = {
@@ -610,25 +588,27 @@ je_balkfm_mon_nationalism = {
 		flags = { historical }
 		
 		trigger = {
+			custom_tooltip = {
+				text = je_balkfm_mon_nationalism_complete
+				owns_entire_state_region = STATE_MONTENEGRO
+				capital ?= {
+					state_region = s:STATE_MONTENEGRO
+				}
+				
+			}
+			cu:montenegrin = {
+				culture_current_fervor >= 100
+			}
+			institution_investment_level = {
+				institution = institution_schools
+				value >= 4
+			}
+			literacy_rate >= 0.5
 			OR = {
 				has_law_or_variant = law_type:law_ethnostate
 				has_law_or_variant = law_type:law_national_supremacy
 			}
-			owns_entire_state_region = STATE_MONTENEGRO
-			custom_tooltip = {
-				text = je_balkfm_mon_nationalism_complete_2
-				capital ?= {
-					state_region = s:STATE_MONTENEGRO
-				}
-			}
-			has_modifier = modifier_balkfm_cultural_schism
-			custom_tooltip = {
-				text = je_balkfm_mon_nationalism_complete_1
-				NOR = {
-					has_variable = balkfm_serbenegrotron_var
-					has_variable = serbian_montenegro
-				}
-			}
+			is_subject = no
 		}
 		effect = {
 			set_global_variable = balkfm_montegrin_culture_var
@@ -684,7 +664,7 @@ je_balkfm_mon_nationalism = {
 						has_variable = balkfm_serbenegrotron_var
 						has_variable = serbian_montenegro
 						c:SER ?= this
-						c:SER_SRP ?= this # I decided to be cheeky and this is totally possible with very careful sequencing
+						c:SER_SRP ?= this # totally possible with careful sequencing
 					}
 				}
 				has_law_or_variant = law_type:law_multicultural
