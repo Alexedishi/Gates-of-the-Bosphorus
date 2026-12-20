@@ -1,1 +1,59 @@
-﻿
+﻿balkfm_validate_mon_heirs_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_theocracy
+				has_law_or_variant = law_type:law_monarchy
+				has_law_or_variant = law_type:law_social_monarchy
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = balkfm_heir_nikola_spawned
+				}
+				ruler = {
+					has_template = balkfm_petrovic_danilo
+				}
+				OR = {
+					NOT = {
+						exists = heir
+					}
+					heir ?= {
+						NOT = {
+							has_template = balkfm_petrovic_nikola
+						}
+					}
+				}
+			}
+			create_character = {
+				template = balkfm_petrovic_nikola
+			}
+			set_variable = balkfm_heir_nikola_spawned
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_variable = balkfm_heir_danilo_spawned
+				}
+				ruler = {
+					has_template = balkfm_petrovic_nikola
+				}
+				OR = {
+					NOT = {
+						exists = heir
+					}
+					heir ?= {
+						NOT = {
+							has_template = balkfm_petrovic_danilo
+						}
+					}
+				}
+			}
+			create_character = {
+				template = balkfm_petrovic_danilo_II
+			}
+			set_variable = balkfm_heir_danilo_spawned
+		}
+	}
+}
