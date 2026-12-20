@@ -1,6 +1,6 @@
 ﻿balkfm_visit_tsar_button = {
-	name = "balkfm_visit_tsar_name"
-	desc = "balkfm_visit_tsar_desc"
+	name = balkfm_visit_tsar_name
+	desc = balkfm_visit_tsar_desc
 	
 	visible = {
 		NOT = {
@@ -27,8 +27,8 @@
 
 REPLACE:je_montenegrin_visit_moscow = {
 	# Overriding IP3 entry for visibility
-	name = "je_montenegrin_visit_moscow"
-	desc = "je_montenegrin_visit_moscow_desc"
+	name = je_montenegrin_visit_moscow
+	desc = je_montenegrin_visit_moscow_desc
 
 	visible = {
 		has_dlc_feature = ip3_content # National Awakening
@@ -74,8 +74,8 @@ REPLACE:je_montenegrin_visit_moscow = {
 }
 
 REPLACE:je_montenegrin_make_saint = {
-	name = "je_montenegrin_make_saint"
-	desc = "je_montenegrin_make_saint_desc"
+	name = je_montenegrin_make_saint
+	desc = je_montenegrin_make_saint_desc
 	
 	visible = {
 		NOT = {
@@ -120,8 +120,8 @@ REPLACE:je_montenegrin_make_saint = {
 }
 
 balkfm_mon_principality_button = {
-	name = "balkfm_mon_principality_name"
-	desc = "balkfm_mon_principality_desc"
+	name = balkfm_mon_principality_name
+	desc = balkfm_mon_principality_desc
 	
 	visible = {
 		NOR = {
@@ -158,8 +158,8 @@ balkfm_mon_principality_button = {
 }
 
 balkfm_mon_kingdom_button = {
-	name = "balkfm_mon_kingdom_name"
-	desc = "balkfm_mon_kingdom_desc"
+	name = balkfm_mon_kingdom_name
+	desc = balkfm_mon_kingdom_desc
 	
 	visible = {
 		has_modifier = modifier_balkfm_declared_principality
@@ -194,8 +194,8 @@ balkfm_mon_kingdom_button = {
 }
 
 balkfm_montnegrin_identity_button = {
-	name = "balkfm_montnegrin_identity_name"
-	desc = "balkfm_montnegrin_identity_desc"
+	name = balkfm_montnegrin_identity_name
+	desc = balkfm_montnegrin_identity_desc
 	
 	visible = {
 		has_dlc_feature = ip3_content
@@ -220,11 +220,85 @@ balkfm_montnegrin_identity_button = {
 		}
 	}
 	effect = {
-		add_journal_entry = {
-			type = je_balkfm_mon_nationalism
+		add_contextless_journal_entry = je_balkfm_mon_nationalism
+		add_modifier = modifier_balkfm_cultural_schism
+		if = {
+			limit = {
+				exists = c:SER
+			}
+			create_diplomatic_catalyst = {
+				type = catalyst_event_negative
+				target = c:SER
+			}
+			change_relations = {
+				country = c:SER
+				value = -25
+			}
+			c:SER ?= {
+				trigger_event = #TODO
+			}
 		}
-		show_as_tooltip = {
-			add_modifier = modifier_balkfm_cultural_schism
+	}
+}
+
+balkfm_mon_patronize_writers_button = {
+	name = balkfm_mon_patronize_writers_name
+	desc = balkfm_mon_patronize_writers_desc
+	
+	visible = {
+		NOT = {
+			has_variable = balkfm_mon_patronized_writers
+		}
+	}
+	possible = {
+		capital = {
+			any_scope_building = {
+				is_building_type = building_university
+			}
+		}
+	}
+	effect = {
+		set_variable = balkfm_mon_patronized_writers
+		
+	}
+	ai_chance = {
+		value = 10
+		if = {
+			limit = {
+				net_total_income < money_amount_multiplier_very_small
+			}
+			add = -100
+		}
+	}
+}
+
+balkfm_mon_compile_writings_button = {
+	name = balkfm_mon_compile_writings_name
+	desc = balkfm_mon_compile_writings_desc
+	
+	visible = {
+		NOT = {
+			has_variable = balkfm_mon_compiled_epic_writings
+		}
+	}
+	possible = {
+		capital = {
+			any_scope_building = {
+				is_building_type = building_paper_mill
+				occupancy > 0.95
+				weekly_profit > 0
+			}
+		}
+	}
+	effect = {
+	}
+	ai_chance = {
+		value = 10
+		if = {
+			limit = {
+				net_total_income < money_amount_multiplier_very_small
+			}
+			add = -100
 		}
 	}
 }
