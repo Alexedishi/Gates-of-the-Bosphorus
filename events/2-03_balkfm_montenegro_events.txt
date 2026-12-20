@@ -1174,10 +1174,14 @@ balkfm_montenegro.100 = {
 }
 
 ## Montenegrin Nationalism Events ##
+
+# The Spirit of the Black Mountain
 balkfm_montenegro.200 = {
-	# The Montenegrin Identity
 	type = country_event
 	placement = root
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	duration = 3
+	dlc = dlc_grefm
 
 	title = balkfm_montenegro.200.t
 	desc = balkfm_montenegro.200.d
@@ -1186,39 +1190,33 @@ balkfm_montenegro.200 = {
 	event_image = {
 		video = "unspecific_ruler_speaking_to_people"
 	}
-
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
-
 	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-
-	duration = 3
-
-	dlc = dlc_grefm
-
+	
 	trigger = {
-		# triggered by balkfm_yugoslavia.012
+		# triggered by balkfm_montnegrin_identity_button
 	}
 
 	option = {
 		name = balkfm_montenegro.200.a
 		default_option = yes
-		add_journal_entry = {
-			type = je_balkfm_mon_nationalism
+		show_as_tooltip = {
+			add_contextless_journal_entry = je_balkfm_mon_nationalism
+			add_modifier = modifier_balkfm_cultural_schism
 		}
 	}
-
 }
 
-balkfm_montenegro.209 = {
+# The Serbs of the Black Mountain
+balkfm_montenegro.201 = {
 	type = country_event
-	placement = root
-	icon = "gfx/interface/icons/event_icons/event_montenegro.dds"
+	placement = scope:montenegro_scope
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
 	duration = 3
 	dlc = dlc_grefm
 	
-	title = balkfm_montenegro.209.t
-	desc = balkfm_montenegro.209.d
-	flavor = balkfm_montenegro.209.f
+	title = balkfm_montenegro.201.t
+	desc = balkfm_montenegro.201.d
+	flavor = balkfm_montenegro.201.f
 	
 	event_image = {
 		video = "ip3_agitator_reading_manifesto"
@@ -1226,10 +1224,61 @@ balkfm_montenegro.209 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	
 	trigger = {
+		# triggered by balkfm_montnegrin_identity_button
+	}
+	
+	cancellation_trigger = {
+		NOT = {
+			exists = c:MON
+		}
+	}
+	
+	immediate = {
+		c:MON ?= {
+			save_scope_as = montenegro_scope
+		}
 	}
 	
 	option = {
-		name = balkfm_montenegro.209.a
+		name = balkfm_montenegro.201.a
+		default_option = yes
+		show_as_tooltip = {
+			add_contextless_journal_entry = je_balkfm_mon_nationalism
+			c:MON ?= {
+				add_modifier = modifier_balkfm_cultural_schism
+			}
+		}
+	}
+}
+
+balkfm_montenegro.203 = {
+	type = country_event
+	placement = root
+	icon = "gfx/interface/icons/event_icons/event_montenegro.dds"
+	duration = 3
+	dlc = dlc_grefm
+	
+	title = balkfm_montenegro.203.t
+	desc = balkfm_montenegro.203.d
+	flavor = balkfm_montenegro.203.f
+	
+	event_image = {
+		video = "ip3_agitator_reading_manifesto"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	
+	trigger = {
+		# triggered by je_balkfm_mon_nationalism
+	}
+	
+	cancellation_trigger = {
+		NOT = {
+			c:MON ?= this
+		}
+	}
+	
+	option = {
+		name = balkfm_montenegro.203.a
 		default_option = yes
 		remove_primary_culture = cu:serb
 		add_primary_culture = cu:montenegrin
@@ -1237,7 +1286,7 @@ balkfm_montenegro.209 = {
 			add_homeland = cu:montenegrin
 		}
 		custom_tooltip = {
-			text = je_balkfm_mon_nationalism_on_complete_1
+			text = je_balkfm_mon_nationalism_montenegrin_outcome_effect_1
 			s:STATE_MONTENEGRO.region_state:MON = {
 				every_scope_pop = {
 					limit = {
@@ -1251,7 +1300,7 @@ balkfm_montenegro.209 = {
 			}
 		}
 		custom_tooltip = {
-			text = je_balkfm_mon_nationalism_on_complete_2
+			text = je_balkfm_mon_nationalism_montenegrin_outcome_effect_2
 			s:STATE_MONTENEGRO.region_state:MON = {
 				add_radicals_in_state = {
 					culture = cu:serb
