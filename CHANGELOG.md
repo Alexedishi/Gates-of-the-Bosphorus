@@ -1,6 +1,6 @@
 ﻿## GATES OF THE BOSPHORUS CHANGELOG
 
-#### Mod Version: 4.2.13
+#### Mod Version: 4.4.0
 #### Game Version: 1.15.3
 #### Author: Alexedishi
 
@@ -8,7 +8,7 @@
 
 | GotB Release | Victoria 3 Version |
 |--------------|--------------------|
-| 4.2.13| 1.15.3|
+| 4.4.0| 1.15.3|
 | 4.1.1 | 1.13.11/1.14.2|
 | 3.3.7  | 1.10.6/1.11.1|
 | 3.2.8  | 1.9.8|
@@ -19,12 +19,12 @@
 
 
 ## Patch Notes
-### Update 4.2.13
-Fixes:
-- Hid balkfm_montnegrin_identity_button; this isn't ready yet
+##Update 4.4.0
+New Additions:
+- Complete rework of the "The Spirit of the Black Mountain" journal
 
 
-### Update 4.2.12
+### Update 4.3.0
 New Additions:
 - Complete rework of the "Pirates of the Adriatic" journal with a custom widget, new mechanics, and more events
 - Several new Adriatic Piracy events for all involved countries
@@ -36,6 +36,7 @@ Balance:
 Fixes:
 - Unwrapped all instances of custom_description in Piracy Expedition events (parameters currently break its functionality)
 - Fixed more terrible trigger nonsense causing Otto to get immediately yeeted out of Greece
+- Hid balkfm_montnegrin_identity_button; this isn't ready yet
 
 
 ### Update 4.2.11
