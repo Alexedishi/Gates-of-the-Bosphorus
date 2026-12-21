@@ -1,11 +1,35 @@
-﻿eqfm_initialize_adriatic_journal_effect = {
-	scope:journal_entry = {
-		save_scope_as = je_eqfm_pirates_of_the_adriatic
+﻿eqfm_initialize_pirates_variables_effect = {
+	set_variable = {
+		name = eqfm_adriatic_states_var
+		value = eqfm_adriatic_states_value
 	}
-	set_global_variable = {
-		name = je_eqfm_pirates_of_the_adriatic
-		value = scope:je_eqfm_pirates_of_the_adriatic
+	set_variable = {
+		name = eqfm_adriatic_impact_var
+		value = eqfm_adriatic_piracy_impact_value
 	}
+	set_variable = {
+		name = eqfm_adriatic_contribution_var
+		value = 0
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_presence_var
+		value = 0
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_presence_progress_var
+		value = 0
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_organization_var
+		value = 100
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_organization_progress_var
+		value = 0
+	}
+}
+
+eqfm_unleash_jack_sparrow_effect = {
 	c:TUR ?= {
 		create_character = {
 			template = eqfm_jack_sparrow
@@ -13,10 +37,6 @@
 			last_name = Bey
 			on_created = {
 				place_character_in_void = 300
-				set_variable = {
-					name = com_opinion
-					value = flag:eqfm_jack_sparrow_opinion_1
-				}
 			}
 		}
 	}
@@ -26,176 +46,94 @@
 		}
 		save_scope_as = eqfm_jack_sparrow_scope
 	}
-	global_var:je_eqfm_pirates_of_the_adriatic = {
+	scope:journal_entry = {
 		set_variable = {
 			name = eqfm_jack_sparrow_var
 			value = scope:eqfm_jack_sparrow_scope
-		}
-		add_to_variable_list = {
-			name = com_journal_characters
-			target = scope:eqfm_jack_sparrow_scope
 		}
 		set_variable = {
 			name = eqfm_pirates_var
 			value = 0
 		}
-	}
-}
-
-eqfm_update_adriatic_journal_variables_effect = {
-	## Step 1, Check for pirate leader
-	if = {
-		limit = {
-			any_character_in_void = {
-				has_template = eqfm_jack_sparrow
-			}
-		}
-		random_character_in_void = {
-			limit = {
-				has_template = eqfm_jack_sparrow
-			}
-			save_scope_as = eqfm_jack_sparrow_scope
-		}
-	}
-	else = {
-		random_country = {
-			limit = {
-				is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
-			}
-			create_character = {
-				template = eqfm_jack_sparrow
-				on_created = {
-					place_character_in_void = 300
-				}
-			}
-		}
-		random_character_in_void = {
-			limit = {
-				has_template = eqfm_jack_sparrow
-			}
-			save_scope_as = eqfm_jack_sparrow_scope
-		}
-		every_country = {
-			limit = {
-				is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
-			}
-			post_notification = eqfm_jack_sparrow_reincarnated
-		}
-	}
-	
-	## Step 2, Update Lists and progress bars
-	global_var:je_eqfm_pirates_of_the_adriatic = {
 		set_variable = {
-			name = eqfm_jack_sparrow_var
-			value = scope:eqfm_jack_sparrow_scope
+			name = eqfm_pirates_progress_var
+			value = 0
 		}
-		clear_variable_list = com_journal_characters
-		add_to_variable_list = {
-			name = com_journal_characters
-			target = scope:eqfm_jack_sparrow_scope
+		com_set_situation_illustration_background_effect = {
+			texture = gbbf_situation_background_adriatic
 		}
-		set_bar_progress = {
-			name = eqfm_jack_sparrow_progress_bar
-			value = var:eqfm_pirates_var
-		}
-	}
-	scope:eqfm_jack_sparrow_scope ?= {
-		set_variable = {
-			name = com_opinion
-			value = flag:eqfm_jack_sparrow_opinion_1
+		com_set_situation_left_character = {
+			character = scope:eqfm_jack_sparrow_scope
 		}
 	}
 }
 
-eqfm_validate_adriatic_journal_involvement = {
-	every_country = {
+eqfm_validate_adriatic_journal_involvement_effect = {
+	every_scope_je_involved = {
 		limit = {
-			OR = {
-				is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
+			NOT = {
 				any_scope_state = {
-					is_in_geographic_region = geographic_region_adriatic_sea
+					eqfm_state_is_eligible_for_adriatic_piracy = yes
 				}
 			}
 		}
-		if = {
-			limit = {
-				is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
-				NOT = {
-					any_scope_state = {
-						is_in_geographic_region = geographic_region_adriatic_sea
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			remove_involved_country = prev
+		}
+	}
+	every_state_in_adriatic_sea = {
+		limit = {
+			is_coastal = yes # Goddammit Montenegro
+		}
+		owner = {
+			if = {
+				limit = {
+					NOT = {
+						is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
 					}
 				}
-			}
-			global_var:je_eqfm_pirates_of_the_adriatic = {
-				remove_involved_country = prev
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
+				global_var:je_eqfm_pirates_of_the_adriatic = {
+					add_involved_country = prev
 				}
-				any_scope_state = {
-					is_in_geographic_region = geographic_region_adriatic_sea
-				}
-			}
-			global_var:je_eqfm_pirates_of_the_adriatic = {
-				add_involved_country = prev
 			}
 		}
 	}
 }
 
-eqfm_update_adriatic_expedition_variables_effect = {
-	## Step 1, Check for Expedition variables
+## FIRE THIS FROM THE JOURNAL_ENTRY SCOPE
+eqfm_update_adriatic_situation_variables_effect = {
+	## Step 1, Check for pirate leader; recapture/regen as needed
+	eqfm_check_jack_sparrow_effect = yes
+	
+	# Step 2, Update variable maps
+	every_scope_je_involved = {
+		eqfm_calculate_local_adriatic_variables_effect = yes
+	}
+	
+	# Step 3, Calculate the progress variable
+	set_variable = {
+		name = eqfm_pirates_progress_var
+		value = eqfm_pirates_progress_value
+	}
+	com_change_and_clamp_variable = {
+		name = eqfm_pirates_var
+		value = var:eqfm_pirates_progress_var
+		max = eqfm_pirates_max_value
+		min = 0
+	}
+}
+
+eqfm_calculate_local_adriatic_variables_effect = {
+	# Step 1, Check for Expedition
 	if = {
 		limit = {
 			eqfm_has_adriatic_expedition_trigger = yes
-			NOT = {
-				has_variable = eqfm_adriatic_expedition_transit_var
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_variable = eqfm_adriatic_expedition_progress_var
-				}
-			}
-			set_variable = {
-				name = eqfm_adriatic_expedition_progress_var
-				value = 0
-			}
-		}
-		if = {
-			limit = {
-				NOT = {
-					has_variable = eqfm_adriatic_expedition_peril_var
-				}
-			}
-			set_variable = {
-				name = eqfm_adriatic_expedition_peril_var
-				value = 0
-			}
-		}
-	}
-	
-	## Step 2, Check for Expedition Leader
-	if = {
-		limit = {
-			any_scope_character = {
-				has_modifier = modifier_eqfm_leading_adriatic_expedition
-			}
 		}
 		random_scope_character = {
 			limit = {
 				has_modifier = modifier_eqfm_leading_adriatic_expedition
 			}
 			save_scope_as = eqfm_cutler_beckett_scope
-		}
-	}
-	if = {
-		limit = {
-			exists = scope:eqfm_cutler_beckett_scope
 		}
 		set_variable = {
 			name = eqfm_cutler_beckett_var
@@ -206,137 +144,416 @@ eqfm_update_adriatic_expedition_variables_effect = {
 		remove_variable = eqfm_cutler_beckett_var
 	}
 	
-	## Step 3, Update Lists and progress bars
-	scope:journal_entry = {
+	# Step 2, Update Tracking Variables
+	set_variable = {
+		name = eqfm_adriatic_states_var
+		value = eqfm_adriatic_states_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_impact_var
+		value = eqfm_adriatic_piracy_impact_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_presence_progress_var
+		value = eqfm_adriatic_expedition_presence_progress_value
+	}
+	set_variable = {
+		name = eqfm_adriatic_expedition_organization_progress_var
+		value = eqfm_adriatic_expedition_organization_progress_value
+	}
+}
+
+eqfm_advance_adriatic_expedition_variables_effect = {
+	com_change_variable = {
+		name = eqfm_adriatic_contribution_var
+		value = var:eqfm_adriatic_impact_var
+	}
+	com_change_and_clamp_variable = {
+		name = eqfm_adriatic_expedition_presence_var
+		value = eqfm_adriatic_expedition_presence_progress_value
+		max = 100
+		min = eqfm_adriatic_expedition_presence_base_value
+	}
+	com_change_and_clamp_variable = {
+		name = eqfm_adriatic_expedition_organization_var
+		value = eqfm_adriatic_expedition_organization_progress_value
+		max = 100
+		min = 0
+	}
+}
+
+eqfm_check_jack_sparrow_effect = {
+	global_var:je_eqfm_pirates_of_the_adriatic = {
+		remove_variable = eqfm_jack_sparrow_var
 		if = {
 			limit = {
-				exists = scope:eqfm_cutler_beckett_scope
-			}
-			add_to_variable_list = {
-				name = com_journal_characters
-				target = scope:eqfm_cutler_beckett_scope
-			}
-			scope:eqfm_cutler_beckett_scope ?= {
-				set_variable = {
-					name = com_opinion
-					value = flag:eqfm_cutler_beckett_opinion
+				any_character_in_void = {
+					has_template = eqfm_jack_sparrow
 				}
 			}
-			if = {
+			random_character_in_void = {
 				limit = {
-					owner = {
-						has_variable = eqfm_adriatic_expedition_progress_var
+					has_template = eqfm_jack_sparrow
+				}
+				save_scope_as = eqfm_jack_sparrow_scope
+			}
+		}
+		else = {
+			random_country = {
+				limit = {
+					is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
+				}
+				create_character = {
+					template = eqfm_jack_sparrow
+					on_created = {
+						place_character_in_void = 300
 					}
 				}
-				set_bar_progress = {
-					name = eqfm_cutler_beckett_progress_bar
-					value = owner.var:eqfm_adriatic_expedition_progress_var
-				}
 			}
-			if = {
+			random_character_in_void = {
 				limit = {
-					owner = {
-						has_variable = eqfm_adriatic_expedition_peril_var
-					}
+					has_template = eqfm_jack_sparrow
 				}
-				set_bar_progress = {
-					name = eqfm_cutler_beckett_peril_bar
-					value = owner.var:eqfm_adriatic_expedition_peril_var
-				}
+				save_scope_as = eqfm_jack_sparrow_scope
 			}
+			every_country = {
+				limit = {
+					is_involved_in_journal_entry = je_eqfm_pirates_of_the_adriatic
+				}
+				post_notification = eqfm_jack_sparrow_reincarnated
+			}
+		}
+		set_variable = {
+			name = eqfm_jack_sparrow_var
+			value = scope:eqfm_jack_sparrow_scope
+		}
+		set_variable = {
+			name = eqfm_jack_sparrow_var
+			value = scope:eqfm_jack_sparrow_scope
 		}
 	}
 }
 
-eqfm_adriatic_expedition_scopes_effect = {
-	random_character_in_void = {
-		limit = {
-			has_template = eqfm_jack_sparrow
+eqfm_adriatic_piracy_event_cooldown_effect = {
+	set_variable = {
+		name = eqfm_adriatic_piracy_cooldown_var
+		days = { 90 120 }
+	}
+}
+
+eqfm_adriatic_expedition_event_cooldown_effect = {
+	set_variable = {
+		name = eqfm_adriatic_expedition_cooldown_var
+		days = { 45 70 }
+	}
+}
+
+eqfm_adriatic_expedition_chase_event_cooldown_effect = {
+	set_variable = {
+		name = eqfm_adriatic_expedition_cooldown_var
+		days = 45
+	}
+}
+
+eqfm_adriatic_expedition_major_event_cooldown_effect = {
+	set_variable = {
+		name = eqfm_adriatic_expedition_cooldown_var
+		days = { 120 240 }
+	}
+}
+
+
+####---------- Adriatic Expedition Effects ----------####
+eqfm_deploy_adriatic_expedition_effect = {
+	save_scope_as = eqfm_cutler_beckett_scope
+	set_character_busy_and_immortal = yes
+	add_modifier = modifier_eqfm_leading_adriatic_expedition
+	root = {
+		eqfm_calculate_local_adriatic_variables_effect = yes
+		set_variable = {
+			name = eqfm_adriatic_expedition_organization_var
+			value = 80 # Easy starting value
 		}
+		set_variable = {
+			name = eqfm_adriatic_expedition_transit_var
+			months = 6
+		}
+		set_variable = {
+			name = eqfm_cutler_beckett_var
+			value = scope:eqfm_cutler_beckett_scope
+		}
+		random_scope_state = {
+			limit = {
+				eqfm_state_is_eligible_for_adriatic_piracy = yes
+			}
+			create_building = {
+				building = gbbf_building_adriatic_expedition
+				add_ownership = {
+					country = {
+						country = root
+						levels = 1
+					}
+				}
+				reserves = 1
+				activate_production_methods = {
+					pm_adriatic_expedition_base
+					pm_adriatic_expedition_transport_clippers
+				}
+			}
+		}
+		random_scope_building = {
+			limit = {
+				is_building_type = gbbf_building_adriatic_expedition
+			}
+			save_scope_as = eqfm_adriatic_expedition_hub_scope
+		}
+		set_variable = {
+			name = eqfm_adriatic_expedition_hub_var
+			value = scope:eqfm_adriatic_expedition_hub_scope
+		}
+		trigger_event = {
+			id = eqfm_pirates.003
+			days = { 15 45 }
+		}
+		eqfm_adriatic_expedition_major_event_cooldown_effect = yes
+	}
+}
+
+eqfm_save_adriatic_event_scopes_effect = {
+	# This effect attempts to provide as many scopes as possible in one go; keep triggers inexpensive here pls
+	eqfm_check_jack_sparrow_effect = yes
+	global_var:je_eqfm_pirates_of_the_adriatic.var:eqfm_jack_sparrow_var = {
 		save_scope_as = eqfm_jack_sparrow_scope
 	}
-	random_scope_character = {
-		limit = {
-			has_modifier = modifier_eqfm_leading_adriatic_expedition
-		}
+	var:eqfm_cutler_beckett_var ?= {
 		save_scope_as = eqfm_cutler_beckett_scope
 	}
+	random_scope_state = {
+		limit = {
+			is_in_geographic_region = geographic_region_adriatic_sea
+			is_coastal = yes
+		}
+		save_scope_as = eqfm_piracy_state_scope
+	}
+#	random_scope_admiral = {
+#		limit = {
+#			commander_military_formation = {
+#				has_naval_mission_in_region = {
+#					type = naval_mission_type_hunt_pirates
+#					region = sr:region_adriatic_sea
+#				}
+#			}
+#		}
+#		save_scope_as = eqfm_adriatic_admiral_scope
+#	}
 }
 
-eqfm_clear_adriatic_expedition_variables_effect = {
-	eqfm_clear_expedition_variables_effect = {
-		type = adriatic
-	}
-	remove_variable = eqfm_piracy_chase_var
-	remove_variable = eqfm_cutler_beckett_var
-}
-
-eqfm_clear_adriatic_expedition_effect = {
-	eqfm_clear_expedition_modifiers_effect = {
-		type = adriatic
-	}
-	eqfm_clear_adriatic_expedition_variables_effect = yes
-}
-
-eqfm_complete_adriatic_expedition_effect = {
-	eqfm_adriatic_expedition_scopes_effect = yes
-	eqfm_clear_adriatic_expedition_effect = yes
-	scope:eqfm_cutler_beckett_scope ?= {
-		add_modifier = {
-			name = modifier_eqfm_completed_adriatic_expedition
-			months = gbbf_long_modifier_time
-		}
-	}
-	custom_tooltip = {
-		text = eqfm_piracy_advance_1
-		global_var:je_eqfm_pirates_of_the_adriatic = {
-			change_variable = {
-				name = eqfm_pirates_var
-				add = 1
-			}
-			set_bar_progress = {
-				name = eqfm_jack_sparrow_progress_bar
-				value = var:eqfm_pirates_var
-			}
-		}
-		set_variable = eqfm_completed_pirate_expedition
-		hidden_effect = {
-			if = {
-				limit = {
-					global_var:je_eqfm_pirates_of_the_adriatic.var:eqfm_pirates_var >= 4
-				}
-				set_variable = eqfm_jack_sparrow_captor
-				trigger_event = {
-					id = eqfm_pirates.008
-					popup = yes
-				}
-			}
-		}
-	}
-	eqfm_update_expedition_costs_effect = yes
+eqfm_update_adriatic_expedition_cost_effect = {
+	# TODO
 }
 
 eqfm_fail_adriatic_expedition_effect = {
-	eqfm_adriatic_expedition_scopes_effect = yes
-	eqfm_clear_adriatic_expedition_effect = yes
-	scope:eqfm_cutler_beckett_scope ?= {
-		add_modifier = {
-			name = modifier_eqfm_failed_adriatic_expedition_character
-			months = gbbf_long_modifier_time
+	custom_tooltip = {
+		text = eqfm_cancel_adriatic_expedition_effect_1
+		set_variable = {
+			name = eqfm_adriatic_expedition_transit_var
+			months = 6
+		}
+		remove_variable = eqfm_piracy_chase_var
+		set_variable = {
+			name = eqfm_adriatic_expedition_organization_var
+			value = 100
 		}
 	}
-	add_modifier = {
-		name = modifier_eqfm_failed_adriatic_expedition_country
-		months = gbbf_short_modifier_time
+	var:eqfm_cutler_beckett_var = {
+		add_modifier = modifier_eqfm_failed_adriatic_expedition_character
 	}
-	eqfm_update_expedition_costs_effect = yes
+	custom_tooltip = {
+		text = eqfm_cancel_adriatic_expedition_effect_2
+		trigger_event = {
+			id = eqfm_pirates.005
+		}
+	}
+	every_scope_state = {
+		limit = {
+			has_building = gbbf_building_adriatic_expedition
+		}
+		remove_building = gbbf_building_adriatic_expedition
+	}
+	remove_variable = eqfm_adriatic_expedition_hub_var
 }
 
 eqfm_cancel_adriatic_expedition_effect = {
-	eqfm_clear_adriatic_expedition_effect = yes
-	add_modifier = {
-		name = modifier_eqfm_cancelled_adriatic_expedition
-		months = gbbf_short_modifier_time
+	custom_tooltip = {
+		text = eqfm_cancel_adriatic_expedition_effect_1
+		set_variable = {
+			name = eqfm_adriatic_expedition_transit_var
+			months = 6
+		}
+		remove_variable = eqfm_piracy_chase_var
+		set_variable = {
+			name = eqfm_adriatic_expedition_organization_var
+			value = 100
+		}
 	}
-	eqfm_update_expedition_costs_effect = yes
+	custom_tooltip = {
+		text = eqfm_cancel_adriatic_expedition_effect_2
+		trigger_event = {
+			id = eqfm_pirates.005
+		}
+	}
+	every_scope_state = {
+		limit = {
+			has_building = gbbf_building_adriatic_expedition
+		}
+		remove_building = gbbf_building_adriatic_expedition
+	}
+	remove_variable = eqfm_adriatic_expedition_hub_var
+}
+
+eqfm_clear_adriatic_expedition_effect = {
+	hidden_effect = {
+		var:eqfm_cutler_beckett_var ?= {
+			remove_modifier = modifier_eqfm_leading_adriatic_expedition
+		}
+		remove_variable = eqfm_cutler_beckett_var
+		remove_variable = eqfm_adriatic_expedition_var
+		remove_variable = eqfm_adriatic_expedition_transit_var
+		remove_variable = eqfm_piracy_chase_var
+		set_variable = {
+			name = eqfm_adriatic_expedition_organization_var
+			value = 100
+		}
+	}
+	every_scope_state = {
+		limit = {
+			has_building = gbbf_building_adriatic_expedition
+		}
+		remove_building = gbbf_building_adriatic_expedition
+	}
+	remove_variable = eqfm_adriatic_expedition_hub_var
+}
+
+eqfm_fail_piracy_chase_effect = {
+	custom_tooltip = {
+		text = eqfm_pirates_lost
+		remove_variable = eqfm_piracy_chase_var
+	}
+}
+
+eqfm_remove_expedition_modifiers_effect = {
+
+}
+
+
+####---------- Adriatic Situation Piracy, Progress, & Peril Effects ----------####
+eqfm_change_piracy_progress_effect = {
+	custom_description = {
+		text = eqfm_change_piracy_progress_effect
+		subject = this
+		value = $value$
+		global_var:je_eqfm_pirates_of_the_adriatic = {
+			com_change_and_clamp_variable = {
+				name = eqfm_pirates_var
+				value = $value$
+				max = eqfm_pirates_max_value
+				min = 0
+			}
+		}
+	}
+}
+
+eqfm_change_adriatic_expedition_presence_effect = {
+	if = {
+		limit = {
+			var:eqfm_adriatic_expedition_presence_var >= 100
+			$alt_value$ > 0
+		}
+		custom_description = {
+			text = eqfm_change_piracy_progress_effect
+			subject = this
+			value = $alt_value$
+			global_var:je_eqfm_pirates_of_the_adriatic = {
+				com_change_and_clamp_variable = {
+					name = eqfm_pirates_var
+					value = $alt_value$
+					max = eqfm_pirates_max_value
+					min = 0
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				AND = {
+					$value$ > 0
+					var:eqfm_adriatic_expedition_presence_var < 100
+				}
+				AND = {
+					$value$ < 0
+					var:eqfm_adriatic_expedition_presence_var > 0
+				}
+			}
+		}
+		custom_description = {
+			text = eqfm_change_adriatic_expedition_presence_effect
+			subject = this
+			value = $value$
+			com_change_and_clamp_variable = {
+				name = eqfm_adriatic_expedition_presence_var
+				value = $value$
+				max = 100
+				min = 0
+			}
+		}
+	}
+	else = {
+		custom_tooltip = eqfm_adriatic_expedition_presence_no_change
+	}
+}
+
+eqfm_change_adriatic_expedition_organization_effect = {
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					$value$ > 0
+					var:eqfm_adriatic_expedition_organization_var < 100
+				}
+				AND = {
+					$value$ < 0
+					var:eqfm_adriatic_expedition_organization_var > 0
+				}
+			}
+		}
+		custom_description = {
+			text = eqfm_change_adriatic_expedition_organization_effect
+			subject = this
+			value = $value$
+			com_change_and_clamp_variable = {
+				name = eqfm_adriatic_expedition_organization_var
+				value = $value$
+				max = 100
+				min = 0
+			}
+		}
+	}
+	else = {
+		custom_tooltip = eqfm_adriatic_expedition_peril_no_change
+	}
+}
+
+eqfm_change_piracy_chase_progress_effect = {
+	custom_description = {
+		text = eqfm_change_piracy_chase_progress_effect
+		subject = this
+		value = $value$
+		com_change_and_clamp_variable = {
+			name = eqfm_piracy_chase_var
+			value = $value$
+			max = 10
+			min = 0
+		}
+	}
 }
