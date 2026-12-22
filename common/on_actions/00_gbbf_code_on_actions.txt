@@ -217,84 +217,67 @@ gbbf_on_yug_formed = {
 ####---------- on_country_released ----------####
 on_country_released_as_independent = {
 	on_actions = {
-		balkfm_country_release_1
+		balkfm_on_bulgaria_released
 	}
 }
 
 on_country_released_as_own_subject = {
 	on_actions = {
-		balkfm_country_release_2
+		balkfm_on_bulgaria_released
 	}
 }
 
-balkfm_country_release_1 = {
-	# BUL keeps BUL_RUM if fully independent
+on_country_released_as_overlord_subject = {
+	on_actions = {
+		balkfm_on_bulgaria_released
+	}
+}
+
+balkfm_on_bulgaria_released = {
+	trigger = {
+		c:BUL ?= scope:target
+		NOT = { has_global_variable = balkfm_lion_awakened }
+	}
 	effect = {
-		if = {
-			limit = {
-				c:BUL ?= scope:target
-				NOT = { has_global_variable = balkfm_lion_awakened }
-			}
-			scope:target = {
-				balkfm_set_bulgarian_laws = yes
-				balkfm_create_bulgarian_characters = yes
-				trigger_event = balkfm_bulgaria.001
-			}
+		scope:target = {
+			balkfm_set_bulgarian_laws = yes
+			balkfm_create_bulgarian_characters = yes
+			trigger_event = balkfm_bulgaria.001
 		}
-	}
-}
-
-balkfm_country_release_2 = {
-	# Splits BUL and BUL_RUM if BUL is released as a subject
-	effect = {
 		if = {
+			# Creates BUL_RUM if BUL is released as a subject of TUR
 			limit = {
-				c:BUL ?= scope:target
-				NOT = { has_global_variable = balkfm_lion_awakened }
-			}
-			scope:target = {
-				balkfm_set_bulgarian_laws = yes
-				balkfm_create_bulgarian_characters = yes
-				trigger_event = balkfm_bulgaria.001
-			}
-			if = {
-				limit = {
-					c:TUR = {
-						owns_entire_state_region = STATE_NORTHERN_THRACE
-					}
+				exists = c:TUR
+				scope:target = {
+					is_subject_of = c:TUR
+					capital.state_region != s:STATE_NORTHERN_THRACE
 				}
-				create_country = {
-					tag = BUL_RUM
-					origin = this
-					state = s:STATE_NORTHERN_THRACE.region_state:TUR
-					on_created = {
-					}
-				}
-				c:TUR ?= {
-					create_diplomatic_pact = {
-						country = c:BUL_RUM
-						type = puppet
-					}
-				}
-			}
-			else_if = {
-				limit = {
+				OR = {
 					c:BUL = {
 						owns_entire_state_region = STATE_NORTHERN_THRACE
 					}
-				}
-				create_country = {
-					tag = BUL_RUM
-					origin = this
-					state = s:STATE_NORTHERN_THRACE.region_state:BUL
-					on_created = {
+					c:TUR ?= {
+						owns_entire_state_region = STATE_NORTHERN_THRACE
 					}
 				}
-				c:TUR ?= {
-					create_diplomatic_pact = {
-						country = c:BUL_RUM
-						type = puppet
-					}
+			}
+			s:STATE_NORTHERN_THRACE = {
+				random_scope_state = {
+					save_scope_as = eastern_rumelia_state_scope
+				}
+			}
+			create_country = {
+				tag = BUL_RUM
+				origin = c:TUR
+				state = scope:eastern_rumelia_state_scope
+				on_created = {
+					balkfm_set_up_rumelia = yes
+				}
+			}
+			c:TUR ?= {
+				create_diplomatic_pact = {
+					country = c:BUL_RUM
+					type = puppet
 				}
 			}
 		}
@@ -321,6 +304,7 @@ on_diplomatic_action_subject_increase_own_autonomy = {
 		balkfm_trs_protectorate_autonomy
 	}
 }
+
 
 balkfm_trs_protectorate_autonomy = {
 	trigger = {
