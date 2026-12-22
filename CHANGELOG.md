@@ -22,8 +22,15 @@
 
 ### Update 4.4.0
 New Additions:
-- Complete rework of the "The Spirit of the Black Mountain" journal
+- Complete rework of the "The Spirit of the Black Mountain" journal with support for the 1.13 culture mechanics and new events
+- Added on_action to set MON's primary cultures if "The Spirit of the Black Mountain" journal completed successfully
 - Added journal map modes to the Megali Idea and Byzantine Restoration journals
+
+Adjustments:
+- Merged and updated the two BUL release on_actions
+
+Fixes:
+- Linked effect balkfm_set_up_rumelia to BUL_RUM's on_created block
 
 
 ### Update 4.3.0
