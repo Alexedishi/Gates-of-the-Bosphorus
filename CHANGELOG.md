@@ -22,7 +22,7 @@
 
 ### Update 4.4.0
 New Additions:
-- Complete rework of the "The Spirit of the Black Mountain" journal with support for the 1.13 culture mechanics and new events
+- Complete rework of the "The Spirit of the Black Mountain" journal with support for the 1.13 culture mechanics and new events and scripted actions
 - Added on_action to set MON's primary cultures if "The Spirit of the Black Mountain" journal completed successfully
 - Added journal map modes to the Megali Idea and Byzantine Restoration journals
 
@@ -134,7 +134,7 @@ Fixes:
 Fixes:
 - Attached the Bulgarian culture to the YUG formation definition & removed balkfm_form_yugoslavia_button
 - Overrode the base game movement_yugoslav_national to handle YUG secessions; also added on_action to remove YUG primary cultures if it forms via secession
-- Journal je_balkfm_yugoslav_nationalism will not activate if YUG is in a diplo play
+- Journal je_balkfm_yugoslav_nationalism will not activate if YUG is in a diplomatic play
 
 
 ### Update 4.2.1
