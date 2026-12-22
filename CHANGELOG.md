@@ -31,6 +31,7 @@ Adjustments:
 
 Fixes:
 - Linked effect balkfm_set_up_rumelia to BUL_RUM's on_created block
+- Fixed montenegrin being left out of balkfm_balkans_native_trigger
 
 
 ### Update 4.3.0
