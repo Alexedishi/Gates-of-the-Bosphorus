@@ -19,9 +19,11 @@
 
 
 ## Patch Notes
-##Update 4.4.0
+
+### Update 4.4.0
 New Additions:
 - Complete rework of the "The Spirit of the Black Mountain" journal
+- Added journal map modes to the Megali Idea and Byzantine Restoration journals
 
 
 ### Update 4.3.0
