@@ -584,6 +584,9 @@ je_balkfm_mon_nationalism = {
 	scripted_progress_bar = balkfm_mon_identity_progressbar
 	
 	immediate = {
+		cu:montenegrin = {
+			set_fervor = 15
+		}
 		com_save_journal_to_global_variable = {
 			name = je_balkfm_mon_nationalism
 		}
@@ -643,17 +646,22 @@ je_balkfm_mon_nationalism = {
 			c:MON ?= {
 				trigger_event = balkfm_montenegro.202
 				remove_primary_culture = cu:serb
-				add_primary_culture = cu:montenegrin
+				remove_modifier = modifier_balkfm_cultural_schism
+				if = {
+					limit = {
+						NOT = {
+							country_has_primary_culture = cu:montenegrin
+						}
+					}
+					add_primary_culture = cu:montenegrin
+				}
 				custom_tooltip = {
 					text = je_balkfm_mon_nationalism_montenegrin_outcome_effect_1
-					s:STATE_MONTENEGRO.region_state:MON = {
-						every_scope_pop = {
-							limit = {
-								has_pop_culture = serb
-							}
-							change_pop_culture = {
-								target = cu:montenegrin
-								value = 0.9
+					s:STATE_MONTENEGRO = {
+						every_scope_state = {
+							add_radicals_in_state = {
+								culture = cu:serb
+								value = 1
 							}
 						}
 					}
@@ -698,6 +706,12 @@ je_balkfm_mon_nationalism = {
 		
 		trigger = {
 			OR = {
+				trigger_if = {
+					limit = {
+						has_global_variable = je_balkfm_mon_nationalism
+					}
+					cu:montenegrin.culture_current_fervor <= 0
+				}
 				custom_tooltip = {
 					text = je_balkfm_mon_nationalism_serb_outcome_trigger_1
 					NOT = {
@@ -738,6 +752,24 @@ je_balkfm_mon_nationalism = {
 		effect = {
 			c:MON ?= {
 				trigger_event = balkfm_montenegro.203
+				remove_primary_culture = cu:montenegrin
+				remove_modifier = modifier_balkfm_cultural_schism
+				add_modifier = {
+					name = modifier_balkfm_failed_cultural_schism
+					days = very_long_modifier_time
+					is_decaying = yes
+				}
+				custom_tooltip = {
+					text = je_balkfm_mon_nationalism_serb_outcome_effect
+					s:STATE_MONTENEGRO = {
+						every_scope_state = {
+							add_radicals_in_state = {
+								culture = cu:montenegrin
+								value = 1
+							}
+						}
+					}
+				}
 			}
 			c:SER ?= {
 				trigger_event = balkfm_montenegro.203
