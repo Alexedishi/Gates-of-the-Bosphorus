@@ -1536,7 +1536,6 @@ je_grefm_corinth_canal_survey = {
 }
 
 je_grefm_land_reclamation = {
-	# literally the vanilla reclamation event in a trench coat
 	group = je_group_technology
 	icon = "gfx/interface/icons/invention_icons/hydraulic_cranes.dds"
 	dlc = dlc_grefm
@@ -1549,10 +1548,8 @@ je_grefm_land_reclamation = {
 	should_be_pinned_by_default_uninvolved_or_context = yes
 	can_revolution_inherit = no
 	transferable = no
-
-	modifiers_while_active = {
-		modifier_grefm_reclaiming_land
-	}
+	
+	
 	
 	outcome = {
 		header = je_standard_completion_header
@@ -1565,25 +1562,18 @@ je_grefm_land_reclamation = {
 		trigger = {
 			custom_tooltip = {
 				text = je_grefm_land_reclamation_complete
-				s:STATE_ATTICA.var:grefm_lake_kopais_var >= 3
+				s:STATE_ATTICA.var:grefm_lake_kopais_var >= 100
 			}
 		}
 		effect = {
-			trigger_event = {
-				id = grefm_greece.114
-				days = 15
-			}
+			trigger_event = grefm_greece.114
 			s:STATE_ATTICA = {
+				every_scope_state = {
+					remove_building = gbbf_building_kopaida_drainage
+				}
 				remove_variable = grefm_lake_kopais_var
 				set_variable = grefm_lake_kopais_drained
-			}
-			if = {
-				limit = {
-					NOT = {
-						has_global_variable = grefm_gla_exposed
-					}
-				}
-				set_global_variable = grefm_gla_exposed
+				set_variable = grefm_gla_exposed
 			}
 		}
 	}
@@ -1597,43 +1587,53 @@ je_grefm_land_reclamation = {
 				owns_entire_state_region = STATE_ATTICA
 			}
 		}
-	}
-
-	on_monthly_pulse = {
 		effect = {
-			if = {
-				limit = {
-					NOT = {
-						has_global_variable = grefm_gla_exposed
-					}
-					s:STATE_ATTICA.var:grefm_lake_kopais_var ?= 2
+			s:STATE_ATTICA = {
+				every_scope_state = {
+					remove_building = gbbf_building_kopaida_drainage
 				}
-				set_global_variable = grefm_gla_exposed
-				every_country = {
-					limit = {
-						gbbf_country_has_greek_culture_trigger = yes
-					}
-					trigger_event = grefm_greece.115
-				}
+				remove_variable = grefm_lake_kopais_var
 			}
 		}
 	}
 
-	on_yearly_pulse = {
-		random_events = {
-			4 = 0
-			1 = grefm_greece.116
+	on_monthly_pulse = {
+		events = {
+			grefm_greece.116
 		}
-	}
-
-	status_desc = {
-		first_valid = {
-			triggered_desc = {
-				desc = je_grefm_land_reclamation_status
-				trigger = {
-					s:STATE_ATTICA = {
-						has_variable = grefm_lake_kopais_var
+		effect = {
+			s:STATE_ATTICA = {
+				random_scope_state = {
+					save_temporary_scope_value_as = {
+						name = grefm_lake_kopais_progress_value
+						value = modifier:state_gbbf_lake_drainage_add
 					}
+				}
+				com_change_and_clamp_variable = {
+					name = grefm_lake_kopais_var
+					value = scope:grefm_lake_kopais_progress_value
+					min = 0
+					max = 100
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_variable = grefm_gla_exposed
+						}
+						var:grefm_lake_kopais_var >= 50
+					}
+					set_variable = grefm_gla_exposed
+					random_scope_state = {
+						owner = {
+							trigger_event = grefm_greece.115
+						}
+					}
+				}
+			}
+			scope:journal_entry = {
+				set_bar_progress = {
+					name = je_grefm_land_reclamation_progressbar
+					value = s:STATE_ATTICA.var:grefm_lake_kopais_var
 				}
 			}
 		}

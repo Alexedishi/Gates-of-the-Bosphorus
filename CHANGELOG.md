@@ -22,6 +22,7 @@
 
 ### Update 4.4.0
 New Additions:
+- Complete rework of the "Reclaiming the Plain of Kopais" journal; this now uses a building and a custom modifier type to provide progress instead of a flat bureaucracy malus
 - Complete rework of the "The Spirit of the Black Mountain" journal with support for the 1.13 culture mechanics and new events and scripted actions
 - Added on_action to set MON's primary cultures if "The Spirit of the Black Mountain" journal completed successfully
 - Added journal map modes to the Megali Idea and Byzantine Restoration journals
