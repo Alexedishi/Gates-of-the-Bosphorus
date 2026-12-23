@@ -34,6 +34,7 @@ Adjustments:
 Fixes:
 - Linked effect balkfm_set_up_rumelia to BUL_RUM's on_created block
 - Fixed Montenegrin being left out of balkfm_balkans_native_trigger
+- Replaced placeholder building gfx for gbbf_building_adriatic_expedition with the intended icon
 
 
 ### Update 4.3.0
