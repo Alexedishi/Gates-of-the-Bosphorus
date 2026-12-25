@@ -26,6 +26,7 @@ New Additions:
 - Complete rework of the "The Spirit of the Black Mountain" journal with support for the 1.13 culture mechanics and new events and scripted actions
 - Added on_action to set MON's primary cultures if "The Spirit of the Black Mountain" journal completed successfully
 - Added journal map modes to the Megali Idea and Byzantine Restoration journals
+- Added event backgrounds courtest of AngelsArentReal
 
 Adjustments:
 - Merged and updated the two BUL release on_actions
