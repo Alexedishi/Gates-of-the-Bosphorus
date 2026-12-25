@@ -30,6 +30,7 @@ New Additions:
 Adjustments:
 - Merged and updated the two BUL release on_actions
 - je_balkfm_national_awakening will only activate for MON if it has Montenegrin as a primary culture
+- Improved tooltips explaining when the Montenegrin and Bulgarian cultures are valid for Yugoslavism
 
 Fixes:
 - Linked effect balkfm_set_up_rumelia to BUL_RUM's on_created block
