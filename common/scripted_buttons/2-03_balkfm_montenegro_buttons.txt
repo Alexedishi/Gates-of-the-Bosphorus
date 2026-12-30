@@ -1,6 +1,6 @@
 ﻿balkfm_visit_tsar_button = {
-	name = "balkfm_visit_tsar_name"
-	desc = "balkfm_visit_tsar_desc"
+	name = balkfm_visit_tsar_name
+	desc = balkfm_visit_tsar_desc
 	
 	visible = {
 		NOT = {
@@ -11,29 +11,25 @@
 			has_template = balkfm_petrovic_petar
 		}
 	}
-	
 	possible = {
 		c:RUS ?= {
 			relations:root >= relations_threshold:cordial
 		}
 	}
-	
 	effect = {
 		trigger_event = balkfm_montenegro.005
 		set_variable = balkfm_visited_tsar
 	}
-	
 }
 
 REPLACE:je_montenegrin_visit_moscow = {
 	# Overriding IP3 entry for visibility
-	name = "je_montenegrin_visit_moscow"
-	desc = "je_montenegrin_visit_moscow_desc"
+	name = je_montenegrin_visit_moscow
+	desc = je_montenegrin_visit_moscow_desc
 
 	visible = {
 		has_dlc_feature = ip3_content # National Awakening
 	}
-
 	possible = {
 		custom_tooltip = {
 			text = mon_visiting_moscow_tt
@@ -52,7 +48,6 @@ REPLACE:je_montenegrin_visit_moscow = {
 			}
 		}
 	}
-
 	effect = {
 		add_modifier = {
 			name = modifier_mon_no_passing_laws
@@ -74,8 +69,8 @@ REPLACE:je_montenegrin_visit_moscow = {
 }
 
 REPLACE:je_montenegrin_make_saint = {
-	name = "je_montenegrin_make_saint"
-	desc = "je_montenegrin_make_saint_desc"
+	name = je_montenegrin_make_saint
+	desc = je_montenegrin_make_saint_desc
 	
 	visible = {
 		NOT = {
@@ -110,6 +105,7 @@ REPLACE:je_montenegrin_make_saint = {
 			popup = yes
 		}
 	}
+	
 	ai_chance = {
 		value = -3 # Token amount to make Montenegro wait a bit before doing this
 		add = {
@@ -120,8 +116,8 @@ REPLACE:je_montenegrin_make_saint = {
 }
 
 balkfm_mon_principality_button = {
-	name = "balkfm_mon_principality_name"
-	desc = "balkfm_mon_principality_desc"
+	name = balkfm_mon_principality_name
+	desc = balkfm_mon_principality_desc
 	
 	visible = {
 		NOR = {
@@ -129,7 +125,6 @@ balkfm_mon_principality_button = {
 			has_modifier = modifier_balkfm_declared_kingdom
 		}
 	}
-	
 	possible = {
 		NOT = {
 			has_law_or_variant = law_type:law_theocracy
@@ -147,7 +142,6 @@ balkfm_mon_principality_button = {
 		is_diplomatic_play_committed_participant = no
 		is_at_war = no
 	}
-	
 	effect = {
 		add_modifier = modifier_balkfm_declared_principality
 	}
@@ -158,8 +152,8 @@ balkfm_mon_principality_button = {
 }
 
 balkfm_mon_kingdom_button = {
-	name = "balkfm_mon_kingdom_name"
-	desc = "balkfm_mon_kingdom_desc"
+	name = balkfm_mon_kingdom_name
+	desc = balkfm_mon_kingdom_desc
 	
 	visible = {
 		has_modifier = modifier_balkfm_declared_principality
@@ -167,7 +161,6 @@ balkfm_mon_kingdom_button = {
 			has_modifier = modifier_balkfm_declared_kingdom
 		}
 	}
-	
 	possible = {
 		OR = {
 			has_law_or_variant = law_type:law_monarchy
@@ -182,7 +175,6 @@ balkfm_mon_kingdom_button = {
 		is_diplomatic_play_committed_participant = no
 		is_at_war = no
 	}
-	
 	effect = {
 		remove_modifier = modifier_balkfm_declared_principality
 		add_modifier = modifier_balkfm_declared_kingdom
@@ -193,43 +185,209 @@ balkfm_mon_kingdom_button = {
 	}
 }
 
-balkfm_montnegrin_identity_button = {
-	name = "balkfm_montnegrin_identity_name"
-	desc = "balkfm_montnegrin_identity_desc"
+balkfm_montenegrin_identity_button = {
+	name = balkfm_montenegrin_identity_name
+	desc = balkfm_montenegrin_identity_desc
 	
 	visible = {
-		always = no # TODO
-	}
-	selected = {
-		has_modifier = modifier_balkfm_cultural_schism
+		has_dlc_feature = ip3_content
+		c:MON ?= this
+		NOT = {
+			has_global_variable = balkfm_attempted_montenegrin_schism
+		}
 	}
 	possible = {
-		trigger_if = {
-			limit = {
-				NOT = {
-					has_modifier = modifier_balkfm_cultural_schism
-				}
+		has_technology_researched = nationalism
+		has_institution = institution_schools
+		literacy_rate > 0.33
+		custom_tooltip = {
+			text = balkfm_montenegrin_identity_possible_1
+			NOR = {
+				has_variable = balkfm_serbenegrotron_var
+				has_variable = serbian_montenegro
 			}
-			institution_investment_level = {
-				institution = institution_schools
-				value >= 4
-			}
-			literacy_rate >= 0.5
-			is_subject = no
 		}
-		trigger_else = {
-			always = yes
+		custom_tooltip = {
+			text = balkfm_montenegrin_identity_possible_2
+			capital ?= {
+				state_region = s:STATE_MONTENEGRO
+			}
 		}
 	}
 	effect = {
+		add_contextless_journal_entry = je_balkfm_mon_nationalism
+		add_primary_culture = cu:montenegrin
+		start_national_awakening = {
+			culture = cu:montenegrin
+			months = 120
+			state_region = capital.state_region
+		}
+		add_modifier = modifier_balkfm_cultural_schism
+		trigger_event = balkfm_montenegro.200
 		if = {
 			limit = {
-				has_modifier = modifier_balkfm_cultural_schism
+				exists = c:SER
 			}
-			remove_modifier = modifier_balkfm_cultural_schism
+			create_diplomatic_catalyst = {
+				type = catalyst_event_negative
+				target = c:SER
+			}
+			change_relations = {
+				country = c:SER
+				value = -25
+			}
+			c:SER ?= {
+				trigger_event = balkfm_montenegro.201
+			}
 		}
-		else = {
-			add_modifier = modifier_balkfm_cultural_schism
+		custom_tooltip = {
+			text = balkfm_montenegrin_identity_effect
+			every_scope_pop = {
+				limit = {
+					has_pop_culture = serb
+				}
+				change_pop_culture = {
+					target = cu:montenegrin
+					value = 0.05
+				}
+			}
 		}
+		set_global_variable = balkfm_attempted_montenegrin_schism
+	}
+}
+
+balkfm_mon_patronize_writers_button = {
+	name = balkfm_mon_patronize_writers_name
+	desc = balkfm_mon_patronize_writers_desc
+	
+	visible = {
+		NOT = {
+			has_variable = balkfm_mon_patronized_writers
+		}
+	}
+	possible = {
+		capital = {
+			any_scope_building = {
+				is_building_type = building_university
+			}
+		}
+	}
+	effect = {
+		set_variable = balkfm_mon_patronized_writers
+		add_modifier = {
+			name = modifier_balkfm_patronizing_writers
+			days = normal_modifier_time
+			multiplier = money_amount_multiplier_very_small
+		}
+		add_fervor_target_modifier = { 
+			culture = cu:montenegrin
+			days = normal_modifier_time
+			multiplier = 15
+			is_decaying = yes
+		}
+		add_fervor_target_modifier = {
+			culture = cu:serb
+			days = normal_modifier_time
+			multiplier = 10
+			is_decaying = yes
+		}
+	}
+	
+	ai_chance = {
+		value = 10
+		if = {
+			limit = {
+				net_total_income < money_amount_multiplier_very_small
+			}
+			add = -100
+		}
+	}
+}
+
+balkfm_mon_compile_writings_button = {
+	name = balkfm_mon_compile_writings_name
+	desc = balkfm_mon_compile_writings_desc
+	
+	visible = {
+		NOT = {
+			has_variable = balkfm_mon_compiled_epic_writings
+		}
+	}
+	possible = {
+		capital = {
+			any_scope_building = {
+				is_building_type = building_paper_mill
+				occupancy > 0.95
+				weekly_profit > 0
+			}
+		}
+		custom_tooltip = {
+			text = balkfm_mon_compile_writings_trigger
+			has_variable = balkfm_mon_patronized_writers
+		}
+	}
+	effect = {
+		set_variable = balkfm_mon_compiled_epic_writings
+		add_modifier = {
+			name = modifier_balkfm_distributing_poetry
+			days = long_modifier_time
+			multiplier = money_amount_multiplier_small
+			is_decaying = yes
+		}
+		add_modifier = {
+			name = modifier_balkfm_distributing_poetry
+			days = long_modifier_time
+		}
+		add_fervor_target_modifier = {
+			culture = cu:montenegrin
+			days = normal_modifier_time
+			multiplier = 15
+			is_decaying = yes
+		}
+		add_fervor_target_modifier = {
+			culture = cu:serb
+			days = normal_modifier_time
+			multiplier = 10
+			is_decaying = yes
+		}
+	}
+	
+	ai_chance = {
+		value = 10
+		if = {
+			limit = {
+				net_total_income < money_amount_multiplier_very_small
+			}
+			add = -100
+		}
+	}
+}
+
+balkfm_mon_disempower_tribes_button = {
+	name = balkfm_mon_disempower_tribes_name
+	desc = balkfm_mon_disempower_tribes_desc
+	
+	visible = {
+		capital = {
+			state_region = s:STATE_MONTENEGRO
+			has_modifier = modifier_balkfm_tribal_order
+		}
+	}
+	possible = {
+		owns_entire_state_region = STATE_MONTENEGRO
+	}
+	effect = {
+		capital = {
+			remove_modifier = modifier_balkfm_tribal_order
+			add_modifier = modifier_balkfm_tribes_abolished
+			add_radicals_in_state = { 
+				pop_type = peasants
+				value = large_radicals
+			}
+		}
+	}
+	
+	ai_chance = {
+		value = 0
 	}
 }

@@ -8094,12 +8094,29 @@ grefm_greece.114 = {
 		# triggered by je_grefm_land_reclamation
 	}
 	
+	cooldown = {
+		years = 1
+	}
+	
+	immediate = {
+		s:STATE_ATTICA = {
+			random_scope_state = {
+				save_scope_as = grefm_reclamation_state
+			}
+		}
+	}
+	
 	option = {
 		name = grefm_greece.114.a
 		default_option = yes
-		add_modifier = {
-			name = land_reclamation_complete
-			months = gbbf_long_modifier_time
+		scope:grefm_reclamation_state = {
+			state_region = {
+				add_arable_land = 3
+			}
+			add_modifier = {
+				name = modifier_grefm_reclaimed_land
+				months = gbbf_long_modifier_time
+			}
 		}
 	}
 }
@@ -8122,6 +8139,14 @@ grefm_greece.115 = {
 	
 	trigger = {
 		# triggered by je_grefm_land_reclamation via on_monthly_pulse
+	}
+	
+	fire_only_once_globally = yes
+	
+	immediate = {
+		s:STATE_ATTICA = {
+			set_variable = grefm_gla_exposed
+		}
 	}
 	
 	option = {
@@ -8148,13 +8173,32 @@ grefm_greece.116 = {
 	on_opened_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	
 	trigger = {
-		# triggered by je_grefm_land_reclamation
+		s:STATE_ATTICA = {
+			OR = {
+				AND = {
+					var:grefm_lake_kopais_var >= 25
+					var:grefm_lake_kopais_stage_var = 0
+				}
+				AND = {
+					var:grefm_lake_kopais_var >= 50
+					var:grefm_lake_kopais_stage_var = 1
+				}
+				AND = {
+					var:grefm_lake_kopais_var >= 75
+					var:grefm_lake_kopais_stage_var = 2
+				}
+			}
+		}
 	}
 	
 	immediate = {
 		s:STATE_ATTICA = {
 			random_scope_state = {
 				save_scope_as = grefm_reclamation_state
+			}
+			com_change_variable = {
+				name = grefm_lake_kopais_stage_var
+				value = 1
 			}
 		}
 	}
@@ -8166,10 +8210,6 @@ grefm_greece.116 = {
 			state_region = {
 				add_arable_land = 1
 			}
-		}
-		change_global_variable = {
-			name = grefm_lake_kopais_var
-			add = 1
 		}
 	}
 }

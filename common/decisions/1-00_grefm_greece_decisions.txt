@@ -57,25 +57,33 @@ grefm_lake_kopais_decision = {
 		has_technology_researched = hydraulic_cranes
 	}
 	when_taken = {
-		s:STATE_ATTICA = {
-			if = {
-				limit = {
-					NOT = {
-						has_variable = grefm_lake_kopais_var
-					}
-				}
-				set_variable = {
-					name = grefm_lake_kopais_var
-					value = 0
-				}
-			}
-		}
 		add_journal_entry = {
 			type = je_grefm_land_reclamation
 		}
-		show_as_tooltip = {
-			add_modifier = {
-				name = modifier_grefm_reclaiming_land
+		s:STATE_ATTICA = {
+			set_variable = {
+				name = grefm_lake_kopais_var
+				value = 0
+			}
+			set_variable = {
+				name = grefm_lake_kopais_stage_var
+				value = 0
+			}
+			random_scope_state = {
+				create_building = {
+					building = gbbf_building_kopaida_drainage
+					add_ownership = {
+						country = {
+							country = root
+							levels = 1
+						}
+					}
+					reserves = 1
+					activate_production_methods = {
+						pm_gbbf_basic_dedging
+						pm_gbbf_no_burns
+					}
+				}
 			}
 		}
 	}

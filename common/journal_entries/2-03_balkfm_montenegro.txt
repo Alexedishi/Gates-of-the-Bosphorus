@@ -552,7 +552,7 @@ je_balkfm_mon_austria_alliance = {
 }
 
 je_balkfm_mon_nationalism = {
-	group = je_group_historical_content
+	group = je_group_gbbf_yugoslavism
 	icon = "gfx/interface/icons/event_icons/event_montenegro.dds"
 	dlc = dlc_grefm
 	weight = 1000
@@ -561,100 +561,107 @@ je_balkfm_mon_nationalism = {
 		always = yes
 	}
 	
-	should_be_pinned_by_default_uninvolved_or_context = yes
+	should_be_pinned_by_default_involved = yes
 	can_revolution_inherit = yes
 	transferable = no
 	can_deactivate = no
 	
-	scripted_button = balkfm_montnegrin_identity_button
-	
-	# is_shown_in_lobby = {
-	# 	has_dlc_feature = ip3_content
-	# 	c:MON ?= this
-	# }
-	#
-	
-	is_shown_when_inactive = {
+	is_shown_in_lobby = {
 		has_dlc_feature = ip3_content
 		c:MON ?= this
-		NOT = {
-			has_variable = serbian_montenegro
+	}
+	
+	should_be_involved = {
+		OR = {
+			country_has_primary_culture = cu:montenegrin
+			country_has_primary_culture = cu:serb
 		}
 	}
 	
-	possible = {
-		has_technology_researched = nationalism
-		custom_tooltip = {
-			text = je_balkfm_mon_nationalism_possible_1
-			NOR = {
-				has_variable = balkfm_serbenegrotron_var
-				has_variable = serbian_montenegro
-			}
-		}
-		custom_tooltip = {
-			text = je_balkfm_mon_nationalism_possible_2
-			has_global_variable = balkfm_yugoslavism_started
-		}
-	}
+	scripted_button = balkfm_mon_patronize_writers_button
+	scripted_button = balkfm_mon_compile_writings_button
+	
+	scripted_progress_bar = balkfm_mon_identity_progressbar
 	
 	immediate = {
-		trigger_event = balkfm_montenegro.200
+		cu:montenegrin = {
+			set_fervor = 15
+		}
+		com_save_journal_to_global_variable = {
+			name = je_balkfm_mon_nationalism
+		}
+		scope:journal_entry = {
+			set_bar_progress = {
+				name = balkfm_mon_identity_progressbar
+				value = cu:montenegrin.culture_current_fervor
+			}
+		}
 	}
 	
 	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		conclusion_desc = je_standard_completion_conclusion_desc
+		header = je_balkfm_mon_nationalism_montenegrin_outcome_header
+		effect_header = je_balkfm_mon_nationalism_montenegrin_on_outcome_header
+		conclusion_desc = je_balkfm_mon_nationalism_montenegrin_conclusion_desc
 		color = gold_positive
 		
 		flags = { historical }
 		
 		trigger = {
-			OR = {
-				has_law_or_variant = law_type:law_ethnostate
-				has_law_or_variant = law_type:law_national_supremacy
-			}
-			owns_entire_state_region = STATE_MONTENEGRO
-			custom_tooltip = {
-				text = je_balkfm_mon_nationalism_complete_2
-				capital ?= {
-					state_region = s:STATE_MONTENEGRO
+			c:MON ?= {
+				custom_tooltip = {
+					text = je_balkfm_mon_nationalism_montenegrin_outcome_trigger
+					owns_entire_state_region = STATE_MONTENEGRO
+					capital ?= {
+						state_region = s:STATE_MONTENEGRO
+					}
 				}
-			}
-			has_modifier = modifier_balkfm_cultural_schism
-			custom_tooltip = {
-				text = je_balkfm_mon_nationalism_complete_1
-				NOR = {
-					has_variable = balkfm_serbenegrotron_var
-					has_variable = serbian_montenegro
+				institution_investment_level = {
+					institution = institution_schools
+					value >= 4
 				}
+				literacy_rate >= 0.5
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+				is_subject = no
+			}
+			cu:montenegrin = {
+				culture_current_fervor >= 100
 			}
 		}
 		effect = {
-			set_global_variable = balkfm_montegrin_culture_var
-			trigger_event = balkfm_montenegro.209
-			show_as_tooltip = {
+			set_global_variable = balkfm_montenegrin_culture_var
+			c:MON ?= {
+				trigger_event = balkfm_montenegro.202
 				remove_primary_culture = cu:serb
-				add_primary_culture = cu:montenegrin
-				s:STATE_MONTENEGRO = {
-					add_homeland = cu:montenegrin
+				remove_modifier = modifier_balkfm_cultural_schism
+				if = {
+					limit = {
+						NOT = {
+							country_has_primary_culture = cu:montenegrin
+						}
+					}
+					add_primary_culture = cu:montenegrin
 				}
 				custom_tooltip = {
-					text = je_balkfm_mon_nationalism_on_complete_1
-					s:STATE_MONTENEGRO.region_state:MON = {
-						every_scope_pop = {
-							limit = {
-								has_pop_culture = serb
-							}
-							change_pop_culture = {
-								target = cu:montenegrin
-								value = 0.9
+					text = je_balkfm_mon_nationalism_montenegrin_outcome_effect_1
+					s:STATE_MONTENEGRO = {
+						every_scope_state = {
+							every_scope_pop = {
+								limit = {
+									has_pop_culture = serb
+								}
+								change_pop_culture = {
+									target = cu:montenegrin
+									value = 0.9
+								}
 							}
 						}
 					}
 				}
 				custom_tooltip = {
-					text = je_balkfm_mon_nationalism_on_complete_2
+					text = je_balkfm_mon_nationalism_montenegrin_outcome_effect_2
 					s:STATE_MONTENEGRO.region_state:MON = {
 						add_radicals_in_state = {
 							culture = cu:serb
@@ -663,33 +670,144 @@ je_balkfm_mon_nationalism = {
 					}
 				}
 			}
+			c:SER ?= {
+				trigger_event = balkfm_montenegro.202
+			}
+			add_fervor_target_modifier = {
+				culture = cu:montenegrin
+				days = even_longer_modifier_time
+				multiplier = 50
+				is_decaying = yes
+			}
+			add_fervor_target_modifier = {
+				culture = cu:serb
+				days = long_modifier_time
+				multiplier = -10
+				is_decaying = yes
+			}
+			s:STATE_MONTENEGRO = {
+				remove_homeland = cu:serb
+				add_homeland = cu:montenegrin
+			}
 		}
 	}
 	
 	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		conclusion_desc = je_standard_failure_conclusion_desc
+		header = je_balkfm_mon_nationalism_serb_outcome_header
+		effect_header = je_balkfm_mon_nationalism_serb_on_outcome_header
+		conclusion_desc = je_balkfm_mon_nationalism_serb_conclusion_desc
 		color = blue_negative
 		
 		trigger = {
 			OR = {
-				custom_tooltip = {
-					text = je_balkfm_mon_nationalism_fail_1
-					c:YUG ?= ROOT
+				trigger_if = {
+					limit = {
+						has_global_variable = je_balkfm_mon_nationalism
+					}
+					cu:montenegrin.culture_current_fervor <= 0
 				}
 				custom_tooltip = {
-					text = je_balkfm_mon_nationalism_fail_2
-					OR = {
-						has_variable = balkfm_serbenegrotron_var
-						has_variable = serbian_montenegro
-						c:SER ?= this
-						c:SER_SRP ?= this # I decided to be cheeky and this is totally possible with very careful sequencing
+					text = je_balkfm_mon_nationalism_serb_outcome_trigger_1
+					NOT = {
+						exists = c:MON
 					}
 				}
-				has_law_or_variant = law_type:law_multicultural
+				custom_tooltip = {
+					text = je_balkfm_mon_nationalism_serb_outcome_trigger_2
+					c:MON ?= {
+						capital.state_region != s:STATE_MONTENEGRO
+					}
+				}
+				custom_tooltip = {
+					text = je_balkfm_mon_nationalism_serb_outcome_trigger_3
+					OR = {
+						c:MON ?= {
+							OR = {
+								has_variable = balkfm_serbenegrotron_var
+								has_variable = serbian_montenegro
+							}
+						}
+						c:SER ?= {
+							OR = {
+								has_variable = balkfm_serbenegrotron_var
+								has_variable = serbian_montenegro
+							}
+						}
+					}
+				}
+				custom_tooltip = {
+					text = je_balkfm_mon_nationalism_serb_outcome_trigger_4
+					c:MON ?= {
+						has_law_or_variant = law_type:law_multicultural
+					}
+				}
 			}
 		}
-		effect = { }
+		effect = {
+			c:MON ?= {
+				trigger_event = balkfm_montenegro.203
+				remove_primary_culture = cu:montenegrin
+				remove_modifier = modifier_balkfm_cultural_schism
+				add_modifier = {
+					name = modifier_balkfm_failed_cultural_schism
+					days = very_long_modifier_time
+					is_decaying = yes
+				}
+				custom_tooltip = {
+					text = je_balkfm_mon_nationalism_serb_outcome_effect
+					s:STATE_MONTENEGRO = {
+						every_scope_state = {
+							add_radicals_in_state = {
+								culture = cu:montenegrin
+								value = 1
+							}
+						}
+					}
+				}
+			}
+			c:SER ?= {
+				trigger_event = balkfm_montenegro.203
+			}
+			add_fervor_target_modifier = {
+				culture = cu:montenegrin
+				days = even_longer_modifier_time
+				multiplier = -100
+				is_decaying = yes
+			}
+			add_fervor_target_modifier = {
+				culture = cu:serb
+				days = long_modifier_time
+				multiplier = 20
+				is_decaying = yes
+			}
+		}
+	}
+	
+	on_weekly_pulse = {
+		effect = {
+			scope:journal_entry = {
+				set_bar_progress = {
+					name = balkfm_mon_identity_progressbar
+					value = cu:montenegrin.culture_current_fervor
+				}
+			}
+		}
+	}
+	
+	on_monthly_pulse = {
+		effect = {
+			every_country = {
+				limit = {
+					is_in_geographic_region = geographic_region_yugoslavia
+					country_has_primary_culture = cu:serb
+					NOT = {
+						is_involved_in_journal_entry = je_balkfm_mon_nationalism
+					}
+				}
+				scope:journal_entry = {
+					add_involved_country = prev
+				}
+			}
+		}
 	}
 }

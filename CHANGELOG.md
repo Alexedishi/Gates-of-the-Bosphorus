@@ -1,6 +1,6 @@
 ﻿## GATES OF THE BOSPHORUS CHANGELOG
 
-#### Mod Version: 4.2.13
+#### Mod Version: 4.4.0
 #### Game Version: 1.15.3
 #### Author: Alexedishi
 
@@ -8,7 +8,7 @@
 
 | GotB Release | Victoria 3 Version |
 |--------------|--------------------|
-| 4.2.13| 1.15.3|
+| 4.4.0| 1.15.3|
 | 4.1.1 | 1.13.11/1.14.2|
 | 3.3.7  | 1.10.6/1.11.1|
 | 3.2.8  | 1.9.8|
@@ -19,12 +19,29 @@
 
 
 ## Patch Notes
-### Update 4.2.13
+
+### Update 4.4.0
+New Additions:
+- Complete rework of the "Reclaiming the Plain of Kopais" journal; this now uses a building and a custom modifier type to provide progress instead of a flat bureaucracy malus
+- Complete rework of the "The Spirit of the Black Mountain" journal with support for the 1.13 culture mechanics and new events and scripted actions
+- Added on_action to set MON's primary cultures if "The Spirit of the Black Mountain" journal completed successfully
+- Added journal map modes to the Megali Idea and Byzantine Restoration journals
+- Added event backgrounds courtest of AngelsArentReal
+
+Adjustments:
+- Merged and updated the two BUL release on_actions
+- je_balkfm_national_awakening will only activate for MON if it has Montenegrin as a primary culture
+- Improved tooltips explaining when the Montenegrin and Bulgarian cultures are valid for Yugoslavism
+- Gave TUR starting claims on Bosnia and Kurdistan (if relevant)
+- Kurdish tribes now start with claims on their starting state regions
+
 Fixes:
-- Hid balkfm_montnegrin_identity_button; this isn't ready yet
+- Linked effect balkfm_set_up_rumelia to BUL_RUM's on_created block
+- Fixed Montenegrin being left out of balkfm_balkans_native_trigger
+- Replaced placeholder building gfx for gbbf_building_adriatic_expedition with the intended icon
 
 
-### Update 4.2.12
+### Update 4.3.0
 New Additions:
 - Complete rework of the "Pirates of the Adriatic" journal with a custom widget, new mechanics, and more events
 - Several new Adriatic Piracy events for all involved countries
@@ -36,6 +53,7 @@ Balance:
 Fixes:
 - Unwrapped all instances of custom_description in Piracy Expedition events (parameters currently break its functionality)
 - Fixed more terrible trigger nonsense causing Otto to get immediately yeeted out of Greece
+- Hid balkfm_montnegrin_identity_button; this isn't ready yet
 
 
 ### Update 4.2.11
@@ -122,7 +140,7 @@ Fixes:
 Fixes:
 - Attached the Bulgarian culture to the YUG formation definition & removed balkfm_form_yugoslavia_button
 - Overrode the base game movement_yugoslav_national to handle YUG secessions; also added on_action to remove YUG primary cultures if it forms via secession
-- Journal je_balkfm_yugoslav_nationalism will not activate if YUG is in a diplo play
+- Journal je_balkfm_yugoslav_nationalism will not activate if YUG is in a diplomatic play
 
 
 ### Update 4.2.1
