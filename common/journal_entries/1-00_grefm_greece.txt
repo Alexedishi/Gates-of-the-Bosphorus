@@ -1551,6 +1551,29 @@ je_grefm_land_reclamation = {
 	
 	scripted_progress_bar = je_grefm_land_reclamation_progressbar
 	
+	immediate = {
+		s:STATE_ATTICA = {
+			random_scope_state = {
+				random_scope_building = {
+					limit = {
+						is_building_type = gbbf_building_kopaida_drainage
+					}
+					save_scope_as = grefm_kopaida_drainage_scope
+				}
+			}
+		}
+		scope:journal_entry = {
+			set_variable = {
+				name = grefm_kopaida_drainage_building_var
+				value = scope:grefm_kopaida_drainage_scope
+			}
+			set_variable = {
+				name = grefm_lake_kopais_progress_var
+				value = 0
+			}
+		}
+	}
+	
 	outcome = {
 		header = je_standard_completion_header
 		effect_header = je_standard_on_completion_header
@@ -1596,7 +1619,26 @@ je_grefm_land_reclamation = {
 			}
 		}
 	}
-
+	
+	on_weekly_pulse = {
+		effect = {
+			s:STATE_ATTICA = {
+				random_scope_state = {
+					save_temporary_scope_value_as = {
+						name = grefm_lake_kopais_progress_value
+						value = modifier:state_gbbf_lake_drainage_add
+					}
+				}
+			}
+			scope:journal_entry = {
+				set_variable = {
+					name = grefm_lake_drainage_progress_var
+					value = scope:grefm_lake_kopais_progress_value
+				}
+			}
+		}
+	}
+	
 	on_monthly_pulse = {
 		events = {
 			grefm_greece.116
