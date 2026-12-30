@@ -33,7 +33,7 @@ Adjustments:
 - je_balkfm_national_awakening will only activate for MON if it has Montenegrin as a primary culture
 - Improved tooltips explaining when the Montenegrin and Bulgarian cultures are valid for Yugoslavism
 - Gave TUR starting claims on Bosnia and Kurdistan (if relevant)
-- Kurdish tribes now start with claims on state regions they are present in
+- Kurdish tribes now start with claims on their starting state regions
 
 Fixes:
 - Linked effect balkfm_set_up_rumelia to BUL_RUM's on_created block
