@@ -1,6 +1,6 @@
 ﻿## GATES OF THE BOSPHORUS CHANGELOG
 
-#### Mod Version: 4.4.0
+#### Mod Version: 4.5.0
 #### Game Version: 1.15.3
 #### Author: Alexedishi
 
@@ -8,7 +8,7 @@
 
 | GotB Release | Victoria 3 Version |
 |--------------|--------------------|
-| 4.4.0| 1.15.3|
+| 4.5.0| 1.15.3|
 | 4.1.1 | 1.13.11/1.14.2|
 | 3.3.7  | 1.10.6/1.11.1|
 | 3.2.8  | 1.9.8|
@@ -19,6 +19,15 @@
 
 
 ## Patch Notes
+
+### Update 4.5.0
+New Additions:
+- ##Reworked the outcomes of "The Powder Keg of the Balkans" journal
+
+Fixes:
+- ##Improved implementation of custom_description in eqfm_balkans
+- ##Added missing content for eqfm_balkans.700/701
+
 
 ### Update 4.4.0
 New Additions:
